@@ -37,14 +37,37 @@ Recommended: install directly with the skills CLI:
 npx skills add https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill/tree/main/design-intelligence
 ```
 
-To preview the skill before installing it, add `--list` to the command. To install manually, copy the complete design-intelligence/ directory into a location the agent can read.
-2. Open or provide SKILL.md as the entry point.
-3. Make sure the agent can also read the references/ directory.
-4. For each task, provide only the relevant reference files listed in SKILL.md.
-5. If the project has an adapter, provide only the adapter documents relevant to that task.
-6. Follow the matching guide in integrations/ for agent-specific setup.
+To preview the skill before installing it, add `--list` to the command.
+
+For manual installation, copy the complete `design-intelligence/` directory into a location the agent can read. Then:
+
+1. Open or provide `SKILL.md` as the entry point.
+2. Make sure the agent can also read the `references/` directory.
+3. Provide only the relevant references listed in `SKILL.md`.
+4. Provide only adapter documents relevant to the current project.
+5. Follow the matching guide in `integrations/` for agent-specific setup.
 
 A folder copy alone does not guarantee that an agent will discover or load the skill. Configure the agent's supported instruction or skill mechanism, or explicitly provide the files in the task.
+
+## Shortcuts
+
+Six portable shortcut definitions are provided in `commands/`:
+
+| Shortcut | Purpose |
+|---|---|
+| `design-audit` | Audit an existing interface or workflow; read-only |
+| `design-plan` | Prepare an ordered implementation plan; no changes |
+| `design-system` | Audit and plan a design system; no changes |
+| `design-page` | Audit and plan one page or screen; no changes |
+| `design-review` | Review usability and design quality; read-only |
+| `design-verify` | Verify completed work against an approved plan; no fixes |
+
+Native invocation depends on the agent:
+- **Claude Code:** copy `integrations/claude/commands/*.md` into the project's `.claude/commands/` folder. Use `/design-audit`, `/design-plan`, etc.
+- **Gemini CLI:** copy `integrations/gemini/commands/*.toml` into the project's `.gemini/commands/` folder. Use the matching `/design-audit` style command.
+- **Codex:** copy each folder under `integrations/codex/skills/` into the project's `.agents/skills/` folder. Invoke with `$design-audit`, `$design-plan`, etc., or select from `/skills`. These are skill invocations, not custom slash commands.
+
+The wrappers point back to the portable definitions and the universal core. Keep the full package available so those paths can be read. The command files and wrappers are NOT VERIFIED in live agent versions yet.
 
 ## Selecting references
 - Read the task and identify the work areas.
@@ -104,15 +127,14 @@ Use references/audit-and-reporting.md for findings and plans. Use references/ver
 This package is licensed under the MIT License. See [LICENSE](LICENSE) for the full terms.
 
 ## Known limitations
-- Agent integrations are NOT VERIFIED until tested in the named agent versions.
+- Agent integrations and shortcut wrappers are NOT VERIFIED until tested in the named agent versions.
 - The package does not guarantee automatic skill discovery.
 - Internal reference checks do not replace a complete Markdown lint or agent compatibility test.
 - The universal core cannot know a project's private rules unless the relevant documentation or adapter is provided.
 
 ## Suggested release checks
-1. Add the final MIT license text with the confirmed copyright holder.
-2. Run link, file-reference, and Markdown checks across the full package.
-3. Test each integration and record exact versions and results.
-4. Review the universal core for project-specific content.
-5. Review adapters separately and confirm permission to publish their contents.
-6. Tag a release only after all required checks pass.
+1. Run link, file-reference, and Markdown checks across the full package.
+2. Test each integration and shortcut in named agent versions and record exact versions and results.
+3. Review the universal core for project-specific content.
+4. Review adapters separately and confirm permission to publish their contents.
+5. Tag a release only after all required checks pass.
