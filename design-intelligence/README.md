@@ -94,7 +94,7 @@ See adapters/README.md. Keep project-specific architecture, security, branding, 
 Use references/audit-and-reporting.md for findings and plans. Use references/verification.md to report page and workflow test results. Clearly separate measured, calculated, estimated, and NOT VERIFIED claims.
 
 ## License
-The repository owner has selected MIT. The official license text is pending confirmation of the exact copyright holder name. Until that text is added, do not assume reuse, modification, or redistribution is permitted.
+This package is licensed under the MIT License. See [LICENSE](LICENSE) for the full terms.
 
 ## Known limitations
 - Agent integrations are NOT VERIFIED until tested in the named agent versions.
