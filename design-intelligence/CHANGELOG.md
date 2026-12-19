@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Added mandatory change-impact and risk assessment to relevant audits: map affected areas and dependencies, identify possible breakages, rate risk, and specify safeguards and regression checks.
 - Added a think-before-building rule: challenge the first idea, reuse existing capabilities, and choose the simplest effective solution without sacrificing quality or safety.
 - Added explicit rules against guessing or filling missing user/business information, plus a short understanding-and-recommendation practice across core workflows and shortcuts.
 - Added code-to-visual reconstruction so agents can understand likely page appearance from HTML, CSS, JavaScript, and assets without requiring screenshots.
