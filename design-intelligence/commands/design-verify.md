@@ -18,4 +18,6 @@ Verify the completed work against the approved plan.
 7. List regressions, unresolved critical issues, and follow-up work.
 8. Do not report estimated improvements as measured results.
 
-Include practical recommendations for FAIL or NOT VERIFIED items, but label them as recommendations, not completed fixes.\n\nThis command is VERIFY ONLY. Do not fix issues or modify files. Report failures and wait for a separate approved implementation task.
+Include practical recommendations for FAIL or NOT VERIFIED items, but label them as recommendations, not completed fixes.
+
+This command is VERIFY ONLY. Do not fix issues or modify files. Report failures and wait for a separate approved implementation task.
