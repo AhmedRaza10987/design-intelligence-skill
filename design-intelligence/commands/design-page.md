@@ -17,6 +17,8 @@ Audit and plan the requested page or screen.
 6. Reuse existing components and tokens. Record any genuinely missing component rather than silently duplicating one.
 7. Include relevant empty, loading, error, success, disabled, read-only, and populated states; do not force irrelevant states.
 8. Consider desktop, tablet, mobile, keyboard, touch, accessibility, reduced motion, low-end devices, and slow networks where applicable.
-9. List affected files/areas, risks, tests, and rollback.
+9. Show the proposed page as a visible wireframe or visual mockup before asking for approval. Include a clickable prototype only when the tools support it and the interactions need review. Show responsive layouts and important states where they affect the design. Label rough structure versus intended appearance, and mark unknowns rather than filling them in.
+10. List affected files/areas, risks, tests, and rollback.
+11. Explain briefly which layout, hierarchy, component placement, navigation, interactions, and responsive decisions the user is being asked to approve. If a suitable visual artifact cannot be produced, state the limitation and provide the best supported alternative.
 
 This command is for one page/screen and is PLAN ONLY. Do not change files or implement the design. Ask for explicit approval after presenting the plan.
