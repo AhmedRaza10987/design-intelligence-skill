@@ -74,6 +74,33 @@ Choose the simplest effective solution that fully meets the confirmed requiremen
 
 For meaningful choices, compare realistic alternatives and explain the recommended option and important trade-offs in the plan. For tiny or obvious changes, perform this check silently; do not create needless analysis or delay. Do not invent alternatives just to fill a comparison. This rule does not authorize implementation or weaken the approval workflow.
 
+## Visual-first planning
+
+For material work that changes what a user sees or how a user completes a task, make the proposed result visible before asking for approval. A text description alone is not enough when the user needs to judge layout, hierarchy, visual direction, or interaction flow.
+
+Choose the clearest visual artifact for the task:
+
+- **UI or page work:** show a proposed wireframe or visual mockup. Use a higher-fidelity mockup or clickable prototype when the available tools support it and visual details materially affect the decision.
+- **Multi-screen or workflow work:** show the screen sequence and a flow diagram, plus representative screen layouts.
+- **Design-system work:** show the proposed color roles, typography, spacing, shapes, and representative components in a compact visual preview or component showcase.
+- **Technical or non-visual work:** use an architecture diagram, data-flow diagram, sequence diagram, or flowchart. Do not force a screen mockup onto work that has no visual interface.
+
+The visual proposal must make the important decisions understandable: page structure, content hierarchy, component placement, navigation, key interactions, and relevant states. Include desktop and mobile views when responsive behavior could change the decision. Include before/after views when improving an existing interface would benefit from comparison.
+
+Label the artifact honestly:
+- **Concept / rough wireframe:** communicates structure; not a finished visual design.
+- **Visual mockup:** communicates intended appearance; not proof that the implementation will match.
+- **Prototype:** communicates the interactions that are actually represented; do not imply unbuilt behavior works.
+- Mark uncertain or unconfirmed details as UNKNOWN, proposed, or NOT VERIFIED. Never present an assumption as a confirmed requirement.
+
+Use actual rendered previews, mockups, or prototypes when available. A text diagram or ASCII sketch can clarify structure, but it is not a visual mockup and must not be presented as one. If the available environment cannot produce the appropriate visual artifact, state that limitation and offer the clearest supported alternative before treating the plan as ready for approval.
+
+Show the visual artifact alongside a concise explanation of what the user is being asked to approve: structure, visual direction, component placement, interactions, responsive behavior, and important trade-offs. If the user requests changes, revise the proposal and show it again before implementation.
+
+A visual proposal is part of PLAN, not implementation or verification. It does not authorize code changes, and a mockup does not prove the running product works. Continue to require explicit approval, then implement and verify the actual result.
+
+For tiny text-only fixes or purely factual tasks, do not create unnecessary visuals. Use judgment; visual-first planning applies when a visual or structural decision materially affects the result.
+
 ## Core rules
 
 1. Never fill in missing information yourself. Do not guess the user's intent, requirements, preferences, business rules, constraints, or decisions.
@@ -167,6 +194,10 @@ Guides for using this skill with different agents are in `integrations/`. They e
 Follow the actual loading method available in the installed agent. If automatic loading is not configured, provide the entry file and required references explicitly.
 
 ## Reporting
+
+For material visual or workflow changes, include the visual proposal required by **Visual-first planning** before asking for approval. Link or embed the actual artifact when the environment supports it; otherwise state what could not be rendered and show the supported alternative. Do not describe an artifact as clickable, rendered, or high-fidelity unless it really is.
+
+Use the audit, plan, and evidence formats in `references/audit-and-reporting.md`. Verify affected pages and complete workflows using `references/verification.md`.
 
 Use the audit, plan, and evidence formats in `references/audit-and-reporting.md`. Verify affected pages and complete workflows using `references/verification.md`.
 
