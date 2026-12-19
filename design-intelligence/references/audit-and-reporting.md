@@ -91,16 +91,34 @@ Do not treat a design principle, assumption, screenshot, or visual impression as
 
 A plan must include:
 
+A plan must include:
+
 - Goal and expected outcome.
 - Affected files, pages, components, or workflows.
 - Existing components and rules to reuse.
 - Proposed changes.
+- A visual proposal appropriate to the work, with its fidelity and any unknowns clearly labeled; use a diagram for non-visual technical work.
 - Behavior and areas that will remain unchanged.
 - Change-impact assessment, including affected areas, dependencies, possible breakages, and risk level.
 - Safeguards, regression tests, and verification method.
 - Rollback considerations.
 - Rollback considerations.
 - Approval status.
+
+## Visual proposal in the plan
+
+For material UI, page, workflow, or design-system changes, include a visible proposal before asking for approval. Choose the artifact that fits the work:
+
+- UI/page: wireframe or visual mockup; use a clickable prototype when supported and useful.
+- Multi-screen workflow: screen sequence plus a flow diagram and representative layouts.
+- Design system: visual token preview and representative components.
+- Technical/non-visual change: architecture, sequence, data-flow, or process diagram.
+
+Show the important structure, hierarchy, component placement, navigation, interactions, and relevant states. Include responsive views or before/after comparison when they affect the decision. Label the fidelity honestly (rough wireframe, visual mockup, or prototype), and mark unknowns and proposed choices clearly. A source-based reconstruction or text-only sketch is not a rendered mockup.
+
+If the environment cannot create the appropriate artifact, state the limitation and provide the clearest supported alternative; do not pretend it is a rendered visual. The user must be able to understand what is proposed and what they are approving. Revise the visual proposal if the user requests changes.
+
+The visual proposal is part of planning only. It is not implementation, approval, or verification. Keep the normal approval gate.
 
 ## Approval rule
 
