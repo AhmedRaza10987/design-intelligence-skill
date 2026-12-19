@@ -16,6 +16,15 @@ Before asking questions, inspect available project documentation:
 
 Ask only questions that cannot be answered from evidence.
 
+## User intent, understanding, and recommendations
+
+- Do not complete missing business or user information by guessing.
+- Use explicit user statements and inspected project evidence. Mark missing details UNKNOWN.
+- Ask the user when an unknown could change business priorities, user needs, workflows, scope, or design decisions. If it does not matter to the current task, leave it unspecified.
+- Before a material recommendation, briefly share your understanding of the user's goal and constraints, then give your recommendation and the reason for it.
+- Clearly label recommendations as your advice, not as confirmed business requirements or user decisions.
+- Invite correction when your understanding may be wrong. Never treat silence as confirmation.
+
 ## What to understand
 
 ### Business

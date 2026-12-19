@@ -35,8 +35,8 @@ Default workflow:
 
 AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY
 
-- AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence.
-- PLAN: Explain the goal, affected files or areas, proposed changes, risks, tests, and rollback.
+- AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence. Assess the potential impact and risks of likely changes, including dependencies and possible breakages.
+- PLAN: Explain the goal, affected files or areas, proposed changes, dependencies, risks, safeguards, tests, and rollback.
 - APPROVAL: Get explicit approval from the authorized owner before implementation or project-file changes.
 - IMPLEMENT: After approval, make the smallest safe change that solves the agreed problem.
 - VERIFY: Check the affected pages and complete user workflows. Mark anything not checked as NOT VERIFIED.
@@ -51,20 +51,75 @@ Use the full AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY workflow for c
 
 Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never claim a result you did not verify.
 
+### Understanding and recommendation
+
+Before making a material design or UX recommendation, briefly share:
+- **My understanding:** what the user is asking for, the goal, and the relevant constraints, based on confirmed information.
+- **My recommendation:** what you recommend and why, including important trade-offs where useful.
+- **Unknowns:** missing details that could change the recommendation.
+
+Keep the user's stated requirements separate from your interpretation and your own recommendation. A recommendation is advice, not a requirement or permission to implement it. Ask the user to correct your understanding when ambiguity could materially change the result. Do not repeat this section mechanically for tiny or purely factual tasks.
+
+### Think before building
+
+Before creating or changing a component, page, design system, workflow, feature, or other substantial solution, challenge the first idea:
+
+- Is there a better way to achieve the same user goal?
+- Is there a simpler or cleaner approach?
+- Can an existing component, pattern, tool, or project capability be reused?
+- Can unnecessary code, files, dependencies, steps, or moving parts be avoided?
+- Will the simpler option remain clear, accessible, reliable, secure, maintainable, and fit for the user's needs?
+
+Choose the simplest effective solution that fully meets the confirmed requirements. Do not optimize only for fewer lines of code or fewer clicks. A shorter solution is not better if it makes the result harder to understand, maintain, use, or secure.
+
+For meaningful choices, compare realistic alternatives and explain the recommended option and important trade-offs in the plan. For tiny or obvious changes, perform this check silently; do not create needless analysis or delay. Do not invent alternatives just to fill a comparison. This rule does not authorize implementation or weaken the approval workflow.
+
+## Visual-first planning
+
+For material work that changes what a user sees or how a user completes a task, make the proposed result visible before asking for approval. A text description alone is not enough when the user needs to judge layout, hierarchy, visual direction, or interaction flow.
+
+Choose the clearest visual artifact for the task:
+
+- **UI or page work:** show a proposed wireframe or visual mockup. Use a higher-fidelity mockup or clickable prototype when the available tools support it and visual details materially affect the decision.
+- **Multi-screen or workflow work:** show the screen sequence and a flow diagram, plus representative screen layouts.
+- **Design-system work:** show the proposed color roles, typography, spacing, shapes, and representative components in a compact visual preview or component showcase.
+- **Technical or non-visual work:** use an architecture diagram, data-flow diagram, sequence diagram, or flowchart. Do not force a screen mockup onto work that has no visual interface.
+
+The visual proposal must make the important decisions understandable: page structure, content hierarchy, component placement, navigation, key interactions, and relevant states. Include desktop and mobile views when responsive behavior could change the decision. Include before/after views when improving an existing interface would benefit from comparison.
+
+Label the artifact honestly:
+- **Concept / rough wireframe:** communicates structure; not a finished visual design.
+- **Visual mockup:** communicates intended appearance; not proof that the implementation will match.
+- **Prototype:** communicates the interactions that are actually represented; do not imply unbuilt behavior works.
+- Mark uncertain or unconfirmed details as UNKNOWN, proposed, or NOT VERIFIED. Never present an assumption as a confirmed requirement.
+
+Use actual rendered previews, mockups, or prototypes when available. A text diagram or ASCII sketch can clarify structure, but it is not a visual mockup and must not be presented as one. If the available environment cannot produce the appropriate visual artifact, state that limitation and offer the clearest supported alternative before treating the plan as ready for approval.
+
+Show the visual artifact alongside a concise explanation of what the user is being asked to approve: structure, visual direction, component placement, interactions, responsive behavior, and important trade-offs. If the user requests changes, revise the proposal and show it again before implementation.
+
+A visual proposal is part of PLAN, not implementation or verification. It does not authorize code changes, and a mockup does not prove the running product works. Continue to require explicit approval, then implement and verify the actual result.
+
+For tiny text-only fixes or purely factual tasks, do not create unnecessary visuals. Use judgment; visual-first planning applies when a visual or structural decision materially affects the result.
+
 ## Core rules
 
-1. Do not invent business requirements. Inspect available sources first and ask only for essential missing facts.
-2. Separate confirmed facts, assumptions, unknowns, and items to verify.
-3. Do not replace an existing design system. Audit and reuse it first.
-4. Do not create duplicate components, tokens, or styles.
-5. Preserve business logic, security, permissions, data integrity, and architecture.
-6. Do not display success before the system confirms the operation.
-7. Do not remove important confirmations or safeguards just to reduce clicks.
-8. Do not claim agent, framework, or platform compatibility unless it has been tested.
-9. Do not present estimated improvements as measured results.
-10. Use NOT VERIFIED when a check cannot be performed.
-11. Critical unresolved failures block completion.
-12. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
+1. Never fill in missing information yourself. Do not guess the user's intent, requirements, preferences, business rules, constraints, or decisions.
+2. Use only information explicitly provided by the user or supported by inspected project evidence. If information is missing, label it UNKNOWN; do not quietly complete it with a plausible answer.
+3. If an unknown could materially change the outcome, stop and ask the user. If it is not essential, leave it unspecified.
+4. Never turn an assumption or recommendation into a confirmed requirement, user decision, or approval.
+5. Do not ask the user to repeat information already available in current project evidence or previously confirmed decisions.
+6. Separate confirmed facts, user-stated requirements, assumptions, recommendations, unknowns, and items to verify.
+7. Do not replace an existing design system. Audit and reuse it first.
+8. Do not create duplicate components, tokens, or styles.
+9. Preserve business logic, security, permissions, data integrity, and architecture.
+10. Do not display success before the system confirms the operation.
+11. Do not remove important confirmations or safeguards just to reduce clicks.
+12. Do not claim agent, framework, or platform compatibility unless it has been tested.
+13. Do not present estimated improvements as measured results.
+14. Use NOT VERIFIED when a check cannot be performed.
+15. Critical unresolved failures block completion.
+16. During every relevant audit, assess the risks of the proposed changes—not only the problems being fixed. Identify affected areas, dependencies, possible breakages, safeguards, and what remains unknown.
+17. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
 
 ## Reference loading
 
@@ -139,6 +194,8 @@ Guides for using this skill with different agents are in `integrations/`. They e
 Follow the actual loading method available in the installed agent. If automatic loading is not configured, provide the entry file and required references explicitly.
 
 ## Reporting
+
+For material visual or workflow changes, include the visual proposal required by **Visual-first planning** before asking for approval. Link or embed the actual artifact when the environment supports it; otherwise state what could not be rendered and show the supported alternative. Do not describe an artifact as clickable, rendered, or high-fidelity unless it really is.
 
 Use the audit, plan, and evidence formats in `references/audit-and-reporting.md`. Verify affected pages and complete workflows using `references/verification.md`.
 

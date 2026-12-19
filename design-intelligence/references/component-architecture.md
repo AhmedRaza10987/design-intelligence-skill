@@ -39,6 +39,17 @@ For each page or screen, list:
 - Minimize client-side work where it is relevant to the platform.
 - Do not force CSS, DOM, JavaScript, or web-specific practices onto native or non-web interfaces.
 
+## Think before creating
+
+Before adding a component, abstraction, file, dependency, or new pattern, ask:
+
+- Can the existing project already do this?
+- Is there a simpler way to meet the same requirement?
+- Can an existing component or pattern be extended safely instead of adding another one?
+- Does the proposed abstraction solve a real repeated need, or does it add complexity without enough value?
+
+Choose the simplest effective structure that meets the requirements. Do not create abstractions only to reduce a few lines of code, and do not force reuse when it makes unrelated features harder to maintain. Consider clarity, accessibility, performance, security, and long-term ownership. Explain meaningful trade-offs in the plan; keep routine checks brief.
+
 ## Ownership
 
 - Give each shared component a clear owner for its structure, behavior, and styling.
@@ -64,7 +75,6 @@ Do not invent counts. If the project does not provide enough evidence, mark the 
 - Do not implement a refactor or modify project files until the authorized owner explicitly approves the plan.
 - Do not rebuild a working component only to match a new visual preference.
 - Preserve business logic, security, permissions, and existing behavior unless an approved change explicitly includes them.
-
 
 ## Reference-informed component selection
 

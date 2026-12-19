@@ -13,7 +13,8 @@ Review the existing interface as it currently works.
 2. Review visual hierarchy, consistency, navigation, task clarity, interaction feedback, component states, accessibility, responsive behavior, and performance/reliability where relevant.
 3. Check whether the design follows the existing approved design system and business rules.
 4. Identify confusing actions, unnecessary steps, repeated typing, weak feedback, unsafe defaults, missing recovery, and cognitive overload.
-5. Report each issue with severity, location, evidence, user impact, and a practical recommendation.
-6. Distinguish observed problems from suggestions and NOT VERIFIED items.
+5. Briefly state your understanding of the review goal and scope. Report each issue with severity, location, evidence, user impact, and a practical recommendation with a reason.
+6. Distinguish observed problems, user requirements, your interpretation, recommendations, unknowns, and NOT VERIFIED items. Never fill missing context with guesses; ask only when it could materially change the review.
+7. For each material recommendation, briefly identify what else could be affected and what might break if it is changed. Flag shared dependencies, cross-page/workflow effects, and security or data risks where relevant; mark unverified impact clearly.
 
 This command is REVIEW ONLY. Do not edit files, change code, or apply recommendations.
