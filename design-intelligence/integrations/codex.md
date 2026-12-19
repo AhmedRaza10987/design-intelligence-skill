@@ -1,6 +1,6 @@
 # Codex Integration
 
-< EXPERIMENTAL — NOT VERIFIED >
+**EXPERIMENTAL — NOT VERIFIED**
 
 This guide describes the intended setup for Codex. Exact discovery behavior depends on the Codex product, version, and configuration. The shortcut skill wrappers have not yet been tested in a named Codex version and are not a compatibility guarantee.
 
