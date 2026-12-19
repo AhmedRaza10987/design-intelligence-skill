@@ -32,12 +32,24 @@ You can also install manually by copying the complete design-intelligence/ folde
 
 Installation does not guarantee that every agent automatically activates the skill. Use the agent's supported skill-loading method.
 
+## Shortcuts
+
+The package includes six task shortcuts: `design-audit`, `design-plan`, `design-system`, `design-page`, `design-review`, and `design-verify`. The portable definitions live in `design-intelligence/commands/`.
+
+Native invocation differs by agent:
+- Claude Code: install the command files into `.claude/commands/`, then use `/design-audit`, `/design-plan`, and the other matching names.
+- Gemini CLI: install the TOML files into `.gemini/commands/`, then use the matching `/design-audit` style command.
+- Codex: install the shortcut skill folders into `.agents/skills/`, then invoke them as `$design-audit`, `$design-plan`, etc., or select them through `/skills`. These are skill invocations, not custom slash commands.
+
+See the agent-specific guides in `design-intelligence/integrations/`. These command wrappers are documented but remain NOT VERIFIED until tested with named agent versions.
+
 ## Package structure
 | Path | Purpose |
 |---|---|
 | SKILL.md | Universal rules and workflow |
+| commands/ | Portable task shortcut definitions |
 | references/ | Focused guidance loaded only when relevant |
-| integrations/ | Setup guidance for Claude, Gemini, Codex, and other agents |
+| integrations/ | Setup guidance and native shortcut wrappers for supported agents |
 | adapters/ | Optional project-specific rules, separate from the universal core |
 | README.md | Full package documentation |
 | CHANGELOG.md | Change history |
@@ -46,6 +58,7 @@ Installation does not guarantee that every agent automatically activates the ski
 ## Documentation
 - [Full package guide](design-intelligence/README.md)
 - [Core skill instructions](design-intelligence/SKILL.md)
+- [Task shortcuts](design-intelligence/commands/)
 - [Reference library](design-intelligence/references/)
 - [Agent integrations](design-intelligence/integrations/)
 - [Project adapter guide](design-intelligence/adapters/README.md)
