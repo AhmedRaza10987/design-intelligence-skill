@@ -18,6 +18,8 @@ The task is to audit and plan design-system work, not to implement it.
 7. Plan reusable components, relevant states, ownership, naming, documentation, and a component showcase.
 8. Include responsive behavior, accessibility, themes if required, low-end devices, and slow-network conditions.
 9. Include a migration/adoption plan, affected pages, risks, verification, and rollback.
-10. Separate user requirements, confirmed evidence, assumptions, recommendations, and unknowns.
+10. Show a visual preview of the proposed system before asking for approval: color roles, typography, spacing, shape, and representative components. Include theme or responsive variants when relevant. A component showcase is preferred when the tools support it; otherwise use a clear visual token sheet or diagram. Label recommendations and unknowns; do not present an unapproved direction as an established brand decision.
+11. Separate user requirements, confirmed evidence, assumptions, recommendations, and unknowns.
+12. Explain which visual foundations and component choices the user is being asked to approve. If a suitable visual preview cannot be produced, state the limitation and provide the best supported alternative.
 
 Do not create or modify tokens, components, styles, or files. Present the proposal and wait for explicit approval.
