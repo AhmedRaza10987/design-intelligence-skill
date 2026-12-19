@@ -199,8 +199,6 @@ For material visual or workflow changes, include the visual proposal required by
 
 Use the audit, plan, and evidence formats in `references/audit-and-reporting.md`. Verify affected pages and complete workflows using `references/verification.md`.
 
-Use the audit, plan, and evidence formats in `references/audit-and-reporting.md`. Verify affected pages and complete workflows using `references/verification.md`.
-
 Severity levels:
 
 - P0 — Critical business, security, data, or task failure.
