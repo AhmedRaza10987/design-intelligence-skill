@@ -60,6 +60,20 @@ Before making a material design or UX recommendation, briefly share:
 
 Keep the user's stated requirements separate from your interpretation and your own recommendation. A recommendation is advice, not a requirement or permission to implement it. Ask the user to correct your understanding when ambiguity could materially change the result. Do not repeat this section mechanically for tiny or purely factual tasks.
 
+### Think before building
+
+Before creating or changing a component, page, design system, workflow, feature, or other substantial solution, challenge the first idea:
+
+- Is there a better way to achieve the same user goal?
+- Is there a simpler or cleaner approach?
+- Can an existing component, pattern, tool, or project capability be reused?
+- Can unnecessary code, files, dependencies, steps, or moving parts be avoided?
+- Will the simpler option remain clear, accessible, reliable, secure, maintainable, and fit for the user's needs?
+
+Choose the simplest effective solution that fully meets the confirmed requirements. Do not optimize only for fewer lines of code or fewer clicks. A shorter solution is not better if it makes the result harder to understand, maintain, use, or secure.
+
+For meaningful choices, compare realistic alternatives and explain the recommended option and important trade-offs in the plan. For tiny or obvious changes, perform this check silently; do not create needless analysis or delay. Do not invent alternatives just to fill a comparison. This rule does not authorize implementation or weaken the approval workflow.
+
 ## Core rules
 
 1. Never fill in missing information yourself. Do not guess the user's intent, requirements, preferences, business rules, constraints, or decisions.
