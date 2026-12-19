@@ -50,6 +50,21 @@ For each important user task, verify:
 
 Adapt the checklist to the real workflow. Do not invent steps that the product does not have.
 
+## Optional verification tools
+
+Use tools that are already available in the project or environment. First inspect the project configuration and available commands; do not assume a tool is installed.
+
+| Tool type | Useful for | Important limit |
+|---|---|---|
+| Browser automation (for example, Playwright) | Real page behavior, responsive viewports, keyboard flows, and end-to-end tasks | A passing script covers only the scenarios it actually tests |
+| Accessibility checks (for example, axe-core) | Finding common automated accessibility issues | Automated checks do not replace keyboard and screen-reader testing |
+| Performance audits (for example, Lighthouse) | Lab measurements for loading, performance, and accessibility signals | Lab results are not the same as real-user performance |
+| Browser developer tools | Console errors, network requests, layout, and runtime behavior | Results depend on the tested browser, device, and conditions |
+
+If a suitable tool is missing, report the gap and use a safe manual method where possible. Do not install packages, add dependencies, change project configuration, or alter architecture just to run an optional check unless the owner approves that change.
+
+Record the tool and version, test environment, viewport/device, network and CPU conditions where relevant, exact scenario, and result. Keep automated and manual findings distinct. A tool's green result is not proof that the whole product is correct.
+
 ## Evidence record
 
 For each checked item, record:
