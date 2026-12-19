@@ -1,6 +1,6 @@
 # Claude Code Integration
 
-< EXPERIMENTAL — NOT VERIFIED >
+**EXPERIMENTAL — NOT VERIFIED**
 
 This guide describes the intended setup. The core skill can be provided as project files, but the shortcut wrappers have not yet been tested in a named Claude Code version. Do not treat this as a compatibility guarantee.
 
