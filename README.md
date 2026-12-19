@@ -50,7 +50,7 @@ Copying the folder does not automatically configure an AI agent to discover the 
 Integration guides explain how to provide the skill to each agent. They do not claim automatic discovery or compatibility. An integration should be marked tested only after it has been run with a named agent version and its result recorded.
 
 ## License
-The repository owner has selected MIT. The official license text is pending confirmation of the exact copyright holder name. Until that text is added, do not assume reuse or redistribution is granted.
+Licensed under the MIT License. See [LICENSE](design-intelligence/LICENSE) for the full terms.
 
 ## Contributing
 Explain the problem and intended scope before proposing changes. Keep the universal core reusable: project-specific architecture, branding, security, and technology rules belong in optional adapters, not universal references. Never claim a test passed unless it was actually run.
