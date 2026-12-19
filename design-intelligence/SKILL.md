@@ -1,3 +1,12 @@
+---
+name: design-intelligence
+description: Helps AI agents audit, plan, design, and improve software interfaces and user experiences. Use when creating or improving design systems, UI components, page layouts, workflows, accessibility, responsive behavior, motion, interface writing, or performance.
+license: MIT
+metadata:
+  author: BigSky
+  version: "0.1.0"
+---
+
 # Universal Design Intelligence Skill
 
 Version: 0.1.0 (draft — not yet released)
@@ -110,4 +119,4 @@ Severity levels:
 
 ## License
 
-See LICENSE. The license has not yet been selected. The owner must choose one before public release.
+This package is licensed under the MIT License. See [LICENSE](LICENSE) for the full terms.
