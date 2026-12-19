@@ -22,11 +22,28 @@ If the user says the project is starting from scratch but useful files already e
 
 ## Default workflow
 
-The default is design-first: understand the product, shape and approve its experience, then build it in controlled technical stages.
+The default is design-first, but implementation scope is the user's choice. The skill must support design work on its own and optionally build the frontend, backend, or complete product.
 
-AUDIT STARTING POINT → PRODUCT DISCOVERY → PRODUCT PLAN → EXPERIENCE DESIGN → DESIGN APPROVAL → TECHNICAL FOUNDATION PLAN → FRONTEND → BACKEND → INTEGRATION → VERIFY
+AUDIT STARTING POINT → PRODUCT DISCOVERY → PRODUCT PLAN → BUILD SCOPE DECISION → EXPERIENCE DESIGN → DESIGN APPROVAL → (OPTIONAL IMPLEMENTATION) → VERIFY
 
-This order is a default, not a rigid rule. Backend, data, security, legal, integration, or platform constraints may affect the experience. Discover those constraints early and resolve important dependencies before committing to designs or implementation. Do not postpone essential backend decisions until after the frontend is complete.
+During discovery, identify backend, data, security, legal, integration, and platform constraints even when the user wants design only. This keeps the design feasible without forcing backend implementation. The sequence is flexible when a confirmed dependency requires it; explain the reason and get approval for material changes.
+
+## Choose the delivery scope
+
+Before detailed design planning, establish what the user wants delivered. Inspect the project and supplied material first; do not ask the user to choose work that is already clearly decided.
+
+Supported scopes:
+
+1. **Design only** — product definition, user journeys, visual direction, design system, screen designs/wireframes, interaction states, responsive behavior, component specifications, and design handoff. Do not build application code, frontend, or backend.
+2. **Design + frontend** — deliver the approved design and implement the interface. Use clearly labelled mock data or agreed API contracts where a real backend is not part of the scope. Do not create backend services or imply mock operations are real.
+3. **Design + frontend + backend** — deliver the approved experience and implement the complete product, including backend services, data, authentication, integrations, and deployment work where required and approved.
+4. **Design for an existing backend** — inspect the existing API, data model, permissions, and real capabilities, then design the interface around those constraints. Backend changes are out of scope unless separately approved.
+
+If scope is not clear and it materially changes the deliverable, ask the user. Recommend the smallest scope that meets the stated goal and explain meaningful trade-offs. A recommendation is not a decision: wait for the user's choice. The user may also define a different scope.
+
+Do not assume backend development is required just because this workflow can support it. Do not assume frontend or backend implementation is wanted because the user asked for design. The selected scope controls which implementation phases run.
+
+Even in design-only work, inspect known technical constraints and flag feasibility questions. This is discovery and design planning, not permission to change code or infrastructure.
 
 ## Phase 1 — Understand the product
 
@@ -63,7 +80,9 @@ Show the user what you understood and recommend a sensible scope. Identify the s
 
 For a substantial product, show a journey or workflow diagram. Do not present recommendations as approved requirements.
 
-## Phase 3 — Design the experience first
+## Phase 3 — Design the experience
+
+This phase applies to every scope, including design-only work. The approved design is a valid final deliverable; implementation is optional and depends on the user's selected scope.
 
 Use `design-system.md`, `page-layouts.md`, `component-architecture.md`, and other relevant references.
 
@@ -100,6 +119,8 @@ Approval of the design does not automatically approve technical architecture, ba
 
 ## Phase 5 — Technical foundation and dependency plan
 
+Run this phase at the level required by the selected scope. For design-only work, inspect the available technical context and record feasibility constraints and unknowns; do not produce an implementation architecture beyond what is needed to make responsible design decisions. For frontend or full-product work, prepare the relevant technical plan before coding.
+
 Before coding, inspect the actual environment and prepare a technical plan appropriate to the product.
 
 Cover the relevant items:
@@ -121,6 +142,8 @@ Show dependencies, affected areas, risks, safeguards, and rollback where appropr
 
 ## Phase 6 — Build the frontend in approved stages
 
+Run this phase only when the selected scope includes frontend implementation.
+
 Once the design and required technical contracts are approved:
 
 1. Establish only the necessary project foundation.
@@ -136,6 +159,8 @@ Keep mock data visibly separate from real services. Never imply that a mock oper
 Use the standard approval workflow for material changes. Verify each meaningful stage before building further on top of it.
 
 ## Phase 7 — Plan and build the backend
+
+Run this phase only when the selected scope includes backend implementation or the user separately approves backend changes. For design-only, frontend-only, and design-for-existing-backend scopes, do not build a new backend.
 
 Use the approved product requirements and frontend/API contracts to plan the backend.
 
@@ -157,6 +182,8 @@ Get explicit approval of the backend plan before implementing it. Then implement
 
 ## Phase 8 — Integrate and verify the complete product
 
+Run full frontend/backend integration only when both are in scope. For design-only work, verify the design deliverables against the approved brief, journeys, responsive requirements, and accessibility expectations. For frontend-only work, verify the implemented interface and clearly report mocked or unconnected behavior. For design against an existing backend, verify the design against inspected API and permission evidence; do not claim live integration unless it was tested.
+
 Connect the real frontend and backend. Replace temporary mock behavior only when the corresponding real service is ready and tested.
 
 Verify:
@@ -174,6 +201,8 @@ Verify:
 Use the verification reference. Test dependent workflows, not only the newly added feature or happy path. Mark unavailable checks as NOT VERIFIED. Critical unresolved failures block completion.
 
 ## Phase 9 — Final handover
+
+Tailor the handover to the selected scope. A design-only handover should include the approved product definition, design system, screens, journeys, component/state specifications, responsive and accessibility notes, open technical constraints, and implementation-ready design references. Do not report unbuilt frontend or backend work as incomplete when it was outside the agreed scope.
 
 Provide a concise report containing:
 
