@@ -22,12 +22,12 @@ The universal core defines the process. Optional adapters hold rules for a parti
 
 ## How it works
 1. Provide the agent with SKILL.md.
-2. Follow AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY.
+2. Follow AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY by default.
 3. Load only the references needed for the current task.
 4. Load a project adapter only when one exists and applies.
 5. Record evidence, test results, and anything not verified.
 
-The core is the shared source of truth. Do not duplicate its instructions inside agent integrations or project adapters.
+A low-risk micro-fix may use a shortened process only when the user explicitly asks for the direct change and no stricter project approval rule applies. The core is the shared source of truth. Do not duplicate its instructions inside agent integrations or project adapters.
 
 ## Installation
 
@@ -37,7 +37,7 @@ Recommended: install directly with the skills CLI:
 npx skills add https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill/tree/main/design-intelligence
 ```
 
-To preview the skill before installing it, add `--list` to the command.
+This follows the CLI's direct GitHub skill-folder URL format. A successful live installation test for this repository is still NOT VERIFIED. If installation fails, check the installed CLI's current Node.js and CLI version requirements, or use the manual method below.
 
 For manual installation, copy the complete `design-intelligence/` directory into a location the agent can read. Then:
 
@@ -71,7 +71,7 @@ Native invocation depends on the agent:
 - **Gemini CLI:** copy `integrations/gemini/commands/*.toml` into the project's `.gemini/commands/` folder. Use the matching `/design-audit` style command.
 - **Codex:** copy each folder under `integrations/codex/skills/` into the project's `.agents/skills/` folder. Invoke with `$design-audit`, `$design-plan`, etc., or select from `/skills`. These are skill invocations, not custom slash commands.
 
-The wrappers point back to the portable definitions and the universal core. Keep the full package available so those paths can be read. The command files and wrappers are NOT VERIFIED in live agent versions yet.
+The wrappers point to the portable definitions and universal core. Keep the full package available so those paths can be read. All native wrappers are EXPERIMENTAL and NOT VERIFIED in live agent versions. When you update the package, recopy any wrappers you previously copied into separate agent configuration folders; those separate copies are not guaranteed to update with the core skill.
 
 ## Selecting references
 - Read the task and identify the work areas.
@@ -89,6 +89,7 @@ The wrappers point back to the portable definitions and the universal core. Keep
 - The universal core's approval, security, and protected-behavior rules always remain in force.
 
 ## Example: improving a checkout experience
+
 Load SKILL.md, references/page-layouts.md, references/component-architecture.md, references/accessibility.md, references/reliability-and-recovery.md, and references/verification.md.
 If a project adapter contains checkout, payment, or architecture rules, load only those relevant adapter documents too.
 
@@ -119,15 +120,18 @@ If a project adapter contains checkout, payment, or architecture rules, load onl
 - Codex: integrations/codex.md
 - Other agents: integrations/manual.md
 
-Each integration remains NOT VERIFIED until tested with a named version and recorded test result.
+Each native wrapper remains NOT VERIFIED until tested with a named version and recorded test result.
 
 ## Creating a project adapter
+
 See adapters/README.md. Keep project-specific architecture, security, branding, components, and performance rules out of the universal references.
 
 ## Reporting problems
+
 Use references/audit-and-reporting.md for findings and plans. Use references/verification.md to report page and workflow test results. Clearly separate measured, calculated, estimated, and NOT VERIFIED claims.
 
 ## License
+
 This package is licensed under the MIT License. See [LICENSE](LICENSE) for the full terms.
 
 ## Known limitations
