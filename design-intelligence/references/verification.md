@@ -86,3 +86,8 @@ For each checked item, record:
 - Critical unresolved failures block completion.
 - Do not claim accessibility, security, or performance compliance from a partial check.
 - Preserve evidence so another person can understand what was tested.
+
+
+## Source-based visual reconstruction
+
+A screenshot is not required to understand an existing page. First inspect the available markup, CSS, JavaScript, assets, and relevant configuration, then produce a source-based Visual Structure Map. Use `code-to-visual-reconstruction.md` and `css-structural-visualization.md`. Browser or screenshot checks are optional and useful for confirming exact rendering, clipping, or runtime behavior. Record code-inferred and runtime-confirmed findings separately; pixel-level appearance remains NOT VERIFIED until actually inspected.
