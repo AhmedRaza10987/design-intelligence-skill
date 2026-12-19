@@ -101,6 +101,14 @@ A visual proposal is part of PLAN, not implementation or verification. It does n
 
 For tiny text-only fixes or purely factual tasks, do not create unnecessary visuals. Use judgment; visual-first planning applies when a visual or structural decision materially affects the result.
 
+## Greenfield projects
+
+When creating a new product in an empty or near-empty folder, use `references/greenfield-project-workflow.md`. It covers product discovery, design-first planning and approval, technical foundations, frontend and backend stages, integration, and final verification.
+
+Treat an empty folder differently from an existing application. Inspect first, do not invent missing requirements, and do not begin implementation before the relevant approval gates. Consider backend, data, security, and integration constraints during discovery so the approved design remains technically feasible.
+
+Design is the core deliverable; implementation is optional and must follow the user's chosen scope. Establish whether the user wants design only, design + frontend, design + frontend + backend, or design for an existing backend. Never assume backend development is required. Discover technical constraints early, but only implement the layers the user has approved. Adjust the order when a confirmed dependency requires it; explain the reason and get approval for material changes.
+
 ## Core rules
 
 1. Never fill in missing information yourself. Do not guess the user's intent, requirements, preferences, business rules, constraints, or decisions.
@@ -127,6 +135,7 @@ Load only the references needed for the current task. Use the task table to find
 
 | Task area | Reference |
 |---|---|
+| Creating a new product from an empty or near-empty project | references/greenfield-project-workflow.md |
 | Understanding the business | references/business-discovery.md |
 | Design system work | references/design-system.md |
 | Component reuse and ownership | references/component-architecture.md |
