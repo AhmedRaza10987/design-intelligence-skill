@@ -52,7 +52,7 @@ See the agent-specific guides in `design-intelligence/integrations/`. All native
 |---|---|
 | SKILL.md | Universal rules and workflow |
 | commands/ | Portable task shortcut definitions |
-| references/ | Focused guidance loaded only when relevant |
+| references/ | Focused guidance loaded only when relevant, including code-to-visual reconstruction and hybrid design references |
 | integrations/ | Setup guidance and experimental native shortcut wrappers |
 | adapters/ | Optional project-specific rules, separate from the universal core |
 | README.md | Full package documentation |
