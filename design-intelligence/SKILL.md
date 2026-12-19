@@ -75,9 +75,9 @@ Load only the references needed for the current task. Use the task table to find
 | Understanding the business | references/business-discovery.md |
 | Design system work | references/design-system.md |
 | Component reuse and ownership | references/component-architecture.md |
-| Reconstructing a page from source code | references/code-to-visual-reconstruction.md |
-| Mapping CSS layout and visual structure | references/css-structural-visualization.md |
-| Finding and comparing design references | references/design-reference-intelligence.md |
+| Reconstructing the whole page from HTML/templates, CSS, JavaScript, data, and assets | references/code-to-visual-reconstruction.md |
+| Tracing CSS cascade, layout relationships, positioning, or responsive rules for specific regions | references/css-structural-visualization.md |
+| Discovering, comparing, or recommending external design systems, libraries, patterns, or component combinations | references/design-reference-intelligence.md |
 | Component states | references/component-states.md |
 | Page structure and layouts | references/page-layouts.md |
 | Workflow friction and efficiency | references/workflow-efficiency.md |
@@ -90,7 +90,7 @@ Load only the references needed for the current task. Use the task table to find
 | Audit reports and plans | references/audit-and-reporting.md |
 | Page and workflow verification | references/verification.md |
 
-Do not load every reference by default. Load additional references when the task expands.
+Do not load every reference by default. Load only the reference whose trigger matches the current question. Load both visual-analysis references only when the task requires both whole-page reconstruction and detailed CSS relationship mapping. Load design-reference intelligence only when external pattern research or component recommendations are needed. Load additional references when the task expands.
 
 ## Task shortcuts
 
@@ -107,9 +107,11 @@ Agent-specific wrappers are provided under `integrations/claude/`, `integrations
 
 ## Source-based visual understanding
 
-When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Clearly label code-inferred conclusions, runtime-confirmed facts, confidence, and NOT VERIFIED details. Do not claim pixel-perfect rendering from source alone.
+When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Clearly label code-inferred conclusions, runtime-confirmed facts, confidence, and NOT VERIFIED details. This reconstruction is for AUDIT and PLAN only. It is not visual or functional proof, cannot satisfy the VERIFY gate, and must never be reported as a passed verification. Do not claim pixel-perfect rendering from source alone.
 
-Use `references/code-to-visual-reconstruction.md` and `references/css-structural-visualization.md` for this work. Use `references/design-reference-intelligence.md` when searching for patterns or recommending component combinations.
+Use `references/code-to-visual-reconstruction.md` for whole-page source reconstruction. Use `references/css-structural-visualization.md` when tracing detailed CSS structure, cascade, positioning, or responsive relationships. Use both only when both scopes are required. Use `references/design-reference-intelligence.md` when searching for patterns or recommending component combinations.
+
+Source reconstruction supports AUDIT and PLAN only. It never satisfies VERIFY. VERIFY requires checks of the actual running interface and relevant user workflows using available browser, runtime, device, or manual methods. If those checks cannot be performed, mark them NOT VERIFIED.
 
 ## Project adapters
 
