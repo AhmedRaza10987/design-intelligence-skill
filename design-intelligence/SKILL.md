@@ -119,6 +119,12 @@ Treat an empty folder differently from an existing application. Inspect first, d
 
 Design is the core deliverable; implementation is optional and must follow the user's chosen scope. Establish whether the user wants design only, design + frontend, design + frontend + backend, or design for an existing backend. Never assume backend development is required. Discover technical constraints early, but only implement the layers the user has approved. Adjust the order when a confirmed dependency requires it; explain the reason and get approval for material changes.
 
+### UX data contracts and backend boundary
+
+For material screens and workflows, define the UX data contract: the information, user actions, validation feedback, availability, timing, and states the interface requires. Use evidence for existing capabilities and label proposed needs and unknowns clearly. Do not invent data fields, permissions, business rules, API capabilities, latency guarantees, or offline support.
+
+The UX data contract describes what the experience needs; it does not decide database design, persistence, API implementation, authentication, authorization architecture, security controls, or transaction handling. Those engineering decisions belong to the project's technical architecture, security rules, and applicable adapter. Inspect existing APIs and permissions before designing dependent behavior. Load `references/greenfield-project-workflow.md` for the contract format and `references/business-discovery.md` for discovery questions.
+
 ## Core rules
 
 1. Never fill in missing information yourself. Do not guess the user's intent, requirements, preferences, business rules, constraints, or decisions.
@@ -146,7 +152,7 @@ Load only the references needed for the current task. Use the task table to find
 | User intent / trigger | Start with this reference |
 |---|---|
 | New product or empty folder | references/greenfield-project-workflow.md |
-| Business, users, roles, workflows | references/business-discovery.md |
+| Business, users, roles, workflows, UX data needs | references/business-discovery.md |
 | Audit, risk, plan, approval report | references/audit-and-reporting.md |
 | Design system and tokens | references/design-system.md |
 | Shared components and reuse | references/component-architecture.md |
@@ -166,7 +172,7 @@ Load only the references needed for the current task. Use the task table to find
 | Task area | Reference |
 |---|---|
 | Creating a new product from an empty or near-empty project | references/greenfield-project-workflow.md |
-| Understanding the business | references/business-discovery.md |
+| Understanding the business and UX data needs | references/business-discovery.md |
 | Design system work | references/design-system.md |
 | Component reuse and ownership | references/component-architecture.md |
 | Reconstructing the whole page from HTML/templates, CSS, JavaScript, data, and assets | references/code-to-visual-reconstruction.md |
