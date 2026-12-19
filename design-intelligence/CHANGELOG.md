@@ -7,7 +7,7 @@
 - Expanded package documentation with a clearer feature overview, installation steps, examples, package structure, limitations, and release checks.
 
 ### Changed
-- Clarified the MIT license decision while keeping the license text pending confirmation of the copyright holder.
+- Added the MIT license with the confirmed copyright notice: `Copyright (c) 2026 BigSky`.
 - Improved repository navigation between the root README and the skill package documentation.
 
 ### Verification
