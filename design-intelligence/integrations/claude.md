@@ -2,23 +2,38 @@
 
 ## Purpose
 
-This guide explains how to make the Universal Design Intelligence Skill available to Claude Code. It does not guarantee automatic discovery or compatibility with every Claude Code version.
+This guide explains how to make the Universal Design Intelligence Skill available to Claude Code. The setup instructions describe the intended layout; compatibility remains NOT VERIFIED until tested with a named Claude Code version.
 
-## Placement
+## Install the core skill
 
-1. Copy the complete `design-intelligence/` directory into the project or a shared location Claude Code can read.
-2. Keep `SKILL.md`, `references/`, `integrations/`, and `adapters/` together so relative paths remain valid.
-3. Use the skill or instruction mechanism supported by the installed Claude Code version. Follow its current official documentation for the exact location and configuration format.
+1. Keep the complete `design-intelligence/` directory in the project or another location Claude Code can read.
+2. Keep `SKILL.md`, `commands/`, `references/`, `integrations/`, and `adapters/` together.
+3. Use the skill or instruction mechanism supported by the installed Claude Code version. Follow its current official documentation for exact locations and configuration.
+
+## Install shortcut commands
+
+Copy the six Markdown files from `integrations/claude/commands/` into the project's `.claude/commands/` directory.
+
+The intended commands are:
+
+- `/design-audit`
+- `/design-plan`
+- `/design-system`
+- `/design-page`
+- `/design-review`
+- `/design-verify`
+
+Each command wrapper points to its portable definition in `commands/` and the universal `SKILL.md`. Keep the core package available at the documented path, or adjust the paths in the wrapper files to match your installation.
 
 ## Loading
 
 1. Open or provide `SKILL.md` first.
 2. Tell Claude which task is being performed.
 3. Provide only the references listed for that task in `SKILL.md`.
-4. Provide only the relevant project adapter documents, if an adapter exists.
+4. Provide only relevant project adapter documents, if an adapter exists.
 5. Ask Claude to identify missing files or unavailable tools before relying on them.
 
-Do not assume that placing the folder in the repository automatically loads it. If no supported automatic mechanism is configured, explicitly reference the entry file in the task or project instructions.
+Do not assume that placing the folder in the repository automatically loads the core skill.
 
 ## Working rules
 
@@ -30,4 +45,4 @@ If a reference is missing, report it. Do not invent its contents. If Claude cann
 
 ## Verification status
 
-Compatibility with Claude Code is NOT VERIFIED. To verify, record the Claude Code version, installation method, date, task used, files loaded, and actual result.
+Claude command wrappers are NOT VERIFIED. To verify, record the Claude Code version, installation method, date, command invoked, files loaded, and actual result.
