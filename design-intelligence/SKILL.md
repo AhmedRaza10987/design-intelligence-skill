@@ -35,8 +35,8 @@ Default workflow:
 
 AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY
 
-- AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence.
-- PLAN: Explain the goal, affected files or areas, proposed changes, risks, tests, and rollback.
+- AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence. Assess the potential impact and risks of likely changes, including dependencies and possible breakages.
+- PLAN: Explain the goal, affected files or areas, proposed changes, dependencies, risks, safeguards, tests, and rollback.
 - APPROVAL: Get explicit approval from the authorized owner before implementation or project-file changes.
 - IMPLEMENT: After approval, make the smallest safe change that solves the agreed problem.
 - VERIFY: Check the affected pages and complete user workflows. Mark anything not checked as NOT VERIFIED.
@@ -91,7 +91,8 @@ For meaningful choices, compare realistic alternatives and explain the recommend
 13. Do not present estimated improvements as measured results.
 14. Use NOT VERIFIED when a check cannot be performed.
 15. Critical unresolved failures block completion.
-16. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
+16. During every relevant audit, assess the risks of the proposed changes—not only the problems being fixed. Identify affected areas, dependencies, possible breakages, safeguards, and what remains unknown.
+17. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
 
 ## Reference loading
 
