@@ -1,0 +1,21 @@
+{
+  "config": {
+    "default": true,
+
+    // Existing repository conventions: these rules currently produce
+    // formatting-only findings in legacy docs and generated agent wrappers.
+    // Keep all other default Markdown checks enabled.
+    "MD009": false,
+    "MD012": false,
+    "MD013": false,
+    "MD022": false,
+    "MD024": false,
+    "MD032": false,
+    "MD034": false,
+    "MD036": false,
+    "MD041": false,
+    "MD047": false,
+    "MD058": false,
+    "MD060": false
+  }
+}
