@@ -6,6 +6,8 @@ Understand how an interface is likely structured and presented by reading its so
 
 This is a reasoned reconstruction from HTML, CSS, JavaScript, templates, configuration, content, and assets. It is not a pixel-perfect browser render. Keep those two claims separate.
 
+**Workflow boundary: this document supports AUDIT and PLAN only. A source-based reconstruction, Visual Structure Map, confidence rating, or code review is never visual proof and never satisfies the VERIFY gate. VERIFY requires separate checks of the running interface and relevant workflows. If runtime/browser/device checks are unavailable, report them as NOT VERIFIED; do not convert source-based confidence into a verification PASS.**
+
 ## Inspect the complete evidence
 
 Inspect what is available before describing the page:
