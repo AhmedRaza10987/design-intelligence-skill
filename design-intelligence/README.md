@@ -30,7 +30,14 @@ The universal core defines the process. Optional adapters hold rules for a parti
 The core is the shared source of truth. Do not duplicate its instructions inside agent integrations or project adapters.
 
 ## Installation
-1. Copy the complete design-intelligence/ directory into a location the agent can read.
+
+Recommended: install directly with the skills CLI:
+
+```bash
+npx skills add https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill/tree/main/design-intelligence
+```
+
+To preview the skill before installing it, add `--list` to the command. To install manually, copy the complete design-intelligence/ directory into a location the agent can read.
 2. Open or provide SKILL.md as the entry point.
 3. Make sure the agent can also read the references/ directory.
 4. For each task, provide only the relevant reference files listed in SKILL.md.
