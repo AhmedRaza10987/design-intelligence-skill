@@ -19,7 +19,5 @@ Create a plan for the user's requested design or UX work.
 8. Identify user-stated requirements, confirmed facts, assumptions, recommendations, unknowns, and NOT VERIFIED items separately.
 9. Keep the plan within the user's requested scope and preserve business logic, security, permissions, data integrity, and architecture.
 10. Present the visual proposal with a concise list of decisions the user is being asked to approve. If the user requests changes, revise the proposal before implementation.
-7. Identify user-stated requirements, confirmed facts, assumptions, recommendations, unknowns, and NOT VERIFIED items separately.
-8. Keep the plan within the user's requested scope and preserve business logic, security, permissions, data integrity, and architecture.
 
 This command is PLAN ONLY. Do not edit files or begin implementation. End by asking for explicit approval.
