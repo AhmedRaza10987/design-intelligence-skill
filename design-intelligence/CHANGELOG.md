@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Fixed
+- Added the required Agent Skills YAML frontmatter (`name` and `description`) to `SKILL.md`.
+- Corrected the core skill's license statement to match the MIT license.
+
+### Changed
+- Added direct `npx skills add` installation instructions to the root and package READMEs.
+
 ### Added
 - Added a repository-root README as the public landing page.
 - Expanded package documentation with a clearer feature overview, installation steps, examples, package structure, limitations, and release checks.
@@ -21,7 +28,6 @@
 - Initial universal core and focused reference documents.
 - Agent integration guides (compatibility not yet verified).
 - Generic project adapter guidance and template.
-- License placeholder pending owner details.
 
 ### Changed
 - Clarified that explicit owner approval is required before every implementation or project-file change, including local work.
