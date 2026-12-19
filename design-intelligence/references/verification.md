@@ -65,6 +65,12 @@ If a suitable tool is missing, report the gap and use a safe manual method where
 
 Record the tool and version, test environment, viewport/device, network and CPU conditions where relevant, exact scenario, and result. Keep automated and manual findings distinct. A tool's green result is not proof that the whole product is correct.
 
+## Change-impact regression checks
+
+Use the audit's impact map to build a focused regression checklist. Verify the changed behavior and the important existing behaviors that depend on it. Include shared-component consumers, related workflows, responsive layouts, permissions, data compatibility, and integrations when they are in the impact scope.
+
+Do not test only the new happy path. Check likely failure paths and neighboring behavior that could regress. Prioritize tests according to the assessed risk. If an affected area cannot be tested, record it as NOT VERIFIED and explain the remaining risk; do not treat a passing test in one area as proof that other dependants are safe.
+
 ## Evidence record
 
 For each checked item, record:
