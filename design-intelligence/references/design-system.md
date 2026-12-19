@@ -89,3 +89,7 @@ Build one in this order:
 - Show all states (component-states.md).
 - Show responsive behavior.
 - Show the showcase to the owner before implementation.
+
+## Reference discovery
+
+When choosing or combining patterns and components, use `design-reference-intelligence.md`. Prefer official and maintained sources, compare alternatives against the product's users and constraints, and record source, URL, version, licence, and date checked. Use the optional local reference library when the project has one. Do not treat inspiration as permission to copy restricted work or as automatic approval.
