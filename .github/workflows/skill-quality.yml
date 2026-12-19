@@ -5,46 +5,111 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  markdown-lint:
+    name: Markdown lint
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install pinned Markdown linter
+        run: npm install --global markdownlint-cli2@0.25.0
+      - name: Lint Markdown
+        run: markdownlint-cli2 "**/*.md" "#node_modules"
+
+  file-validation:
+    name: Validate skill files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Markdown linter
-        run: npm install --global markdownlint-cli2
-      - name: Lint Markdown
-        run: markdownlint-cli2 "**/*.md" "#node_modules"
       - name: Validate frontmatter, JSON, TOML, and internal links
         run: |
           python - <<'PY'
-          import json, pathlib, re, sys, tomllib
+          import json
+          import pathlib
+          import re
+          import sys
+          import tomllib
+
           root = pathlib.Path(".").resolve()
           errors = []
-          skill = pathlib.Path("design-intelligence/SKILL.md").read_text(encoding="utf-8")
-          if not skill.startswith("---\n") or "\n---\n" not in skill[4:]:
-              errors.append("SKILL.md frontmatter is missing or malformed")
-          else:
-              frontmatter = skill.split("---\n", 2)[1]
-              match = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
-              if not match: errors.append("SKILL.md description is missing")
-              elif len(match.group(1)) > 1024: errors.append("SKILL.md description exceeds 1024 characters")
-          for f in root.rglob("*.json"): json.loads(f.read_text(encoding="utf-8"))
-          for f in root.rglob("*.toml"): tomllib.loads(f.read_text(encoding="utf-8"))
-          for f in root.rglob("*.md"):
-              if any(x.startswith(".") for x in f.relative_to(root).parts): continue
-              body = f.read_text(encoding="utf-8")
-              for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", body):
-                  target = target.split("#", 1)[0]
-                  if not target or "://" in target or target.startswith("mailto:"): continue
-                  if not (f.parent / target).resolve().exists():
-                      errors.append(f"{f.relative_to(root)} -> {target}")
+
+          def report_file_error(path, label, error):
+              errors.append(f"{path}: {label}: {error}")
+
+          skill_path = pathlib.Path("design-intelligence/SKILL.md")
+          try:
+              skill = skill_path.read_text(encoding="utf-8")
+              if not skill.startswith("---\n") or "\n---\n" not in skill[4:]:
+                  errors.append(f"{skill_path}: frontmatter is missing or malformed")
+              else:
+                  frontmatter = skill.split("---\n", 2)[1]
+                  match = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
+                  if not match:
+                      errors.append(f"{skill_path}: description is missing")
+                  else:
+                      description = match.group(1).strip().strip('"').strip("'")
+                      if len(description) > 1024:
+                          errors.append(
+                              f"{skill_path}: description exceeds 1024 characters "
+                              f"({len(description)})"
+                          )
+          except OSError as error:
+              report_file_error(skill_path, "could not read", error)
+
+          for path in sorted(root.rglob("*.json")):
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+              except (OSError, json.JSONDecodeError) as error:
+                  report_file_error(path.relative_to(root), "invalid JSON", error)
+
+          for path in sorted(root.rglob("*.toml")):
+              try:
+                  tomllib.loads(path.read_text(encoding="utf-8"))
+              except (OSError, tomllib.TOMLDecodeError) as error:
+                  report_file_error(path.relative_to(root), "invalid TOML", error)
+
+          markdown_files = sorted(root.rglob("*.md"))
+          for path in markdown_files:
+              if any(part.startswith(".") for part in path.relative_to(root).parts):
+                  continue
+              try:
+                  body = path.read_text(encoding="utf-8")
+              except OSError as error:
+                  report_file_error(path.relative_to(root), "could not read", error)
+                  continue
+
+              for target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", body):
+                  target = target.strip().split("#", 1)[0]
+                  if (
+                      not target
+                      or "://" in target
+                      or target.startswith(("mailto:", "tel:", "data:"))
+                  ):
+                      continue
+                  target = target.split("?", 1)[0]
+                  if not (path.parent / target).resolve().exists():
+                      errors.append(f"{path.relative_to(root)} -> missing link target: {target}")
+
           if errors:
-              print("\n".join(errors)); sys.exit(1)
-          print("Frontmatter, JSON, TOML, and internal Markdown links passed.")
+              print("Validation failed:")
+              print("\n".join(f"- {error}" for error in errors))
+              sys.exit(1)
+
+          print(
+              f"Validation passed: frontmatter, "
+              f"{len(list(root.rglob('*.json')))} JSON files, "
+              f"{len(list(root.rglob('*.toml')))} TOML files, and "
+              f"{len(markdown_files)} Markdown files checked."
+          )
           PY
