@@ -107,7 +107,7 @@ When creating a new product in an empty or near-empty folder, use `references/gr
 
 Treat an empty folder differently from an existing application. Inspect first, do not invent missing requirements, and do not begin implementation before the relevant approval gates. Consider backend, data, security, and integration constraints during discovery so the approved design remains technically feasible.
 
-The default is to design and approve the product experience before building the frontend, then implement the backend and integrate the complete product. Adjust the order only when a confirmed technical or business dependency requires earlier backend work; explain the reason and get approval for material changes.
+Design is the core deliverable; implementation is optional and must follow the user's chosen scope. Establish whether the user wants design only, design + frontend, design + frontend + backend, or design for an existing backend. Never assume backend development is required. Discover technical constraints early, but only implement the layers the user has approved. Adjust the order when a confirmed dependency requires it; explain the reason and get approval for material changes.
 
 ## Core rules
 
