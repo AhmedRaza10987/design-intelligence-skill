@@ -79,6 +79,10 @@ The wrappers point to the portable definitions and universal core. Keep the full
 
 Classify the dominant page purpose: **Operate** (dashboards/business tools), **Transact** (checkout/forms), **Persuade** (marketing/discovery), or **Read** (documents/reports). A product or page can combine modes.
 
+## UX data contracts and backend boundaries
+
+For important screens and workflows, define what data and actions the interface needs, including field meaning, validation feedback, availability, timing, permissions, and relevant states. This UX data contract describes the experience requirements; it does not prescribe database, API, authentication, security, or transaction implementation. Those remain governed by the project's engineering rules and adapters. See the UX data contract boundary in `references/greenfield-project-workflow.md`.
+
 ## Persistent project design state
 
 For ongoing work, the skill may use one project-owned `DESIGN.md` or `docs/design-intelligence.md` as the source of approved design decisions. It checks for an existing equivalent first, reads it during audit, and updates it only during approved implementation. Recommendations and unknowns remain separate from approved decisions.
