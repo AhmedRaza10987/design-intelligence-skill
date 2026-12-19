@@ -1,8 +1,8 @@
 # Gemini Integration
 
-## Purpose
+< EXPERIMENTAL — NOT VERIFIED >
 
-This guide explains how to provide the Universal Design Intelligence Skill to a Gemini-based workflow. Exact file and context capabilities depend on the Gemini product and tools being used. The command wrapper layout remains NOT VERIFIED until tested in a named Gemini CLI version.
+This guide describes the intended setup for Gemini CLI. Exact file and context capabilities depend on the Gemini product and tools being used. The shortcut wrappers have not yet been tested in a named Gemini CLI version and are not a compatibility guarantee.
 
 ## Provide the core skill
 
@@ -39,7 +39,7 @@ These instructions apply to Gemini CLI custom commands. Do not assume the same c
 
 ## Working rules
 
-The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Gemini must wait for explicit owner approval before changing files.
+The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Gemini must follow the user's and project's approval requirements before changing files.
 
 ## Missing references and unavailable capabilities
 
@@ -47,4 +47,4 @@ If a reference cannot be attached or read, report the gap. Do not assume its con
 
 ## Verification status
 
-Gemini CLI command wrappers are NOT VERIFIED. To verify, record the exact Gemini CLI version, tooling, file-provisioning method, date, command invoked, and actual result.
+Shortcut wrappers are EXPERIMENTAL and NOT VERIFIED. Before calling this integration tested, record the exact Gemini CLI version, tooling, file-provisioning method, date, command invoked, and actual result.
