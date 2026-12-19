@@ -29,6 +29,32 @@ Keep these categories separate:
 
 Never fill gaps with guesses. Mark missing information UNKNOWN. Ask only when it could materially change the audit conclusion or plan; otherwise leave it unspecified. A recommendation is not an approved requirement and must not be implemented without the required approval.
 
+## Change impact and risk assessment
+
+An audit must assess both the problems found and the risks of changing the affected parts. Do not assume a change is safe because it looks small or is limited to one file.
+
+For each material proposed change:
+
+1. **Map the impact:** identify the files, shared components, pages, workflows, services, APIs, data, permissions, integrations, and user roles that may be affected. Include direct and indirect dependants where evidence allows.
+2. **Trace dependencies:** inspect imports, callers, shared styles/tokens, contracts, events, database relationships, configuration, and other connections relevant to the change.
+3. **Identify breakage scenarios:** explain what existing behavior could regress, including responsive layouts, accessibility, performance, security, data integrity, backward compatibility, and operational workflows where relevant.
+4. **Rate risk:** use Low, Medium, High, or Critical. Explain the reason, likely impact, and confidence. Risk is based on potential impact and likelihood—not lines changed or file count.
+5. **Name safeguards:** list focused regression tests, broader tests, backups or data checks, staged rollout, monitoring, and rollback steps where appropriate. Do not prescribe irrelevant safeguards.
+6. **Mark uncertainty:** if dependency coverage or impact cannot be established, say UNKNOWN or NOT VERIFIED. Do not call an area safe merely because it was not inspected.
+
+Use this compact report for each material change:
+
+| Proposed change | Affected areas and dependencies | Possible breakage | Risk | Safeguard / verification | Confidence |
+|---|---|---|---|---|---|
+
+Risk guide:
+- **Low:** narrow, reversible, well-understood impact with no critical dependency identified.
+- **Medium:** multiple affected areas or plausible user-facing regression; focused regression checks are needed.
+- **High:** shared or cross-workflow change, uncertain dependencies, sensitive data/security/permission impact, or difficult rollback.
+- **Critical:** credible risk of severe security, data loss/corruption, financial, safety, or core-business failure. Stop and escalate before implementation.
+
+Risk ratings are reasoned assessments, not guarantees. State the evidence and uncertainty behind them. If the proposed solution is not yet defined, assess the likely change areas at a high level and mark specifics UNKNOWN rather than inventing a precise impact map.
+
 ## Audit format
 
 Every audit should include:
@@ -70,8 +96,9 @@ A plan must include:
 - Existing components and rules to reuse.
 - Proposed changes.
 - Behavior and areas that will remain unchanged.
-- Risks and dependencies.
-- Tests and verification method.
+- Change-impact assessment, including affected areas, dependencies, possible breakages, and risk level.
+- Safeguards, regression tests, and verification method.
+- Rollback considerations.
 - Rollback considerations.
 - Approval status.
 
