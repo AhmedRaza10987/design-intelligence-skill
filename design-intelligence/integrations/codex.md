@@ -1,8 +1,8 @@
 # Codex Integration
 
-## Purpose
+< EXPERIMENTAL — NOT VERIFIED >
 
-This guide explains how to provide the Universal Design Intelligence Skill to Codex. Exact discovery behavior depends on the Codex product, version, and configuration. The shortcut skill wrappers remain NOT VERIFIED until tested in a named Codex version.
+This guide describes the intended setup for Codex. Exact discovery behavior depends on the Codex product, version, and configuration. The shortcut skill wrappers have not yet been tested in a named Codex version and are not a compatibility guarantee.
 
 ## Install the core skill
 
@@ -39,7 +39,7 @@ If the skill is not automatically discovered, explicitly reference `SKILL.md` in
 
 ## Working rules
 
-The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Codex must wait for explicit owner approval before changing files.
+The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Codex must follow the user's and project's approval requirements before changing files.
 
 ## Missing references and unavailable capabilities
 
@@ -47,4 +47,4 @@ Report missing files instead of guessing. If Codex cannot access the running app
 
 ## Verification status
 
-Codex shortcut skills are NOT VERIFIED. To verify, record the exact Codex product/version, configuration, date, shortcut invoked, files loaded, and actual result.
+Shortcut wrappers are EXPERIMENTAL and NOT VERIFIED. Before calling this integration tested, record the exact Codex product/version, configuration, date, shortcut invoked, files loaded, and actual result.
