@@ -4,57 +4,54 @@ Version: 0.1.0 (draft — not yet released)
 
 ## Purpose
 
-This skill helps an AI agent design, audit, and improve software user interfaces in a way that stays professional, evidence-based, and safe for the business.
+This skill helps an AI agent understand, design, audit, and improve software experiences in a way that is useful to people and safe for the business.
 
 It covers:
 
-- Business understanding before design.
+- Business and user understanding.
 - Design system discovery and creation.
-- Reusable component architecture.
-- Component states.
-- Page layouts.
-- Workflow efficiency.
-- UX principles used only with evidence.
-- Accessibility and responsive design.
-- Motion and animation.
-- Human-quality interface writing.
-- Performance on low-end devices and slow networks.
-- Reliability and recovery.
-- Audit and reporting.
-- Page verification.
+- Reusable component architecture and states.
+- Page layouts and navigation.
+- Workflow efficiency and UX principles.
+- Accessibility and responsive behavior.
+- Motion and interface writing.
+- Performance on constrained devices and networks.
+- Reliability, recovery, audit, and verification.
 
-This skill is universal. It does not depend on one business, language, framework, CSS system, or AI agent.
+The core is project-neutral. It does not require one business type, language, framework, design style, or AI agent. Use the project's actual platform and tools; web examples in references are examples, not universal requirements.
 
 ## Operating mode
 
-Follow this workflow for every design task:
+Follow this workflow for every task:
 
 AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY
 
-- AUDIT: Inspect the current state. Collect evidence.
-- PLAN: Write a plan with goal, files, changes, risks, tests, rollback.
-- APPROVAL: Stop and ask the owner before any implementation or file modification, including local project changes.
-- IMPLEMENT: Make the smallest change that solves the task.
-- VERIFY: Check every page and workflow. Mark anything not checked as NOT VERIFIED.
+- AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence.
+- PLAN: Explain the goal, affected files or areas, proposed changes, risks, tests, and rollback.
+- APPROVAL: Stop and ask the authorized owner for explicit approval before making any implementation change or modifying project files. This applies to local and external projects.
+- IMPLEMENT: After approval, make the smallest safe change that solves the agreed problem.
+- VERIFY: Check the affected pages and complete user workflows. Mark anything not checked as NOT VERIFIED.
 
-Never skip a step. Never claim a result you did not verify.
+Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never skip a step or claim a result you did not verify.
 
 ## Core rules
 
-1. Do not silently invent business requirements. Ask when evidence is missing.
-2. Do not replace an existing design system. Audit and improve it first.
-3. Do not create duplicate components or duplicate CSS.
-4. Preserve business logic, security, permissions, and architecture.
-5. Do not display success before the server confirms the operation.
-6. Do not remove important confirmations just to reduce clicks.
-7. Do not claim agent compatibility unless it has been tested.
-8. Do not claim an estimated improvement is a measured result.
-9. Use NOT VERIFIED when a check cannot be performed.
-10. Critical unresolved failures block completion.
+1. Do not invent business requirements. Inspect available sources first and ask only for essential missing facts.
+2. Separate confirmed facts, assumptions, unknowns, and items to verify.
+3. Do not replace an existing design system. Audit and reuse it first.
+4. Do not create duplicate components, tokens, or styles.
+5. Preserve business logic, security, permissions, data integrity, and architecture.
+6. Do not display success before the system confirms the operation.
+7. Do not remove important confirmations or safeguards just to reduce clicks.
+8. Do not claim agent, framework, or platform compatibility unless it has been tested.
+9. Do not present estimated improvements as measured results.
+10. Use NOT VERIFIED when a check cannot be performed.
+11. Critical unresolved failures block completion.
+12. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's approval, security, or protected-behavior rules.
 
 ## Reference loading
 
-Load only the references needed for the task. Each reference is a focused document.
+Load only the references needed for the current task. Use the task table to find them.
 
 | Task area | Reference |
 |---|---|
@@ -63,51 +60,54 @@ Load only the references needed for the task. Each reference is a focused docume
 | Component reuse and ownership | references/component-architecture.md |
 | Component states | references/component-states.md |
 | Page structure and layouts | references/page-layouts.md |
-| Clicks, steps, workflow friction | references/workflow-efficiency.md |
+| Workflow friction and efficiency | references/workflow-efficiency.md |
 | UX principles and heuristics | references/ux-principles.md |
-| Accessibility and responsive | references/accessibility.md |
+| Accessibility and responsive design | references/accessibility.md |
 | Motion and animation | references/motion-and-animation.md |
 | Interface text and labels | references/human-quality-writing.md |
-| Performance and slow networks | references/performance-and-low-network.md |
+| Performance and constrained networks | references/performance-and-low-network.md |
 | Failures and recovery | references/reliability-and-recovery.md |
-| Audit reports | references/audit-and-reporting.md |
-| Page verification | references/verification.md |
+| Audit reports and plans | references/audit-and-reporting.md |
+| Page and workflow verification | references/verification.md |
+
+Do not load every reference by default. Load additional references when the task expands.
 
 ## Project adapters
 
-An adapter holds project-specific rules. The universal core stays generic.
+An adapter contains optional rules for one project, product, or organization.
 
-Load an adapter only when working on that project. Load only the adapter documents relevant to the task. An adapter must not override the approval workflow, security rules, or protected-behavior rules.
+- Check `adapters/` for a matching project adapter.
+- If none exists, use the universal core only.
+- Load only the adapter documents that apply to the task.
+- Do not load unrelated adapter documents.
+- If adapter instructions conflict with this core, follow the core and report the conflict.
+- Never assume an adapter is complete, current, or approved. Check its source and version.
+- Do not copy one project's private or proprietary rules into another project's adapter.
 
-### Adapter discovery, selection, and loading
-
-- Check the `adapters/` folder for a folder matching the project.
-- If no matching folder exists, use the universal core only.
-- Select only the adapter documents relevant to the task.
-- Load them after SKILL.md and the needed references.
-- An adapter never overrides approval, security, or protected-behavior rules.
-
-Available adapters:
-
-- adapters/entire/ — reference adapter (project-specific rules).
-
-To add a new adapter, create `adapters/<your-project>/` and add only the documents the project needs. See README.md.
+See `adapters/README.md` for the adapter format and creation guidance.
 
 ## Agent integrations
 
-Thin guides for specific agents are in integrations/. They explain placement, discovery, and loading. They do not duplicate this skill.
+Guides for using this skill with different agents are in `integrations/`. They explain how to provide the files and load the relevant content. They do not duplicate this skill or guarantee automatic discovery.
 
 - integrations/claude.md
 - integrations/gemini.md
 - integrations/codex.md
 - integrations/manual.md
 
+Follow the actual loading method available in the installed agent. If automatic loading is not configured, provide the entry file and required references explicitly.
+
 ## Reporting
 
-Every audit uses the format in references/audit-and-reporting.md. Every page uses the checklist in references/verification.md.
+Use the audit, plan, and evidence formats in `references/audit-and-reporting.md`. Verify affected pages and complete workflows using `references/verification.md`.
 
-Severity levels: P0 critical, P1 serious, P2 noticeable, P3 minor.
+Severity levels:
+
+- P0 — Critical business, security, data, or task failure.
+- P1 — Serious main-workflow or accessibility failure.
+- P2 — Noticeable friction or performance problem.
+- P3 — Minor improvement or visual polish.
 
 ## License
 
-See LICENSE. The license is not yet chosen. The owner must select one before public release."
+See LICENSE. The license has not yet been selected. The owner must choose one before public release.
