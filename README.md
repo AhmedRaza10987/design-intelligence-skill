@@ -19,13 +19,18 @@ A reusable design and UX workflow for AI agents and product teams. Audit existin
 The agent inspects first, presents a plan, and waits for explicit approval before changing files. It then implements the approved scope and reports evidence, test results, and anything that remains NOT VERIFIED.
 
 ## Quick start
-1. Open the design-intelligence/ folder.
-2. Give your AI agent design-intelligence/SKILL.md as the entry point.
-3. Make sure the agent can read the relevant files in design-intelligence/references/.
-4. Follow the matching setup guide in design-intelligence/integrations/.
-5. Provide a project adapter only when one exists and applies.
 
-Copying the folder does not automatically configure an AI agent to discover the skill. Use the agent's supported instruction or skill-loading method, or provide the files directly.
+Install with the skills CLI:
+
+```bash
+npx skills add https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill/tree/main/design-intelligence
+```
+
+To preview the available skill before installing, add `--list` to the command.
+
+You can also install manually by copying the complete design-intelligence/ folder into a location your agent supports. Follow the matching guide in design-intelligence/integrations/.
+
+Installation does not guarantee that every agent automatically activates the skill. Use the agent's supported skill-loading method.
 
 ## Package structure
 | Path | Purpose |
