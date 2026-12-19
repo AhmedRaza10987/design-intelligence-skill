@@ -1,8 +1,8 @@
 # Claude Code Integration
 
-## Purpose
+< EXPERIMENTAL — NOT VERIFIED >
 
-This guide explains how to make the Universal Design Intelligence Skill available to Claude Code. The setup instructions describe the intended layout; compatibility remains NOT VERIFIED until tested with a named Claude Code version.
+This guide describes the intended setup. The core skill can be provided as project files, but the shortcut wrappers have not yet been tested in a named Claude Code version. Do not treat this as a compatibility guarantee.
 
 ## Install the core skill
 
@@ -37,7 +37,7 @@ Do not assume that placing the folder in the repository automatically loads the 
 
 ## Working rules
 
-The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Claude must wait for explicit owner approval before changing files.
+The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Claude must follow the user's and project's approval requirements before changing files.
 
 ## Missing references and unavailable capabilities
 
@@ -45,4 +45,4 @@ If a reference is missing, report it. Do not invent its contents. If Claude cann
 
 ## Verification status
 
-Claude command wrappers are NOT VERIFIED. To verify, record the Claude Code version, installation method, date, command invoked, files loaded, and actual result.
+Shortcut wrappers are EXPERIMENTAL and NOT VERIFIED. Before calling this integration tested, record the exact Claude Code version, installation method, date, command invoked, files loaded, and actual result.
