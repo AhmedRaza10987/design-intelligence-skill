@@ -88,6 +88,8 @@ For each checked item, record:
 - Preserve evidence so another person can understand what was tested.
 
 
-## Source-based visual reconstruction
+## Source-based visual reconstruction boundary
 
-A screenshot is not required to understand an existing page. First inspect the available markup, CSS, JavaScript, assets, and relevant configuration, then produce a source-based Visual Structure Map. Use `code-to-visual-reconstruction.md` and `css-structural-visualization.md`. Browser or screenshot checks are optional and useful for confirming exact rendering, clipping, or runtime behavior. Record code-inferred and runtime-confirmed findings separately; pixel-level appearance remains NOT VERIFIED until actually inspected.
+A screenshot is not required to understand an existing page. First inspect the available markup, CSS, JavaScript, assets, and relevant configuration, then produce a source-based Visual Structure Map. Use `code-to-visual-reconstruction.md` for whole-page reconstruction and `css-structural-visualization.md` for detailed CSS relationships; load both only when both scopes are needed.
+
+**This source analysis is for AUDIT and PLAN only. It never satisfies VERIFY and must never be recorded as a verification PASS.** VERIFY requires separate checks of the running interface and relevant user workflows using available browser, runtime, device, or manual methods. A screenshot is optional, but actual behavior and rendering still need to be checked by an appropriate method. If a required check cannot be performed, mark it NOT VERIFIED. Record code-inferred and runtime-confirmed findings separately.
