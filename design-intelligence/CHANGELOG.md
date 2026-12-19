@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- Added a repository update guide covering CLI updates, manual updates, separately copied agent wrappers, and safe update practices.
+- Documented the current limits of automatic updates and recommended review of local changes before replacing files.
+
+
+### Added
 - Added six portable task shortcuts: design-audit, design-plan, design-system, design-page, design-review, and design-verify.
 - Added Claude Code command wrappers, Gemini CLI TOML command wrappers, and Codex shortcut skill wrappers.
 - Documented installation and invocation differences for each supported agent.

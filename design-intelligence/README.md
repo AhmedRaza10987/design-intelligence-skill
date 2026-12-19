@@ -49,6 +49,10 @@ For manual installation, copy the complete `design-intelligence/` directory into
 
 A folder copy alone does not guarantee that an agent will discover or load the skill. Configure the agent's supported instruction or skill mechanism, or explicitly provide the files in the task.
 
+## Updates
+
+See the [Update Guide](../UPDATE.md) for checking and installing updates, manual installations, and agent-specific shortcut wrappers. The standard CLI uses explicit update commands; background updates are not automatic.
+
 ## Shortcuts
 
 Six portable shortcut definitions are provided in `commands/`:
