@@ -90,6 +90,23 @@ Ask only questions that cannot be answered from evidence.
 - Currency, number, and date formats.
 - Regional rules and formats.
 
+### UX data and capability discovery
+
+For important screens and workflows, discover what information and actions the experience needs without deciding how the backend must implement them.
+
+- Which information must users see, enter, change, or export?
+- Which fields are required, optional, nullable, sensitive, or not yet available?
+- What is the trusted source for each important value?
+- Which validation rules are visible to users, and which rules must be confirmed by the server?
+- Do users need search, filtering, sorting, pagination, or large result sets?
+- How fresh must information be, and can users see stale or partial data?
+- What response delays can users tolerate, and what should happen during slow or interrupted requests?
+- Which tasks need offline access, and is that capability confirmed by the existing system?
+- Which actions are available to each role, and what preconditions or confirmations apply?
+- What should users see when data or an action is unavailable or fails?
+
+Record answers with evidence and label unresolved items UNKNOWN or NOT VERIFIED. Treat desired interface behavior as a UX requirement, not proof that the current backend supports it. Inspect existing API and permission evidence before promising a capability.
+
 ### Technical limits
 
 - Existing framework and stack.
