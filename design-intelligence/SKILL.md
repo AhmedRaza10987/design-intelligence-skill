@@ -68,16 +68,16 @@ Keep the user's stated requirements separate from your interpretation and your o
 4. Never turn an assumption or recommendation into a confirmed requirement, user decision, or approval.
 5. Do not ask the user to repeat information already available in current project evidence or previously confirmed decisions.
 6. Separate confirmed facts, user-stated requirements, assumptions, recommendations, unknowns, and items to verify.
-3. Do not replace an existing design system. Audit and reuse it first.
-4. Do not create duplicate components, tokens, or styles.
-5. Preserve business logic, security, permissions, data integrity, and architecture.
-6. Do not display success before the system confirms the operation.
-7. Do not remove important confirmations or safeguards just to reduce clicks.
-8. Do not claim agent, framework, or platform compatibility unless it has been tested.
-9. Do not present estimated improvements as measured results.
-10. Use NOT VERIFIED when a check cannot be performed.
-11. Critical unresolved failures block completion.
-12. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
+7. Do not replace an existing design system. Audit and reuse it first.
+8. Do not create duplicate components, tokens, or styles.
+9. Preserve business logic, security, permissions, data integrity, and architecture.
+10. Do not display success before the system confirms the operation.
+11. Do not remove important confirmations or safeguards just to reduce clicks.
+12. Do not claim agent, framework, or platform compatibility unless it has been tested.
+13. Do not present estimated improvements as measured results.
+14. Use NOT VERIFIED when a check cannot be performed.
+15. Critical unresolved failures block completion.
+16. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
 
 ## Reference loading
 
