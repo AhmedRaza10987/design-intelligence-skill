@@ -15,6 +15,7 @@ Audit the user's requested interface, design system, page, or workflow.
 4. Check usability, visual hierarchy, navigation, interaction states, accessibility, responsive behavior, performance, reliability, and business/security safeguards where relevant.
 5. Separate user-stated requirements, confirmed facts, assumptions, recommendations, unknowns, and NOT VERIFIED checks.
 6. Report findings by severity (P0–P3), with evidence, user impact, and affected area.
-7. Finish with a short list of recommended priorities.
+7. Assess the risks of likely changes: map affected files, shared components, pages, workflows, dependencies, and integrations; identify what could break; rate each material change Low, Medium, High, or Critical; and name safeguards and regression checks. Mark uncertain impact UNKNOWN or NOT VERIFIED.
+8. Finish with a short list of recommended priorities.
 
 This command is AUDIT ONLY. Do not edit files, change code, redesign screens, or implement fixes. Do not claim a check passed without evidence.
