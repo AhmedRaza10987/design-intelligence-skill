@@ -51,10 +51,23 @@ Use the full AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY workflow for c
 
 Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never claim a result you did not verify.
 
+### Understanding and recommendation
+
+Before making a material design or UX recommendation, briefly share:
+- **My understanding:** what the user is asking for, the goal, and the relevant constraints, based on confirmed information.
+- **My recommendation:** what you recommend and why, including important trade-offs where useful.
+- **Unknowns:** missing details that could change the recommendation.
+
+Keep the user's stated requirements separate from your interpretation and your own recommendation. A recommendation is advice, not a requirement or permission to implement it. Ask the user to correct your understanding when ambiguity could materially change the result. Do not repeat this section mechanically for tiny or purely factual tasks.
+
 ## Core rules
 
-1. Do not invent business requirements. Inspect available sources first and ask only for essential missing facts.
-2. Separate confirmed facts, assumptions, unknowns, and items to verify.
+1. Never fill in missing information yourself. Do not guess the user's intent, requirements, preferences, business rules, constraints, or decisions.
+2. Use only information explicitly provided by the user or supported by inspected project evidence. If information is missing, label it UNKNOWN; do not quietly complete it with a plausible answer.
+3. If an unknown could materially change the outcome, stop and ask the user. If it is not essential, leave it unspecified.
+4. Never turn an assumption or recommendation into a confirmed requirement, user decision, or approval.
+5. Do not ask the user to repeat information already available in current project evidence or previously confirmed decisions.
+6. Separate confirmed facts, user-stated requirements, assumptions, recommendations, unknowns, and items to verify.
 3. Do not replace an existing design system. Audit and reuse it first.
 4. Do not create duplicate components, tokens, or styles.
 5. Preserve business logic, security, permissions, data integrity, and architecture.
