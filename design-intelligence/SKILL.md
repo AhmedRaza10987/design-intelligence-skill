@@ -75,6 +75,9 @@ Load only the references needed for the current task. Use the task table to find
 | Understanding the business | references/business-discovery.md |
 | Design system work | references/design-system.md |
 | Component reuse and ownership | references/component-architecture.md |
+| Reconstructing a page from source code | references/code-to-visual-reconstruction.md |
+| Mapping CSS layout and visual structure | references/css-structural-visualization.md |
+| Finding and comparing design references | references/design-reference-intelligence.md |
 | Component states | references/component-states.md |
 | Page structure and layouts | references/page-layouts.md |
 | Workflow friction and efficiency | references/workflow-efficiency.md |
@@ -101,6 +104,12 @@ Portable shortcut definitions are in `commands/`. Use the matching command file 
 - `commands/design-verify.md`
 
 Agent-specific wrappers are provided under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. They are experimental until tested in their target agent versions. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
+
+## Source-based visual understanding
+
+When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Clearly label code-inferred conclusions, runtime-confirmed facts, confidence, and NOT VERIFIED details. Do not claim pixel-perfect rendering from source alone.
+
+Use `references/code-to-visual-reconstruction.md` and `references/css-structural-visualization.md` for this work. Use `references/design-reference-intelligence.md` when searching for patterns or recommending component combinations.
 
 ## Project adapters
 
