@@ -75,6 +75,14 @@ Native invocation depends on the agent:
 
 The wrappers point to the portable definitions and universal core. Keep the full package available so those paths can be read. All native wrappers are EXPERIMENTAL and NOT VERIFIED in live agent versions. When you update the package, recopy any wrappers you previously copied into separate agent configuration folders; those separate copies are not guaranteed to update with the core skill.
 
+## Experience modes
+
+Classify the dominant page purpose: **Operate** (dashboards/business tools), **Transact** (checkout/forms), **Persuade** (marketing/discovery), or **Read** (documents/reports). A product or page can combine modes.
+
+## Persistent project design state
+
+For ongoing work, the skill may use one project-owned `DESIGN.md` or `docs/design-intelligence.md` as the source of approved design decisions. It checks for an existing equivalent first, reads it during audit, and updates it only during approved implementation. Recommendations and unknowns remain separate from approved decisions.
+
 ## Selecting references
 
 For source-based page understanding, load `references/code-to-visual-reconstruction.md` and `references/css-structural-visualization.md`. For component research and comparisons, load `references/design-reference-intelligence.md`. The optional `references/library/` folder is a template for a project-owned reference catalogue, not an automatic online database.
@@ -137,6 +145,10 @@ Each native wrapper remains NOT VERIFIED until tested with a named version and r
 ## Creating a project adapter
 
 See adapters/README.md. Keep project-specific architecture, security, branding, components, and performance rules out of the universal references.
+
+## Evaluation
+
+`../evals/cases.json` contains adversarial behavior cases. Use `../evals/evaluator.md` to compare runs with and without the skill under the same model, agent, settings, and project fixture. Record model/agent versions, repeated runs, pass rates, and token overhead. Do not publish benchmark claims until tests have actually run.
 
 ## Reporting problems
 

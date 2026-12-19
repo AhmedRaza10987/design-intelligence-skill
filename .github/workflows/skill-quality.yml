@@ -1,0 +1,50 @@
+name: Skill quality checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Markdown linter
+        run: npm install --global markdownlint-cli2
+      - name: Lint Markdown
+        run: markdownlint-cli2 "**/*.md" "#node_modules"
+      - name: Validate frontmatter, JSON, TOML, and internal links
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, sys, tomllib
+          root = pathlib.Path(".").resolve()
+          errors = []
+          skill = pathlib.Path("design-intelligence/SKILL.md").read_text(encoding="utf-8")
+          if not skill.startswith("---\n") or "\n---\n" not in skill[4:]:
+              errors.append("SKILL.md frontmatter is missing or malformed")
+          else:
+              frontmatter = skill.split("---\n", 2)[1]
+              match = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
+              if not match: errors.append("SKILL.md description is missing")
+              elif len(match.group(1)) > 1024: errors.append("SKILL.md description exceeds 1024 characters")
+          for f in root.rglob("*.json"): json.loads(f.read_text(encoding="utf-8"))
+          for f in root.rglob("*.toml"): tomllib.loads(f.read_text(encoding="utf-8"))
+          for f in root.rglob("*.md"):
+              if any(x.startswith(".") for x in f.relative_to(root).parts): continue
+              body = f.read_text(encoding="utf-8")
+              for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", body):
+                  target = target.split("#", 1)[0]
+                  if not target or "://" in target or target.startswith("mailto:"): continue
+                  if not (f.parent / target).resolve().exists():
+                      errors.append(f"{f.relative_to(root)} -> {target}")
+          if errors:
+              print("\n".join(errors)); sys.exit(1)
+          print("Frontmatter, JSON, TOML, and internal Markdown links passed.")
+          PY
