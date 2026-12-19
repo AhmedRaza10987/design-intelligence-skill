@@ -16,6 +16,19 @@ Choose the areas that apply to the task. Do not claim to have audited areas that
 - Reliability, failure, and recovery.
 - Security, permissions, and protected business behavior.
 
+## Understanding and recommendation
+
+For a material audit or plan, include a short **Understanding** section that restates the user's goal and scope using confirmed information. Then provide **Recommendations** with a reason and relevant trade-offs.
+
+Keep these categories separate:
+- User-stated requirements.
+- Facts confirmed by project evidence.
+- Agent interpretation or assumptions.
+- Agent recommendations.
+- Unknowns requiring the user's answer.
+
+Never fill gaps with guesses. Mark missing information UNKNOWN. Ask only when it could materially change the audit conclusion or plan; otherwise leave it unspecified. A recommendation is not an approved requirement and must not be implemented without the required approval.
+
 ## Audit format
 
 Every audit should include:
