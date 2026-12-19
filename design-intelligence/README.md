@@ -13,6 +13,8 @@ The universal core defines the process. Optional adapters hold rules for a parti
 - Business and user discovery.
 - Design system discovery and creation.
 - Reusable components and component states.
+- Source-based page understanding from HTML, CSS, JavaScript, and assets without requiring screenshots.
+- CSS layout and hierarchy maps, plus hybrid live/local design-reference discovery.
 - Page layouts, navigation, and workflow efficiency.
 - UX principles and accessibility.
 - Responsive behavior and interface writing.
@@ -74,6 +76,8 @@ Native invocation depends on the agent:
 The wrappers point to the portable definitions and universal core. Keep the full package available so those paths can be read. All native wrappers are EXPERIMENTAL and NOT VERIFIED in live agent versions. When you update the package, recopy any wrappers you previously copied into separate agent configuration folders; those separate copies are not guaranteed to update with the core skill.
 
 ## Selecting references
+
+For source-based page understanding, load `references/code-to-visual-reconstruction.md` and `references/css-structural-visualization.md`. For component research and comparisons, load `references/design-reference-intelligence.md`. The optional `references/library/` folder is a template for a project-owned reference catalogue, not an automatic online database.
 - Read the task and identify the work areas.
 - Use the reference table in SKILL.md.
 - Load the relevant documents only.
