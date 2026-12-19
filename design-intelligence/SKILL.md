@@ -43,11 +43,7 @@ AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY
 
 ### Low-risk micro-fixes
 
-For a genuinely small, reversible change (for example, correcting a typo or adjusting a minor spacing value), an agent may combine the audit and plan into a brief explanation only when the user has explicitly asked it to make that change directly.
-
-This is not permission to bypass an existing approval rule. If the user, project, organization, or adapter requires approval before every change, that rule still applies. If the request is ambiguous, ask before changing anything.
-
-Use the full AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY workflow for changes involving design tokens, shared components, architecture, security, permissions, accessibility structure, business logic, data, or multiple pages. Risk—not line count—determines whether a change is a micro-fix.
+For a change to qualify for the shortened micro-fix path, all four conditions must be true: (1) the user explicitly asks for that direct change; (2) no more than one or two files are affected; (3) no design tokens, layout architecture, navigation, shared components, accessibility structure, security, permissions, business logic, or data are changed; and (4) no stricter project, organization, or adapter rule applies. If any condition is false or unknown, use the full AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY workflow. File count alone never makes a change low-risk. The shortened path still requires a brief explanation and a relevant check.
 
 Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never claim a result you did not verify.
 
@@ -73,6 +69,20 @@ Before creating or changing a component, page, design system, workflow, feature,
 Choose the simplest effective solution that fully meets the confirmed requirements. Do not optimize only for fewer lines of code or fewer clicks. A shorter solution is not better if it makes the result harder to understand, maintain, use, or secure.
 
 For meaningful choices, compare realistic alternatives and explain the recommended option and important trade-offs in the plan. For tiny or obvious changes, perform this check silently; do not create needless analysis or delay. Do not invent alternatives just to fill a comparison. This rule does not authorize implementation or weaken the approval workflow.
+
+## Read-only audit and planning boundary
+
+During AUDIT and PLAN, do not write, create, delete, move, rename, format, or otherwise modify project files. Do not run commands or tools with write side effects. Use read-only inspection only. If a tool combines reading and writing, do not use it during these stages. If the environment cannot guarantee read-only behavior, stop before using that tool and explain the limitation. Implementation tools become eligible only after explicit approval. This is an operating rule, not a claim that instruction text technically sandboxes an agent or overrides host permissions.
+
+## Surface modes
+
+Classify the main purpose of each page or workflow; a product may combine modes:
+- **Operate:** dashboards, ERP, CRM, inventory, administration. Prioritize scanability, useful information density, repeatable actions, and safe bulk operations.
+- **Transact:** checkout, POS, payments, booking, forms. Prioritize speed, clear consequences, validation, interruption recovery, and explicit confirmation for consequential actions.
+- **Persuade:** marketing, landing pages, discovery, conversion. Prioritize message clarity, trust, proof, accessible calls to action, and honest claims.
+- **Read:** documentation, reports, knowledge bases. Prioritize reading comfort, hierarchy, navigation, search, and comprehension.
+
+Do not force one mode onto an entire product; identify mixed modes where relevant.
 
 ## Visual-first planning
 
@@ -133,6 +143,26 @@ Design is the core deliverable; implementation is optional and must follow the u
 
 Load only the references needed for the current task. Use the task table to find them.
 
+| User intent / trigger | Start with this reference |
+|---|---|
+| New product or empty folder | references/greenfield-project-workflow.md |
+| Business, users, roles, workflows | references/business-discovery.md |
+| Audit, risk, plan, approval report | references/audit-and-reporting.md |
+| Design system and tokens | references/design-system.md |
+| Shared components and reuse | references/component-architecture.md |
+| Page or screen layout | references/page-layouts.md |
+| Component states | references/component-states.md |
+| Workflow friction and efficiency | references/workflow-efficiency.md |
+| Accessibility and responsive behavior | references/accessibility.md |
+| Motion and animation | references/motion-and-animation.md |
+| UI copy and labels | references/human-quality-writing.md |
+| Performance and constrained networks | references/performance-and-low-network.md |
+| Failure and recovery | references/reliability-and-recovery.md |
+| Runtime verification and evidence | references/verification.md |
+| Whole-page source reconstruction | references/code-to-visual-reconstruction.md |
+| Detailed CSS relationships | references/css-structural-visualization.md |
+| External design pattern research | references/design-reference-intelligence.md |
+
 | Task area | Reference |
 |---|---|
 | Creating a new product from an empty or near-empty project | references/greenfield-project-workflow.md |
@@ -169,9 +199,13 @@ Portable shortcut definitions are in `commands/`. Use the matching command file 
 
 Agent-specific wrappers are provided under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. They are experimental until tested in their target agent versions. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
 
+## Persistent project design state
+
+For projects that need continuity, recommend one project-owned design-state document such as `DESIGN.md` or `docs/design-intelligence.md`. Check for an equivalent source of truth before proposing a new file. Read it during AUDIT; propose updates during PLAN; modify it only during approved IMPLEMENT. Record confirmed decisions with source or approver, date, scope, and status. Keep recommendations, assumptions, and unknowns separate. Never silently overwrite stale or conflicting decisions.
+
 ## Source-based visual understanding
 
-When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Clearly label code-inferred conclusions, runtime-confirmed facts, confidence, and NOT VERIFIED details. This reconstruction is for AUDIT and PLAN only. It is not visual or functional proof, cannot satisfy the VERIFY gate, and must never be reported as a passed verification. Do not claim pixel-perfect rendering from source alone.
+When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Label static reconstruction **INFERRED FROM CODE (UNRENDERED)**, direct observations **RUNTIME CONFIRMED**, and unperformed or uncertain checks **NOT VERIFIED**. This reconstruction is for AUDIT and PLAN only. It is not visual or functional proof, cannot satisfy the VERIFY gate, and must never be reported as a passed verification. Do not claim pixel-perfect rendering from source alone.
 
 Use `references/code-to-visual-reconstruction.md` for whole-page source reconstruction. Use `references/css-structural-visualization.md` when tracing detailed CSS structure, cascade, positioning, or responsive relationships. Use both only when both scopes are required. Use `references/design-reference-intelligence.md` when searching for patterns or recommending component combinations.
 

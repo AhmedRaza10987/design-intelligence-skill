@@ -74,6 +74,15 @@ Every audit should include:
 - Tests performed and their results.
 - Items not checked.
 
+## Static and runtime evidence
+
+Use these labels consistently:
+- **INFERRED FROM CODE (UNRENDERED):** reconstructed from source without observing the running interface; AUDIT/PLAN only.
+- **RUNTIME CONFIRMED:** directly observed in the running product; state environment and method.
+- **NOT VERIFIED:** evidence is missing, uncertain, or the check could not be performed.
+
+Separate static checks (lint, type checks, unit tests) from runtime visual and workflow checks. Static reconstruction, screenshots of design files, and mockups never count as runtime verification.
+
 ## Evidence quality
 
 Use direct observations, project files, test output, measurements, or reliable source material. Explain where each important claim came from.
@@ -91,8 +100,6 @@ Do not treat a design principle, assumption, screenshot, or visual impression as
 
 A plan must include:
 
-A plan must include:
-
 - Goal and expected outcome.
 - Affected files, pages, components, or workflows.
 - Existing components and rules to reuse.
@@ -101,7 +108,6 @@ A plan must include:
 - Behavior and areas that will remain unchanged.
 - Change-impact assessment, including affected areas, dependencies, possible breakages, and risk level.
 - Safeguards, regression tests, and verification method.
-- Rollback considerations.
 - Rollback considerations.
 - Approval status.
 

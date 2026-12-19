@@ -3,6 +3,18 @@
 ## Unreleased
 
 ### Added
+- Added Surface Modes: Operate, Transact, Persuade, and Read.
+- Added a read-only tool boundary for AUDIT and PLAN, with an explicit note that instructions are not a technical sandbox.
+- Tightened micro-fix eligibility into four objective conditions.
+- Added persistent project design-state guidance with approval and provenance safeguards.
+- Standardized static-versus-runtime evidence labels.
+- Added adversarial evaluation cases and a repeatable evaluation method.
+- Added initial CI checks for Markdown, JSON, TOML, and internal links.
+
+### Fixed
+- Removed duplicate plan and rollback entries in audit-and-reporting.md.
+
+### Added
 - Added mandatory change-impact and risk assessment to relevant audits: map affected areas and dependencies, identify possible breakages, rate risk, and specify safeguards and regression checks.
 - Added a think-before-building rule: challenge the first idea, reuse existing capabilities, and choose the simplest effective solution without sacrificing quality or safety.
 - Added explicit rules against guessing or filling missing user/business information, plus a short understanding-and-recommendation practice across core workflows and shortcuts.

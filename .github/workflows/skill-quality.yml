@@ -1,0 +1,37 @@
+name: Skill quality checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Markdown linter
+        run: pip install mdformat
+      - name: Validate JSON, TOML, Markdown links
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, sys, tomllib
+          root = pathlib.Path(".").resolve()
+          errors = []
+          for f in root.rglob("*.json"): json.loads(f.read_text(encoding="utf-8"))
+          for f in root.rglob("*.toml"): tomllib.loads(f.read_text(encoding="utf-8"))
+          for f in root.rglob("*.md"):
+              if any(x.startswith(".") for x in f.relative_to(root).parts): continue
+              body = f.read_text(encoding="utf-8")
+              for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", body):
+                  target = target.split("#", 1)[0]
+                  if not target or "://" in target or target.startswith("mailto:"): continue
+                  if not (f.parent / target).resolve().exists():
+                      errors.append(f"{f.relative_to(root)} -> {target}")
+          if errors:
+              print("\n".join(errors)); sys.exit(1)
+          print("JSON, TOML, and internal Markdown links passed.")
+          PY

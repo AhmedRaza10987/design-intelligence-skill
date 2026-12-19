@@ -26,11 +26,19 @@ Install with the skills CLI:
 npx skills add https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill/tree/main/design-intelligence
 ```
 
-This is the CLI's direct GitHub skill-folder URL form. The command has not yet been confirmed by a successful live installation test for this repository. The CLI version and Node.js requirements can change; check the current CLI documentation if installation reports a compatibility error. To preview the available skill before installing, add `--list` if supported by your installed CLI version.
+The skills CLI supports selecting a skill by name with `--skill`. The repository-selection form is `npx skills add AhmedRaza10987/ui-ux-design-intelligence-skill --skill design-intelligence`. A successful live installation for this repository remains NOT VERIFIED until tested with a supported Node.js and CLI version.
 
 You can also install manually by copying the complete `design-intelligence/` folder into a location your agent supports. Follow the matching guide in `design-intelligence/integrations/`.
 
 Installation does not guarantee that every agent automatically activates the skill. Use the agent's supported skill-loading method.
+
+## Experience modes
+
+Classify each page or workflow as Operate (business tools), Transact (checkout and forms), Persuade (marketing and discovery), or Read (documents and reports). Mixed-purpose pages can combine modes.
+
+## New products
+
+For empty or near-empty projects, the skill supports four scopes: design only; design + frontend; design + frontend + backend; or design for an existing backend. Backend work is never assumed. See the [greenfield workflow](design-intelligence/references/greenfield-project-workflow.md).
 
 ## Updates
 
@@ -69,6 +77,7 @@ See the agent-specific guides in `design-intelligence/integrations/`. All native
 - [Design reference intelligence](design-intelligence/references/design-reference-intelligence.md)
 - [Agent integrations](design-intelligence/integrations/)
 - [Project adapter guide](design-intelligence/adapters/README.md)
+- [Adversarial evaluation cases](evals/cases.json)
 - [Changelog](design-intelligence/CHANGELOG.md)
 
 ## Compatibility and verification
