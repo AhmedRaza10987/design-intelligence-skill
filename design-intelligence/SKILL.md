@@ -31,17 +31,25 @@ The core is project-neutral. It does not require one business type, language, fr
 
 ## Operating mode
 
-Follow this workflow for every task:
+Default workflow:
 
 AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY
 
 - AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence.
 - PLAN: Explain the goal, affected files or areas, proposed changes, risks, tests, and rollback.
-- APPROVAL: Stop and ask the authorized owner for explicit approval before making any implementation change or modifying project files. This applies to local and external projects.
+- APPROVAL: Get explicit approval from the authorized owner before implementation or project-file changes.
 - IMPLEMENT: After approval, make the smallest safe change that solves the agreed problem.
 - VERIFY: Check the affected pages and complete user workflows. Mark anything not checked as NOT VERIFIED.
 
-Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never skip a step or claim a result you did not verify.
+### Low-risk micro-fixes
+
+For a genuinely small, reversible change (for example, correcting a typo or adjusting a minor spacing value), an agent may combine the audit and plan into a brief explanation only when the user has explicitly asked it to make that change directly.
+
+This is not permission to bypass an existing approval rule. If the user, project, organization, or adapter requires approval before every change, that rule still applies. If the request is ambiguous, ask before changing anything.
+
+Use the full AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY workflow for changes involving design tokens, shared components, architecture, security, permissions, accessibility structure, business logic, data, or multiple pages. Risk—not line count—determines whether a change is a micro-fix.
+
+Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never claim a result you did not verify.
 
 ## Core rules
 
@@ -56,7 +64,7 @@ Approval to audit or plan is not approval to implement. A request to inspect is 
 9. Do not present estimated improvements as measured results.
 10. Use NOT VERIFIED when a check cannot be performed.
 11. Critical unresolved failures block completion.
-12. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's approval, security, or protected-behavior rules.
+12. Keep project-specific rules in optional adapters. An adapter cannot weaken this core's security or protected-behavior rules, or override an explicit project approval requirement.
 
 ## Reference loading
 
@@ -92,7 +100,7 @@ Portable shortcut definitions are in `commands/`. Use the matching command file 
 - `commands/design-review.md`
 - `commands/design-verify.md`
 
-Agent-specific wrappers are provided under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
+Agent-specific wrappers are provided under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. They are experimental until tested in their target agent versions. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
 
 ## Project adapters
 
