@@ -3,27 +3,19 @@
 ## Unreleased
 
 ### Added
-- Added a repository update guide covering CLI updates, manual updates, separately copied agent wrappers, and safe update practices.
-- Documented the current limits of automatic updates and recommended review of local changes before replacing files.
-
-
-### Added
-- Added six portable task shortcuts: design-audit, design-plan, design-system, design-page, design-review, and design-verify.
-- Added Claude Code command wrappers, Gemini CLI TOML command wrappers, and Codex shortcut skill wrappers.
-- Documented installation and invocation differences for each supported agent.
-
-### Fixed
-- Added the required Agent Skills YAML frontmatter (`name` and `description`) to `SKILL.md`.
-- Corrected the core skill's license statement to match the MIT license.
+- Added optional guidance for browser automation, accessibility checks, performance audits, and manual verification when tools are available.
+- Added a risk-based micro-fix path while preserving explicit approval requirements and the full workflow for higher-risk changes.
+- Added a root-level MIT license file so GitHub can detect the repository license.
 
 ### Changed
-- Added direct `npx skills add` installation instructions to the root and package READMEs.
-- Updated package and integration documentation to explain native shortcut invocation and verification limits.
+- Marked Claude Code, Gemini CLI, and Codex native shortcut wrappers as EXPERIMENTAL and NOT VERIFIED until tested with named agent versions.
+- Clarified the direct skill-folder install URL's status and added troubleshooting guidance for CLI and Node.js compatibility.
+- Clarified that separately copied shortcut wrappers must be recopied when updating the package.
 
 ### Verification
-- Shortcut definitions and wrappers have been committed to the feature branch.
-- Live Claude Code, Gemini CLI, and Codex shortcut tests remain NOT VERIFIED.
-- Full Markdown lint and repository-wide link checks remain NOT VERIFIED.
+- Repository file contents and links updated on the feature branch.
+- Live installation, Claude Code, Gemini CLI, and Codex execution remain NOT VERIFIED.
+- Automated Markdown lint, full link checking, YAML/TOML parsing, and browser verification remain NOT VERIFIED.
 - No release tag has been created.
 
 ## 0.1.0 — draft
