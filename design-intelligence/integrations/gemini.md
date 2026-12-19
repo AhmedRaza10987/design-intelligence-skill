@@ -1,6 +1,6 @@
 # Gemini Integration
 
-< EXPERIMENTAL — NOT VERIFIED >
+**EXPERIMENTAL — NOT VERIFIED**
 
 This guide describes the intended setup for Gemini CLI. Exact file and context capabilities depend on the Gemini product and tools being used. The shortcut wrappers have not yet been tested in a named Gemini CLI version and are not a compatibility guarantee.
 
