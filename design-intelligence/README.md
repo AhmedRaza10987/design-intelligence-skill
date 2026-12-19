@@ -118,6 +118,14 @@ If a project adapter contains checkout, payment, or architecture rules, load onl
 8. Test responsive behavior, accessibility, and constrained-device performance.
 9. Present the proposal and wait for approval before implementation.
 
+## Starting a new product from an empty folder
+
+The skill also supports greenfield projects where there is no existing application or design system. It first inspects the folder and supplied documents, then helps define the product, user journeys, visual direction, design system, screens, and interactions. The user reviews and approves the design before substantial implementation.
+
+After design approval, the skill plans the technical foundation and builds the frontend and backend in controlled stages, then integrates and verifies the complete product. Backend, data, security, and integration constraints are considered during discovery so the design is feasible. The exact order can change when a confirmed dependency requires it.
+
+See `references/greenfield-project-workflow.md` for the full process. The normal AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY rules still apply at every material stage.
+
 ## Agent integrations
 - Claude Code: integrations/claude.md
 - Gemini: integrations/gemini.md
