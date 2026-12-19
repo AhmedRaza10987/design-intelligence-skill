@@ -32,6 +32,10 @@ You can also install manually by copying the complete design-intelligence/ folde
 
 Installation does not guarantee that every agent automatically activates the skill. Use the agent's supported skill-loading method.
 
+## Updates
+
+See the [Update Guide](UPDATE.md) for CLI updates, manual updates, and separately copied agent shortcut wrappers. The standard CLI supports checking and manually running updates; it does not silently update every user's device in the background.
+
 ## Shortcuts
 
 The package includes six task shortcuts: `design-audit`, `design-plan`, `design-system`, `design-page`, `design-review`, and `design-verify`. The portable definitions live in `design-intelligence/commands/`.
