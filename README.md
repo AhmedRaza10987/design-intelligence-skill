@@ -16,7 +16,7 @@ A reusable design and UX workflow for AI agents and product teams. Audit existin
 ## Required workflow
 **AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY**
 
-The agent inspects first, presents a plan, and waits for explicit approval before changing files. It then implements the approved scope and reports evidence, test results, and anything that remains NOT VERIFIED.
+The agent inspects first, presents a plan, and waits for explicit approval before changing files by default. A low-risk micro-fix is only eligible for a shortened process when the user explicitly asks for the direct change and no stricter project approval rule applies. See the operating rules in [SKILL.md](design-intelligence/SKILL.md).
 
 ## Quick start
 
@@ -26,9 +26,9 @@ Install with the skills CLI:
 npx skills add https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill/tree/main/design-intelligence
 ```
 
-To preview the available skill before installing, add `--list` to the command.
+This is the CLI's direct GitHub skill-folder URL form. The command has not yet been confirmed by a successful live installation test for this repository. The CLI version and Node.js requirements can change; check the current CLI documentation if installation reports a compatibility error. To preview the available skill before installing, add `--list` if supported by your installed CLI version.
 
-You can also install manually by copying the complete design-intelligence/ folder into a location your agent supports. Follow the matching guide in design-intelligence/integrations/.
+You can also install manually by copying the complete `design-intelligence/` folder into a location your agent supports. Follow the matching guide in `design-intelligence/integrations/`.
 
 Installation does not guarantee that every agent automatically activates the skill. Use the agent's supported skill-loading method.
 
@@ -45,7 +45,7 @@ Native invocation differs by agent:
 - Gemini CLI: install the TOML files into `.gemini/commands/`, then use the matching `/design-audit` style command.
 - Codex: install the shortcut skill folders into `.agents/skills/`, then invoke them as `$design-audit`, `$design-plan`, etc., or select them through `/skills`. These are skill invocations, not custom slash commands.
 
-See the agent-specific guides in `design-intelligence/integrations/`. These command wrappers are documented but remain NOT VERIFIED until tested with named agent versions.
+See the agent-specific guides in `design-intelligence/integrations/`. All native shortcut wrappers are EXPERIMENTAL and NOT VERIFIED until tested with named agent versions. The portable command definitions remain available independently of these wrappers.
 
 ## Package structure
 | Path | Purpose |
@@ -53,7 +53,7 @@ See the agent-specific guides in `design-intelligence/integrations/`. These comm
 | SKILL.md | Universal rules and workflow |
 | commands/ | Portable task shortcut definitions |
 | references/ | Focused guidance loaded only when relevant |
-| integrations/ | Setup guidance and native shortcut wrappers for supported agents |
+| integrations/ | Setup guidance and experimental native shortcut wrappers |
 | adapters/ | Optional project-specific rules, separate from the universal core |
 | README.md | Full package documentation |
 | CHANGELOG.md | Change history |
@@ -69,10 +69,13 @@ See the agent-specific guides in `design-intelligence/integrations/`. These comm
 - [Changelog](design-intelligence/CHANGELOG.md)
 
 ## Compatibility and verification
+
 Integration guides explain how to provide the skill to each agent. They do not claim automatic discovery or compatibility. An integration should be marked tested only after it has been run with a named agent version and its result recorded.
 
 ## License
-Licensed under the MIT License. See [LICENSE](design-intelligence/LICENSE) for the full terms.
+
+Licensed under the MIT License. See the root [LICENSE](LICENSE) for the full terms.
 
 ## Contributing
+
 Explain the problem and intended scope before proposing changes. Keep the universal core reusable: project-specific architecture, branding, security, and technology rules belong in optional adapters, not universal references. Never claim a test passed unless it was actually run.
