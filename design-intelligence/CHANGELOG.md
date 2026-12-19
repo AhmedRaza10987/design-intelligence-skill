@@ -1,16 +1,29 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added a repository-root README as the public landing page.
+- Expanded package documentation with a clearer feature overview, installation steps, examples, package structure, limitations, and release checks.
+
+### Changed
+- Clarified the MIT license decision while keeping the license text pending confirmation of the copyright holder.
+- Improved repository navigation between the root README and the skill package documentation.
+
+### Verification
+- Documentation updates committed to the default branch.
+- Full Markdown lint, repository-wide link checks, and live agent compatibility tests remain NOT VERIFIED.
+- No release tag has been created.
+
 ## 0.1.0 — draft
 
 ### Added
-
 - Initial universal core and focused reference documents.
 - Agent integration guides (compatibility not yet verified).
 - Generic project adapter guidance and template.
-- License placeholder pending owner selection.
+- License placeholder pending owner details.
 
 ### Changed
-
 - Clarified that explicit owner approval is required before every implementation or project-file change, including local work.
 - Made universal core guidance technology-neutral and clarified that web-specific techniques are examples where applicable.
 - Expanded accessibility guidance with WCAG 2.2 AA contrast references and a clear distinction between minimum target-size criteria and the recommended 44 × 44 CSS pixel touch target.
@@ -20,16 +33,12 @@
 - Clarified that adapters are loaded selectively and cannot override core rules.
 
 ### Fixed
-
 - Removed conflicting approval wording that limited the approval requirement to external projects.
 - Removed the instruction to load every project adapter document together.
 
 ### Removed
-
 - Removed the Entire-specific adapter from this universal public package. Project-specific rules should be maintained separately and included only in an authorized project adapter.
 
 ### Verification
-
-- Updated files were written to the `universal-skill-corrections` branch.
 - Agent integrations remain NOT VERIFIED; no live compatibility tests were performed.
 - Automated Markdown, link, and cross-reference checks have not yet been run.
