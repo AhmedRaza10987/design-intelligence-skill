@@ -9,7 +9,7 @@ Use the Universal Design Intelligence Skill as the governing method. Read its `S
 
 Audit the user's requested interface, design system, page, or workflow.
 
-1. Inspect the real project, relevant documentation, existing design tokens/components, and available running UI or screenshots before asking questions.
+1. Inspect the real project, relevant documentation, existing design tokens/components, and source files before asking questions. Reconstruct the likely page structure from HTML/templates, CSS, JavaScript, and assets; a screenshot is not required. Use the code-to-visual and CSS-structure references when relevant. A running UI or screenshot is optional confirmation.
 2. Identify the users, roles, business goal, primary task, device, and constraints from available evidence. Ask only for essential missing information.
 3. Check usability, visual hierarchy, navigation, interaction states, accessibility, responsive behavior, performance, reliability, and business/security safeguards where relevant.
 4. Separate confirmed facts, assumptions, unknowns, and NOT VERIFIED checks.

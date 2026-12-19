@@ -9,7 +9,7 @@ Use the Universal Design Intelligence Skill as the governing method. Read its `S
 
 Audit and plan the requested page or screen.
 
-1. Inspect the current page, shared shell, navigation, existing components, design tokens, and relevant business workflow.
+1. Inspect the current page, shared shell, navigation, existing components, design tokens, and relevant business workflow. Reconstruct its likely visual structure from markup, CSS, JavaScript, and assets; do not require a screenshot. Use the code-to-visual and CSS-structure references when relevant.
 2. Identify the page's main user, primary task, important information, actions, and error risks.
 3. Plan the page hierarchy, layout, content grouping, navigation, primary/secondary actions, and contextual feedback.
 4. Reuse existing components and tokens. Record any genuinely missing component rather than silently duplicating one.

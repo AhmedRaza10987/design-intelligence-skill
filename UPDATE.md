@@ -24,7 +24,7 @@ npx skills update
 
 Use the same installation scope you used originally. If you installed the skill globally, use the CLI's global option when checking and updating. Run `npx skills --help` if your installed CLI version uses different options.
 
-The CLI requires a supported Node.js version. If the command reports a Node.js version error, upgrade Node.js to the version required by your installed skills CLI, then retry.
+The skills CLI has its own Node.js compatibility requirements, which may change. If an install, check, or update command reports a runtime error, read the current CLI documentation and install a supported Node.js version before retrying. The direct GitHub skill-folder installation command shown in the READMEs follows the CLI's documented URL pattern, but this repository's live installation has not yet been confirmed.
 
 ## Manual installation
 
@@ -40,15 +40,15 @@ Manual copies do not update automatically.
 
 ## Updating agent shortcut wrappers
 
-The portable shortcut definitions live in `design-intelligence/commands/`. The agent-specific wrappers live under `design-intelligence/integrations/`.
+The portable shortcut definitions in `design-intelligence/commands/` are the source of truth. The thin agent-specific wrappers live under `design-intelligence/integrations/` and point back to those portable definitions and the universal `SKILL.md`.
 
-If you separately copied wrappers into an agent's own configuration folder, updating the main skill folder does not necessarily update those separate copies. Copy the latest matching wrappers again:
+If you separately copied wrappers into an agent's own configuration folder, updating the main skill folder does not update those separate copies. After updating the package, copy the latest matching wrappers again:
 
-- Claude Code: `.md` files into `.claude/commands/`.
-- Gemini CLI: `.toml` files into `.gemini/commands/`.
-- Codex: shortcut skill folders into `.agents/skills/`.
+- Claude Code: copy the six `.md` files into `.claude/commands/`.
+- Gemini CLI: copy the six `.toml` files into `.gemini/commands/`.
+- Codex: copy the six shortcut skill folders into `.agents/skills/`.
 
-Keep the full package folder available because wrappers refer to the portable command definitions and core skill. Check the relevant integration guide for setup details.
+Keep the full package folder available because wrappers refer to the portable command definitions and core skill. Check the relevant integration guide for setup details. The native wrappers are experimental and NOT VERIFIED until tested in named agent versions.
 
 ## Can updates happen automatically?
 

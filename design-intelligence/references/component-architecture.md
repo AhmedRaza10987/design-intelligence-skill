@@ -64,3 +64,8 @@ Do not invent counts. If the project does not provide enough evidence, mark the 
 - Do not implement a refactor or modify project files until the authorized owner explicitly approves the plan.
 - Do not rebuild a working component only to match a new visual preference.
 - Preserve business logic, security, permissions, and existing behavior unless an approved change explicitly includes them.
+
+
+## Reference-informed component selection
+
+When a new component or combination is genuinely needed, consult `design-reference-intelligence.md` where useful. Compare options against the existing project system, user task, platform, accessibility, responsive behavior, states, performance, maintenance, and licence. Record provenance. A reference is evidence for a proposal, not permission to copy a restricted design or implement without approval.

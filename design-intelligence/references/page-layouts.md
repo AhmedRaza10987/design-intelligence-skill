@@ -53,3 +53,7 @@ Do not force one layout onto all of them.
 ## Verification
 
 Each page gets its own checklist (verification.md). One page passing does not mean the whole app passes.
+
+## Understanding an existing page from source
+
+Before proposing a layout change, reconstruct the current page from its markup/templates, styles, JavaScript, configuration, and assets. Build a Visual Structure Map showing hierarchy and layout relationships. Screenshots are optional confirmation, not a prerequisite. Use `code-to-visual-reconstruction.md` and `css-structural-visualization.md`; label source-inferred details separately from browser-confirmed rendering.
