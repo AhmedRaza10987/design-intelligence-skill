@@ -6,6 +6,8 @@ Turn a page's HTML and CSS into a clear map of its visual structure. The goal is
 
 This is source analysis, not a screenshot recreation. A screenshot is optional.
 
+**Workflow boundary: this map supports AUDIT and PLAN only. CSS analysis, inferred layout relationships, and confidence labels are not visual proof and cannot satisfy the VERIFY gate. VERIFY requires separate checks of the running interface and relevant workflows. If those checks are unavailable, mark the affected items NOT VERIFIED.**
+
 ## Inputs
 
 Use the available:
