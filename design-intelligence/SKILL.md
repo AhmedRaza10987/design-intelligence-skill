@@ -81,6 +81,19 @@ Load only the references needed for the current task. Use the task table to find
 
 Do not load every reference by default. Load additional references when the task expands.
 
+## Task shortcuts
+
+Portable shortcut definitions are in `commands/`. Use the matching command file when the user invokes a shortcut or clearly requests that task.
+
+- `commands/design-audit.md`
+- `commands/design-plan.md`
+- `commands/design-system.md`
+- `commands/design-page.md`
+- `commands/design-review.md`
+- `commands/design-verify.md`
+
+Agent-specific wrappers are provided under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
+
 ## Project adapters
 
 An adapter contains optional rules for one project, product, or organization.

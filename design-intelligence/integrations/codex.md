@@ -2,16 +2,31 @@
 
 ## Purpose
 
-This guide explains how to provide the Universal Design Intelligence Skill to Codex. Exact discovery behavior depends on the Codex product, version, and configuration.
+This guide explains how to provide the Universal Design Intelligence Skill to Codex. Exact discovery behavior depends on the Codex product, version, and configuration. The shortcut skill wrappers remain NOT VERIFIED until tested in a named Codex version.
 
-## Placement
+## Install the core skill
 
-1. Copy the complete `design-intelligence/` directory into the repository or another location Codex can access.
+1. Keep the complete `design-intelligence/` directory in the repository or another location Codex can access.
 2. Keep the references and adapters beside `SKILL.md`.
 3. Configure or reference the entry file using the supported instructions or skill mechanism for the installed Codex version.
 4. Check current Codex documentation for the correct configuration and discovery behavior.
 
 Do not assume that Codex automatically reads an arbitrary folder just because it is in the repository.
+
+## Install shortcut skills
+
+Copy each of the six folders under `integrations/codex/skills/` into the project's `.agents/skills/` directory. Each folder contains its own `SKILL.md` wrapper.
+
+Invoke a shortcut using the Codex skill name, for example:
+
+- `$design-audit`
+- `$design-plan`
+- `$design-system`
+- `$design-page`
+- `$design-review`
+- `$design-verify`
+
+You can also use Codex's skill picker if it is available in your version. These are Codex skill invocations, not custom slash commands. The wrappers point to the portable definitions in `commands/` and the universal `SKILL.md`; keep the full core package accessible or adjust the paths to your installation.
 
 ## Loading
 
@@ -32,4 +47,4 @@ Report missing files instead of guessing. If Codex cannot access the running app
 
 ## Verification status
 
-Compatibility with Codex is NOT VERIFIED. To verify, record the exact Codex product/version, configuration, date, task used, files loaded, and actual result.
+Codex shortcut skills are NOT VERIFIED. To verify, record the exact Codex product/version, configuration, date, shortcut invoked, files loaded, and actual result.

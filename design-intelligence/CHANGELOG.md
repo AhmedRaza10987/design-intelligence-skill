@@ -2,24 +2,23 @@
 
 ## Unreleased
 
+### Added
+- Added six portable task shortcuts: design-audit, design-plan, design-system, design-page, design-review, and design-verify.
+- Added Claude Code command wrappers, Gemini CLI TOML command wrappers, and Codex shortcut skill wrappers.
+- Documented installation and invocation differences for each supported agent.
+
 ### Fixed
 - Added the required Agent Skills YAML frontmatter (`name` and `description`) to `SKILL.md`.
 - Corrected the core skill's license statement to match the MIT license.
 
 ### Changed
 - Added direct `npx skills add` installation instructions to the root and package READMEs.
-
-### Added
-- Added a repository-root README as the public landing page.
-- Expanded package documentation with a clearer feature overview, installation steps, examples, package structure, limitations, and release checks.
-
-### Changed
-- Added the MIT license with the confirmed copyright notice: `Copyright (c) 2026 BigSky`.
-- Improved repository navigation between the root README and the skill package documentation.
+- Updated package and integration documentation to explain native shortcut invocation and verification limits.
 
 ### Verification
-- Documentation updates committed to the default branch.
-- Full Markdown lint, repository-wide link checks, and live agent compatibility tests remain NOT VERIFIED.
+- Shortcut definitions and wrappers have been committed to the feature branch.
+- Live Claude Code, Gemini CLI, and Codex shortcut tests remain NOT VERIFIED.
+- Full Markdown lint and repository-wide link checks remain NOT VERIFIED.
 - No release tag has been created.
 
 ## 0.1.0 — draft
