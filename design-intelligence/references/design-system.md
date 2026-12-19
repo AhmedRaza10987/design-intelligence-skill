@@ -8,7 +8,7 @@ Look for:
 
 - CSS token files (colors, spacing, typography).
 - Component libraries or partials.
-- Tailwind config or theme files.
+- Framework or platform theme configuration files.
 - Design documentation.
 - Reusable UI helpers.
 - Component showcase pages.

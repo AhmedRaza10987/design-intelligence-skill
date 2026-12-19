@@ -1,27 +1,31 @@
 # Manual Integration (Other Agents)
 
-## Placement
+## Purpose
 
-Copy the `design-intelligence/` folder anywhere the agent or user can read it.
+Use this guide when an agent has no tested integration guide or automatic skill-loading mechanism.
 
-## Discovery
+## Placement and access
 
-The user or agent must open SKILL.md manually. There is no automatic loading.
+1. Keep the complete `design-intelligence/` directory together.
+2. Make the directory available through the agent's supported file, project, or context feature.
+3. If the agent cannot read folders, provide `SKILL.md` and the required reference files individually.
+4. Do not assume the agent can access local files, tools, or the internet unless that access is available and tested.
 
 ## Loading
 
-1. Read SKILL.md.
-2. Open only the references needed.
-3. Open an adapter only for its project.
+1. Provide `SKILL.md` first.
+2. Identify the task and provide only the relevant references.
+3. Provide only adapter documents relevant to the current project.
+4. Confirm that the agent has received and can read the required files.
 
-## Handling missing references
+## Working rules
 
-If a file is missing, stop and report. Do not reconstruct it from memory.
+The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. The agent must wait for explicit owner approval before changing files.
 
-## Reporting unavailable capabilities
+## Missing references and unavailable capabilities
 
-Any check that cannot be run must be marked NOT VERIFIED with the reason.
+If a file is missing or cannot be read, stop and report the gap. Do not reconstruct it from memory. Mark any test or capability that cannot be used as NOT VERIFIED.
 
 ## Verification status
 
-Manual use is the fallback mode. It is always available but depends on the user following the loading steps.
+Manual use is a documented fallback process, not proof of compatibility with a particular agent. Record the agent name, model/version, file-provisioning method, date, task used, and actual result.

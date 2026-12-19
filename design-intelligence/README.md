@@ -2,125 +2,123 @@
 
 ## What it is
 
-A reusable skill that helps AI coding agents design, audit, and improve software user interfaces. It is evidence-driven and business-aware. It works across business types, languages, frameworks, and agents.
+A reusable skill that helps AI agents and teams understand, design, audit, and improve software experiences. It is evidence-driven, business-aware, and designed to work across different products, languages, frameworks, platforms, and agents.
 
-It is not a generic UI checklist. It is a small design engineering system.
+The universal core defines the process. Optional adapters hold rules for a particular project.
 
 ## Who can use it
 
-- AI coding agents (Claude Code, Gemini, Codex, and others).
+- AI coding agents.
 - Designers and engineers working with AI agents.
-- Teams that want a consistent design process.
+- Teams that want a consistent design and verification process.
 
 ## How it works
 
-1. The agent reads SKILL.md first.
-2. It follows the workflow: AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY.
-3. It loads only the references needed for the task.
-4. It loads a project adapter only when working on that project.
-5. It reports findings in a consistent format.
+1. Provide the agent with `SKILL.md`.
+2. Follow AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY.
+3. Load only the references needed for the current task.
+4. Load a project adapter only when one exists and applies.
+5. Record evidence, test results, and anything not verified.
 
-The universal core stays generic. Project-specific rules live in adapters.
+The core is the shared source of truth. Do not duplicate its instructions inside agent integrations or project adapters.
 
 ## Installation
 
-1. Copy the `design-intelligence/` folder to your agent's skill location.
-2. Set SKILL.md as the entry point.
-3. Load references on demand using the task table in SKILL.md.
-4. Load an adapter only when working on that project.
-5. See integrations/ for agent-specific placement.
+1. Copy the complete `design-intelligence/` directory into a location the agent can read.
+2. Open or provide `SKILL.md` as the entry point.
+3. Make sure the agent can also read the `references/` directory.
+4. For each task, provide only the relevant reference files listed in `SKILL.md`.
+5. If the project has an adapter, provide only the adapter documents relevant to that task.
+6. Follow the matching guide in `integrations/` for agent-specific setup.
 
-## How an agent selects references
+A folder copy alone does not guarantee that an agent will discover or load the skill. Configure the agent's supported instruction or skill mechanism, or explicitly provide the files in the task.
 
-- Read the task.
-- Match it to the table in SKILL.md under Reference loading.
-- Load only the listed references.
-- Do not load all references by default.
+## Selecting references
 
-## How an agent selects and loads an adapter
+- Read the task and identify the work areas.
+- Use the reference table in `SKILL.md`.
+- Load the relevant documents only.
+- Load more references if the task expands.
+- If a referenced file is missing, report it. Do not recreate it from memory.
 
-- Match the project name to a folder under `adapters/`.
-- If no folder exists, use the universal core only.
-- Load only the adapter documents relevant to the task.
-- Load them after SKILL.md and the needed references.
-- An adapter cannot override approval, security, or protected-behavior rules.
+## Selecting and loading an adapter
 
-## Example: loading references and an adapter
+- Check `adapters/` for a folder matching the current project.
+- If no matching adapter exists, use the universal core only.
+- Read the adapter README or index, if provided.
+- Load only the documents relevant to the current task.
+- Check whether the adapter is current and based on approved project sources.
+- The universal core's approval, security, and protected-behavior rules always remain in force.
 
-Task: improve the checkout page.
+## Example: improving a checkout experience
 
-- Load references/page-layouts.md, references/component-architecture.md, and references/accessibility.md.
-- If the project has an adapter, load only the adapter document that covers project contracts or components, if needed.
+Load:
 
-## Agent integrations
+- `SKILL.md`
+- `references/page-layouts.md`
+- `references/component-architecture.md`
+- `references/accessibility.md`
+- `references/reliability-and-recovery.md`
+- `references/verification.md`
 
-- Claude Code: integrations/claude.md
-- Gemini: integrations/gemini.md
-- Codex: integrations/codex.md
-- Manual / other agents: integrations/manual.md
-
-Compatibility with each agent is NOT VERIFIED until tested and recorded.
-
-## Optional adapters
-
-An adapter holds project-specific rules such as architecture contracts, branding, components, and performance profiles.
-
-- adapters/entire/ — reference adapter (project-specific rules).
-
-### How to add a new adapter
-
-1. Create `adapters/<your-project>/`.
-2. Add only the documents the project needs.
-3. Write project-specific rules in those documents.
-4. Keep the universal core unchanged.
-5. Do not let the adapter override approval, security, or protected-behavior rules.
-6. Do not copy another project's adapter content into an unrelated project.
+If a project adapter contains checkout, payment, or architecture rules, load only those relevant adapter documents too.
 
 ## Using it with an existing project
 
-1. Run business discovery (references/business-discovery.md).
-2. Audit the existing design system (references/design-system.md).
-3. Build a component registry (references/component-architecture.md).
-4. Audit pages and workflows.
-5. Plan changes. Get approval.
-6. Implement. Verify each page.
+1. Inspect project documentation and the current implementation.
+2. Understand users, roles, business goals, and important workflows.
+3. Audit the existing design system before proposing changes.
+4. Build or update the Component Registry and Page Usage Map.
+5. Audit affected pages and complete workflows.
+6. Present findings and a plan.
+7. Wait for explicit approval.
+8. Implement and verify the agreed changes.
 
 ## Creating a design system from scratch
 
-1. Understand the business and users.
-2. Propose a visual identity.
-3. Define tokens, typography, spacing, shapes, icons, motion.
-4. Define reusable components.
-5. Design the application shell and navigation.
-6. Design dashboard foundations.
-7. Define page layouts.
-8. Create a component showcase with realistic data.
-9. Get approval before implementation.
+1. Understand the business, users, workflows, devices, and constraints.
+2. Propose a visual identity and design direction.
+3. Define tokens, typography, spacing, shapes, icons, and motion.
+4. Define reusable components and their relevant states.
+5. Plan the application shell and navigation.
+6. Establish dashboard and page-layout patterns.
+7. Create a component showcase with realistic data.
+8. Test responsive behavior, accessibility, and constrained-device performance.
+9. Present the proposal and wait for approval before implementation.
+
+## Agent integrations
+
+- Claude Code: `integrations/claude.md`
+- Gemini: `integrations/gemini.md`
+- Codex: `integrations/codex.md`
+- Other agents: `integrations/manual.md`
+
+Each integration remains NOT VERIFIED until tested with a named version and recorded test result.
+
+## Creating a project adapter
+
+See `adapters/README.md`. Keep project-specific architecture, security, branding, components, and performance rules out of the universal references.
 
 ## Reporting problems
 
-Use the audit format in references/audit-and-reporting.md. Include evidence, severity, risks, and items not checked.
+Use `references/audit-and-reporting.md` for findings and plans. Use `references/verification.md` to report page and workflow test results. Clearly separate measured, calculated, estimated, and NOT VERIFIED claims.
 
 ## License decision required
 
-The LICENSE file is not yet filled in. The owner must choose a license before public release. No license is granted until a choice is made. Until then, treat the package as all rights reserved by the owner. Options:
-
-- MIT: simple, permissive, widely used.
-- Apache 2.0: permissive with patent grant.
-- GPL 3.0: copyleft; requires derivatives to stay open.
-- BSD 2/3-Clause: permissive.
-- CC BY 4.0: for documentation-only content.
+The LICENSE file has not yet been selected. The owner must choose a license before public release. Until a license is added, do not assume that reuse, modification, or redistribution is permitted.
 
 ## Known limitations
 
-- Agent integrations are not tested in this environment. Marked NOT VERIFIED.
-- No automated checks exist yet for cross-reference integrity beyond manual review.
-- The Entire adapter is derived from project docs available in this workspace; some Entire-specific skill documents referenced in the source prompt were not available and could not be copied.
+- Agent integrations are NOT VERIFIED until tested in the named agent versions.
+- The package does not guarantee automatic skill discovery.
+- Cross-reference checks and other automated validation must be run before release; do not treat manual review as automated testing.
+- The universal core cannot know a project's private rules unless the relevant documentation or adapter is provided.
 
-## Suggested next steps for public release
+## Suggested release checks
 
-1. Choose a license.
-2. Test each agent integration and record results.
-3. Add a component showcase example.
-4. Add a sample adapter for a second project type.
-5. Publish with a version tag."
+1. Choose and add a license.
+2. Run link, file-reference, and Markdown checks.
+3. Test each integration and record exact versions and results.
+4. Review the universal core for project-specific content.
+5. Review adapters separately and confirm permission to publish their contents.
+6. Tag a release only after all required checks pass.

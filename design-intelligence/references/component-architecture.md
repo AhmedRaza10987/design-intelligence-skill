@@ -2,61 +2,65 @@
 
 ## Principle
 
-ONE DESIGN SYSTEM → REUSABLE COMPONENTS → MINIMAL PAGE-SPECIFIC CSS.
+ONE DESIGN SYSTEM → REUSABLE COMPONENTS → MINIMAL PAGE-SPECIFIC STYLING.
 
-Build reusable components before creating page-specific ones.
+Build and reuse shared components before creating page-specific ones. Apply the same ownership principle whether the project uses CSS, native styles, a component framework, or another UI technology.
 
 ## Component Registry
 
-Maintain a registry with these fields for each component:
+Maintain a registry with these fields for each shared component:
 
-- Name.
-- Purpose.
+- Name and purpose.
 - Variants.
-- States supported.
+- Supported states.
 - Accessibility requirements.
 - Responsive behavior.
-- CSS owner.
+- Style or code owner.
 - Where it is used (Page Usage Map).
+- Known limitations, if any.
 
 ## Page Usage Map
 
-For each page, list:
+For each page or screen, list:
 
 - Components used.
-- Page-specific CSS (if any).
-- Justification for page-specific CSS.
+- Page-specific styles or logic, if any.
+- Why page-specific treatment is needed.
+- Any repeated pattern that may belong in a shared component.
 
 ## Rules
 
-- Inspect the registry before creating a new component.
-- Reuse an existing component when it fits.
-- Create a new component only when no existing one fits.
-- Avoid duplicate CSS.
-- Avoid repeated components.
-- Avoid large unnecessary stylesheets.
-- Avoid conflicting overrides.
-- Remove unused rules when safe.
-- Minimize JavaScript.
+- Inspect the registry and existing project before creating a component.
+- Reuse an existing component when it fits the task and user needs.
+- Create a new component only when no existing component fits.
+- Avoid duplicate styles, repeated logic, and conflicting overrides.
+- Avoid large unnecessary style or component bundles.
+- Remove unused rules only when safe and verified.
+- Minimize client-side work where it is relevant to the platform.
+- Do not force CSS, DOM, JavaScript, or web-specific practices onto native or non-web interfaces.
 
-## CSS ownership
+## Ownership
 
-- Each component owns its own CSS.
-- Page-specific CSS needs a clear justification.
-- Shared tokens live in one place.
-- Do not scatter token values across files.
+- Give each shared component a clear owner for its structure, behavior, and styling.
+- Keep shared design tokens in one authoritative location.
+- Keep page-specific styles limited and justified.
+- Follow the project's existing framework and architecture.
 
 ## What to report
 
-Where measurable, report:
+Where measurable and relevant, report:
 
-- Duplication count.
-- CSS size.
+- Duplicate component or pattern count.
+- Style or bundle size.
 - Number of overrides.
-- Unused styles.
+- Unused styles or code.
+- Pages using each shared component.
 
-## When not to refactor
+Do not invent counts. If the project does not provide enough evidence, mark the value NOT VERIFIED.
 
-- Do not refactor components without approval on an external project.
-- Do not rebuild a working component just to match a new style.
-- Preserve business logic and behavior.
+## Approval and refactoring
+
+- Inspect and plan before changing shared components.
+- Do not implement a refactor or modify project files until the authorized owner explicitly approves the plan.
+- Do not rebuild a working component only to match a new visual preference.
+- Preserve business logic, security, permissions, and existing behavior unless an approved change explicitly includes them.

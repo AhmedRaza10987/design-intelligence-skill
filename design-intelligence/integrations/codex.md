@@ -1,27 +1,35 @@
 # Codex Integration
 
+## Purpose
+
+This guide explains how to provide the Universal Design Intelligence Skill to Codex. Exact discovery behavior depends on the Codex product, version, and configuration.
+
 ## Placement
 
-Add the `design-intelligence/` folder to the repository or to the agent's context path.
+1. Copy the complete `design-intelligence/` directory into the repository or another location Codex can access.
+2. Keep the references and adapters beside `SKILL.md`.
+3. Configure or reference the entry file using the supported instructions or skill mechanism for the installed Codex version.
+4. Check current Codex documentation for the correct configuration and discovery behavior.
 
-## Discovery
-
-Codex may load files from the repository. Ensure SKILL.md is referenced in the task or in project instructions.
+Do not assume that Codex automatically reads an arbitrary folder just because it is in the repository.
 
 ## Loading
 
-1. Read SKILL.md.
-2. Load references on demand based on the task.
-3. Load adapters only for their projects.
+1. Read or provide `SKILL.md` first.
+2. Load only the references needed for the task.
+3. Load only relevant adapter documents for the current project.
+4. Confirm that the agent can actually read each required file.
 
-## Handling missing references
+If the skill is not automatically discovered, explicitly reference `SKILL.md` in the task or supported project instructions.
 
-Report missing files. Do not guess their contents.
+## Working rules
 
-## Reporting unavailable capabilities
+The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Codex must wait for explicit owner approval before changing files.
 
-If Codex cannot access the running app or tests, mark those checks NOT VERIFIED.
+## Missing references and unavailable capabilities
+
+Report missing files instead of guessing. If Codex cannot access the running app, target device, or test environment, mark those checks NOT VERIFIED.
 
 ## Verification status
 
-Compatibility with Codex is NOT VERIFIED. Record version, method, test date, and result when tested.
+Compatibility with Codex is NOT VERIFIED. To verify, record the exact Codex product/version, configuration, date, task used, files loaded, and actual result.
