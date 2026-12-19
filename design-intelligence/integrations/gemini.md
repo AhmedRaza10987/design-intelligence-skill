@@ -1,27 +1,33 @@
 # Gemini Integration
 
-## Placement
+## Purpose
 
-Provide the `design-intelligence/` folder contents as context or as files Gemini can read.
+This guide explains how to provide the Universal Design Intelligence Skill to a Gemini-based workflow. Exact file and context capabilities depend on the Gemini product and tools being used.
 
-## Discovery
+## Placement and access
 
-Gemini does not automatically discover local skill folders. Paste or attach SKILL.md and needed references manually, or via your tooling.
+1. Keep the complete `design-intelligence/` directory together in a location your Gemini workflow can access.
+2. Provide `SKILL.md` as the entry point.
+3. Make the required `references/` and relevant adapter files available as attachments, project files, or through the connected development tool.
+4. Check the current Gemini product documentation for supported project instructions, file limits, and context behavior.
+
+Do not assume Gemini can discover local folders or read files from your computer without an enabled tool or explicit upload.
 
 ## Loading
 
-1. Start with SKILL.md.
-2. Attach only the references needed.
-3. Attach an adapter only for its project.
+1. Start with `SKILL.md`.
+2. Provide only the references needed for the task.
+3. Provide only the adapter documents relevant to the current project.
+4. Ask Gemini to identify missing files and unavailable capabilities before relying on them.
 
-## Handling missing references
+## Working rules
 
-If a reference cannot be attached, report the gap. Do not assume its contents.
+The skill's AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY process applies. Gemini must wait for explicit owner approval before changing files.
 
-## Reporting unavailable capabilities
+## Missing references and unavailable capabilities
 
-If Gemini cannot run tests or inspect the app, mark those checks NOT VERIFIED.
+If a reference cannot be attached or read, report the gap. Do not assume its contents. If the workflow cannot run tests or inspect the app, mark those checks NOT VERIFIED.
 
 ## Verification status
 
-Compatibility with Gemini is NOT VERIFIED. Record version, method, test date, and result when tested.
+Compatibility with Gemini is NOT VERIFIED. To verify, record the exact Gemini product and model/version, tooling, file-provisioning method, date, task used, and actual result.
