@@ -4,25 +4,32 @@
 
 ### Added
 
-- Initial package structure.
-- Universal core references.
-- Agent integration guides (unverified).
-- Entire project adapter.
+- Initial universal core and focused reference documents.
+- Agent integration guides (compatibility not yet verified).
+- Generic project adapter guidance and template.
 - License placeholder pending owner selection.
 
 ### Changed
 
-- (none)
+- Clarified that explicit owner approval is required before every implementation or project-file change, including local work.
+- Made universal core guidance technology-neutral and clarified that web-specific techniques are examples where applicable.
+- Expanded accessibility guidance with WCAG 2.2 AA contrast references and a clear distinction between minimum target-size criteria and the recommended 44 × 44 CSS pixel touch target.
+- Added practical image, caching, lazy-loading, request-reduction, and network-throttling guidance.
+- Expanded verification to cover complete user workflows as well as individual pages.
+- Improved agent integration setup, file-loading, and verification instructions.
+- Clarified that adapters are loaded selectively and cannot override core rules.
 
 ### Fixed
 
-- (none)
+- Removed conflicting approval wording that limited the approval requirement to external projects.
+- Removed the instruction to load every project adapter document together.
 
 ### Removed
 
-- (none)
+- Removed the Entire-specific adapter from this universal public package. Project-specific rules should be maintained separately and included only in an authorized project adapter.
 
 ### Verification
 
-- No compatibility tests performed. Agent integrations marked NOT VERIFIED.
-- Manual review only. No automated checks run.
+- Updated files were written to the `universal-skill-corrections` branch.
+- Agent integrations remain NOT VERIFIED; no live compatibility tests were performed.
+- Automated Markdown, link, and cross-reference checks have not yet been run.
