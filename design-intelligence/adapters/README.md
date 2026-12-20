@@ -39,7 +39,7 @@ Include only topics supported by current, approved project sources.
 4. Keep documents focused so an agent can load only what applies to its task.
 5. Do not copy another project's confidential or proprietary information.
 6. Never put secrets, credentials, private customer data, or access tokens in an adapter.
-7. Do not weaken the universal approval, security, or protected-behavior rules.
+7. Adapters may add stricter project rules, but must not silently weaken the core's evidence-honesty requirements (including NOT VERIFIED reporting) or approval protections.
 8. If adapter guidance conflicts with the current project source of truth or this skill, stop and report the conflict.
 9. Recheck adapter content when the project architecture or approved rules change.
 
@@ -49,4 +49,9 @@ Read the adapter README first, then load only the relevant topic documents after
 
 ## Starting a new adapter
 
-Audit the project and its documentation first. Propose the adapter contents and sources, then wait for owner approval before creating or changing project files.
+1. Audit the project and its documentation using approved, current sources.
+2. Identify the rules, sources, owners, and unknowns that belong in the adapter.
+3. Propose the adapter structure and content.
+4. Wait for owner approval before creating or changing project files.
+
+Use the [project adapter starter template](../assets/project-adapter-template.md) as a starting point. Remove sections that do not apply; do not fill gaps with guesses.

@@ -1,47 +1,38 @@
 # Updating the Skill
 
-## Update the installed universal core
+This guide covers updating an existing installation. For a first-time install, start with the Quick Start in the root [README](README.md).
 
-Check and update the skill using the skills CLI:
+## Update the universal core
+
+Use the skills CLI to check for and apply available updates:
 
 ```bash
 npx skills check
-npx skills update design-intelligence
+npx skills update
 ```
 
-Use the same installation scope used originally. If your CLI version differs, check `npx skills --help` and the current CLI documentation.
+CLI command behavior can vary by installed version. If a command is unavailable, check `npx skills --help` and the current skills CLI documentation. The commands above are documented guidance, not a claim that an update was run or verified in this repository.
 
-## Expected project-local installation paths
+## Update native shortcut wrappers
 
-The universal core is installed separately from the native shortcut wrappers. For project-local installs, the expected locations are:
+Wrappers are distributed separately from the universal core. If you copied native wrappers into an agent configuration folder, update them from the matching source directory under repository-root `integrations/`.
 
-- Claude Code: `.claude/skills/design-intelligence/`
-- Codex: `.agents/skills/design-intelligence/`
-- Gemini CLI: `.agents/skills/design-intelligence/` (also supported natively at `.gemini/skills/design-intelligence/`)
+Use the relevant integration guide for exact source and destination paths:
 
-The exact location may differ for global installs or if the CLI changes its agent-specific layout. Always confirm the actual installed directory. Do not assume a project-root `./design-intelligence/` folder exists.
+- [Claude Code](integrations/claude/guide.md)
+- [Gemini CLI](integrations/gemini/guide.md)
+- [Codex](integrations/codex/guide.md)
+- [Manual integration](integrations/manual.md)
 
-## Update separately copied wrappers
-
-The native wrapper source files are in repository-root `integrations/`. If you copied them into agent configuration folders, recopy the matching files after updating the package:
-
-- Claude Code: `integrations/claude/commands/` to `.claude/commands/`
-- Gemini CLI: `integrations/gemini/commands/` to `.gemini/commands/`
-- Codex: `integrations/codex/skills/` to `.agents/skills/`
-
-Wrappers refer to the installed universal package at the expected paths documented in each integration guide. If your install path differs, update the paths in the copied wrappers.
-
-## Manual installation
-
-Copy the complete `design-intelligence/` folder into the agent's supported skill directory. Keep `SKILL.md`, `commands/`, `references/`, `assets/`, `adapters/`, and `LICENSE` together. Manual copies do not update automatically.
+Do not assume that every agent uses the same installation path. Confirm the actual installed location before changing wrapper paths.
 
 ## Safe update procedure
 
 1. Back up locally modified files.
 2. Review [CHANGELOG.md](CHANGELOG.md).
-3. Update the universal package.
-4. Recopy separately installed wrappers.
+3. Update the universal core using the method supported by your installed CLI.
+4. Update separately copied wrappers using the matching integration guide.
 5. Run available checks and test the agent integrations you use.
 6. Mark any unrun compatibility check NOT VERIFIED.
 
-Do not silently overwrite locally modified skill files. No background update is provided by this repository.
+Do not silently overwrite locally modified skill files. This repository does not provide background updates.
