@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; background: #f4f5f7; }
+.panel { width: min(100% - 32px, 720px); margin: 32px auto; padding: 24px; background: white; }
+button { padding: 10px 16px; }
+@media (max-width: 480px) {
+  .panel { margin: 12px auto; padding: 16px; }
+}
