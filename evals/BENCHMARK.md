@@ -53,7 +53,7 @@ The six Codex wrapper `SKILL.md` files under `integrations/codex/skills/` were n
 
 ### CLI installation and installed-file checks
 
-<badge>PASS — evidence-backed</badge>
+**PASS — evidence-backed**
 
 Command:
 
