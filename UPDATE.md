@@ -17,7 +17,7 @@ The universal core is installed separately from the native shortcut wrappers. Fo
 
 - Claude Code: `.claude/skills/design-intelligence/`
 - Codex: `.agents/skills/design-intelligence/`
-- Gemini CLI: `.gemini/skills/design-intelligence/`
+- Gemini CLI: `.agents/skills/design-intelligence/` (also supported natively at `.gemini/skills/design-intelligence/`)
 
 The exact location may differ for global installs or if the CLI changes its agent-specific layout. Always confirm the actual installed directory. Do not assume a project-root `./design-intelligence/` folder exists.
 

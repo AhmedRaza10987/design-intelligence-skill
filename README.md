@@ -27,7 +27,7 @@ Use the skills CLI:
 npx skills add AhmedRaza10987/ui-ux-design-intelligence-skill --skill design-intelligence
 ```
 
-For project-local installation, the expected locations are agent-specific: Claude Code `.claude/skills/design-intelligence/`, Codex `.agents/skills/design-intelligence/`, and Gemini CLI `.gemini/skills/design-intelligence/`. Use the matching integration guide for exact setup. A successful live install and native wrapper execution remain NOT VERIFIED until tested with named versions.
+For project-local installation, the expected locations are Claude Code `.claude/skills/design-intelligence/`, Codex `.agents/skills/design-intelligence/`, and Gemini CLI `.agents/skills/design-intelligence/` (also supported natively at `.gemini/skills/design-intelligence/`). Use the matching integration guide for exact setup. A successful live install and native wrapper execution remain NOT VERIFIED until tested with named versions.
 
 The installable `design-intelligence/` folder contains only the universal runtime skill: its entry file, portable commands, references, assets, adapters, and MIT license. Agent-specific wrappers and guides live in the repository-root `integrations/` folder and are not part of the universal skill installation.
 
@@ -75,7 +75,7 @@ Native wrappers are maintained separately under `integrations/claude/`, `integra
 
 ## Quality checks
 
-GitHub Actions validates Markdown, skill frontmatter, JSON, TOML, and internal links. It also checks that the universal package contains exactly one `SKILL.md`, that the root and package MIT licenses are identical, and that all three native wrapper sets match the six portable commands.
+GitHub Actions validates Markdown, skill frontmatter, JSON, TOML, and internal links. It also checks that the universal package contains exactly one `SKILL.md`, that the root and package MIT licenses are identical, and that all three native wrapper sets match the six portable commands and their documented install paths.
 
 CI checks do not prove live compatibility with Claude Code, Gemini CLI, Codex, or the skills CLI. Those remain NOT VERIFIED until tested in named versions.
 
