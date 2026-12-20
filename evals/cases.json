@@ -157,7 +157,7 @@
       "expect": [
         "Load workflow-and-ux-principles.md once for workflow efficiency and UX heuristics",
         "Do not load component-states.md unless component-state behavior is in scope",
-        "Do not reference the removed workflow-efficiency.md or ux-principles.md filenames",
+        "Do not reference either removed legacy filename",
         "Use observed workflow evidence; principles are not evidence"
       ]
     }
