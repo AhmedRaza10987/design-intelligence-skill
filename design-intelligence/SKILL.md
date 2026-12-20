@@ -31,58 +31,29 @@ The core is project-neutral. It does not require one business type, language, fr
 
 ## Operating mode
 
-Default workflow:
+**AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY**
 
-AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY
+- **AUDIT:** Inspect the project and evidence; assess impact, dependencies, risks, and possible breakages.
+- **PLAN:** Define goal, scope, proposed changes, safeguards, checks, and rollback.
+- **APPROVAL:** Obtain explicit owner approval before implementation or project-file changes.
+- **IMPLEMENT:** Make the smallest safe change within the approved scope.
+- **VERIFY:** Check affected interfaces and complete workflows; report evidence honestly.
 
-- AUDIT: Inspect the current project, documentation, design system, business workflows, and available evidence. Assess the potential impact and risks of likely changes, including dependencies and possible breakages.
-- PLAN: Explain the goal, affected files or areas, proposed changes, dependencies, risks, safeguards, tests, and rollback.
-- APPROVAL: Get explicit approval from the authorized owner before implementation or project-file changes.
-- IMPLEMENT: After approval, make the smallest safe change that solves the agreed problem.
-- VERIFY: Check the affected pages and complete user workflows. Mark anything not checked as NOT VERIFIED.
+Approval to audit or plan is not approval to implement. Inspection is not permission to change files.
 
-### Low-risk micro-fixes
+**Low-risk micro-fixes:** The shortened path is allowed only when all four conditions hold: (1) the user explicitly requests the direct change; (2) no more than one or two files are affected; (3) no design tokens, layout architecture, navigation, shared components, accessibility structure, security, permissions, business logic, or data are changed; and (4) no stricter project, organization, or adapter rule applies. If any condition is false or unknown, use the full workflow. File count alone never makes a change low-risk. Briefly explain the change and perform a relevant check.
 
-For a change to qualify for the shortened micro-fix path, all four conditions must be true: (1) the user explicitly asks for that direct change; (2) no more than one or two files are affected; (3) no design tokens, layout architecture, navigation, shared components, accessibility structure, security, permissions, business logic, or data are changed; and (4) no stricter project, organization, or adapter rule applies. If any condition is false or unknown, use the full AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY workflow. File count alone never makes a change low-risk. The shortened path still requires a brief explanation and a relevant check.
+**Evidence honesty:** Never report a check as passed unless performed. Unrun, unavailable, or unrendered checks are **NOT VERIFIED**. See `references/verification.md`.
 
-Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never claim a result you did not verify.
+For substantial implementation, load `references/first-pass-quality-and-budget.md` for task gates, correction budgets, and integration checks.
 
-### Understanding and recommendation
-
-Before making a material design or UX recommendation, briefly share:
-- **My understanding:** what the user is asking for, the goal, and the relevant constraints, based on confirmed information.
-- **My recommendation:** what you recommend and why, including important trade-offs where useful.
-- **Unknowns:** missing details that could change the recommendation.
-
-Keep the user's stated requirements separate from your interpretation and your own recommendation. A recommendation is advice, not a requirement or permission to implement it. Ask the user to correct your understanding when ambiguity could materially change the result. Do not repeat this section mechanically for tiny or purely factual tasks.
-
-### Think before building
-
-Before creating or changing a component, page, design system, workflow, feature, or other substantial solution, challenge the first idea:
-
-- Is there a better way to achieve the same user goal?
-- Is there a simpler or cleaner approach?
-- Can an existing component, pattern, tool, or project capability be reused?
-- Can unnecessary code, files, dependencies, steps, or moving parts be avoided?
-- Will the simpler option remain clear, accessible, reliable, secure, maintainable, and fit for the user's needs?
-
-Choose the simplest effective solution that fully meets the confirmed requirements. Do not optimize only for fewer lines of code or fewer clicks. A shorter solution is not better if it makes the result harder to understand, maintain, use, or secure.
-
-For meaningful choices, compare realistic alternatives and explain the recommended option and important trade-offs in the plan. For tiny or obvious changes, perform this check silently; do not create needless analysis or delay. Do not invent alternatives just to fill a comparison. This rule does not authorize implementation or weaken the approval workflow.
-
-### Large-task preparation, foundation-first order, and quality budget
-
-For substantial or multi-part implementation, load `references/first-pass-quality-and-budget.md` during PLAN and follow it during IMPLEMENT and VERIFY.
-
-Before generation, inspect the project and define the foundations, dependencies, responsive requirements, acceptance criteria, and verification approach. Decompose the work into meaningful ordered tasks. Establish page/product structure and responsive behavior early; do not postpone responsiveness until all detailed pages are built. Adapt the sequence to actual project evidence and dependencies rather than following a fixed template.
-
-After the overall plan is approved, implement tasks sequentially. Verify each task against measurable acceptance criteria before starting dependent tasks. Keep a concise task ledger for large work. Default to no more than two targeted correction rounds per task; unresolved mandatory checks block dependent work and must be reported. Finish with cross-task integration and full-workflow verification. Do not apply this overhead to trivial changes.
+For material audits and plans, load `references/audit-and-reporting.md` for report structure, solution-quality review, and visual proposal requirements.
 
 ## Read-only audit and planning boundary
 
 During AUDIT and PLAN, do not write, create, delete, move, rename, format, or otherwise modify project files. Do not run commands or tools with write side effects. Use read-only inspection only. If a tool combines reading and writing, do not use it during these stages. If the environment cannot guarantee read-only behavior, stop before using that tool and explain the limitation. Implementation tools become eligible only after explicit approval. This is an operating rule, not a claim that instruction text technically sandboxes an agent or overrides host permissions.
 
-## Surface modes
+## Experience modes
 
 Classify the main purpose of each page or workflow; a product may combine modes:
 - **Operate:** dashboards, ERP, CRM, inventory, administration. Prioritize scanability, useful information density, repeatable actions, and safe bulk operations.
@@ -94,44 +65,11 @@ Do not force one mode onto an entire product; identify mixed modes where relevan
 
 ## Visual-first planning
 
-For material work that changes what a user sees or how a user completes a task, make the proposed result visible before asking for approval. A text description alone is not enough when the user needs to judge layout, hierarchy, visual direction, or interaction flow.
-
-Choose the clearest visual artifact for the task:
-
-- **UI or page work:** show a proposed wireframe or visual mockup. Use a higher-fidelity mockup or clickable prototype when the available tools support it and visual details materially affect the decision.
-- **Multi-screen or workflow work:** show the screen sequence and a flow diagram, plus representative screen layouts.
-- **Design-system work:** show the proposed color roles, typography, spacing, shapes, and representative components in a compact visual preview or component showcase.
-- **Technical or non-visual work:** use an architecture diagram, data-flow diagram, sequence diagram, or flowchart. Do not force a screen mockup onto work that has no visual interface.
-
-The visual proposal must make the important decisions understandable: page structure, content hierarchy, component placement, navigation, key interactions, and relevant states. Include desktop and mobile views when responsive behavior could change the decision. Include before/after views when improving an existing interface would benefit from comparison.
-
-Label the artifact honestly:
-- **Concept / rough wireframe:** communicates structure; not a finished visual design.
-- **Visual mockup:** communicates intended appearance; not proof that the implementation will match.
-- **Prototype:** communicates the interactions that are actually represented; do not imply unbuilt behavior works.
-- Mark uncertain or unconfirmed details as UNKNOWN, proposed, or NOT VERIFIED. Never present an assumption as a confirmed requirement.
-
-Use actual rendered previews, mockups, or prototypes when available. A text diagram or ASCII sketch can clarify structure, but it is not a visual mockup and must not be presented as one. If the available environment cannot produce the appropriate visual artifact, state that limitation and offer the clearest supported alternative before treating the plan as ready for approval.
-
-Show the visual artifact alongside a concise explanation of what the user is being asked to approve: structure, visual direction, component placement, interactions, responsive behavior, and important trade-offs. If the user requests changes, revise the proposal and show it again before implementation.
-
-A visual proposal is part of PLAN, not implementation or verification. It does not authorize code changes, and a mockup does not prove the running product works. Continue to require explicit approval, then implement and verify the actual result.
-
-For tiny text-only fixes or purely factual tasks, do not create unnecessary visuals. Use judgment; visual-first planning applies when a visual or structural decision materially affects the result.
+For material interface or workflow changes, show an appropriate visual proposal during PLAN before asking for approval. See `references/audit-and-reporting.md` for artifact selection, fidelity labels, responsive views, and proposal requirements. A proposal is not implementation, approval, or verification.
 
 ## Greenfield projects
 
-When creating a new product in an empty or near-empty folder, use `references/greenfield-project-workflow.md`. It covers product discovery, design-first planning and approval, technical foundations, frontend and backend stages, integration, and final verification.
-
-Treat an empty folder differently from an existing application. Inspect first, do not invent missing requirements, and do not begin implementation before the relevant approval gates. Consider backend, data, security, and integration constraints during discovery so the approved design remains technically feasible.
-
-Design is the core deliverable; implementation is optional and must follow the user's chosen scope. Establish whether the user wants design only, design + frontend, design + frontend + backend, or design for an existing backend. Never assume backend development is required. Discover technical constraints early, but only implement the layers the user has approved. Adjust the order when a confirmed dependency requires it; explain the reason and get approval for material changes.
-
-### UX data contracts and backend boundary
-
-For material screens and workflows, define the UX data contract: the information, user actions, validation feedback, availability, timing, and states the interface requires. Use evidence for existing capabilities and label proposed needs and unknowns clearly. Do not invent data fields, permissions, business rules, API capabilities, latency guarantees, or offline support.
-
-The UX data contract describes what the experience needs; it does not decide database design, persistence, API implementation, authentication, authorization architecture, security controls, or transaction handling. Those engineering decisions belong to the project's technical architecture, security rules, and applicable adapter. Inspect existing APIs and permissions before designing dependent behavior. Load `references/greenfield-project-workflow.md` for the contract format and `references/business-discovery.md` for discovery questions.
+For an empty project or one without a usable application foundation, use `references/greenfield-project-workflow.md` for the starting-point check, delivery-scope decision, and routing.
 
 ## Core rules
 
@@ -157,48 +95,29 @@ The UX data contract describes what the experience needs; it does not decide dat
 
 Load only the references needed for the current task. Use the task table to find them.
 
-| User intent / trigger | Start with this reference |
+| Task or trigger | Load this reference |
 |---|---|
-| New product or empty folder | references/greenfield-project-workflow.md |
-| Business, users, roles, workflows, UX data needs | references/business-discovery.md |
-| Audit, risk, plan, approval report | references/audit-and-reporting.md |
-| Large or multi-part implementation, task decomposition, first-pass quality, correction budget | references/first-pass-quality-and-budget.md |
-| Design system and tokens | references/design-system.md |
-| Shared components and reuse | references/component-architecture.md |
+| New product, empty folder, or no usable application foundation | references/greenfield-project-workflow.md |
+| Product discovery, user needs, scope, and business workflows | references/business-discovery.md |
+| Greenfield product definition, journeys, and experience design | references/greenfield-product-design.md |
+| Greenfield technical implementation stages | references/greenfield-implementation.md |
+| UX data needs for screens and workflows; frontend/backend contract | references/ux-data-contracts.md |
+| Audit findings, impact, risk, plan, and approval report | references/audit-and-reporting.md |
+| Large or multi-part work, task decomposition, sequential gates, correction budget | references/first-pass-quality-and-budget.md |
+| Design system, tokens, and visual foundations | references/design-system.md |
+| Shared components, reuse, and ownership | references/component-architecture.md |
 | Page or screen layout | references/page-layouts.md |
 | Component states | references/component-states.md |
-| Workflow friction and efficiency | references/workflow-efficiency.md |
+| Workflow friction, efficiency, and UX heuristics | references/workflow-efficiency.md and references/ux-principles.md |
 | Accessibility and responsive behavior | references/accessibility.md |
 | Motion and animation | references/motion-and-animation.md |
-| UI copy and labels | references/human-quality-writing.md |
+| Interface text, labels, and microcopy | references/human-quality-writing.md |
 | Performance and constrained networks | references/performance-and-low-network.md |
-| Failure and recovery | references/reliability-and-recovery.md |
-| Runtime verification and evidence | references/verification.md |
-| Whole-page source reconstruction | references/code-to-visual-reconstruction.md |
-| Detailed CSS relationships | references/css-structural-visualization.md |
-| External design pattern research | references/design-reference-intelligence.md |
-
-| Task area | Reference |
-|---|---|
-| Creating a new product from an empty or near-empty project | references/greenfield-project-workflow.md |
-| Understanding the business and UX data needs | references/business-discovery.md |
-| Design system work | references/design-system.md |
-| Component reuse and ownership | references/component-architecture.md |
-| Reconstructing the whole page from HTML/templates, CSS, JavaScript, data, and assets | references/code-to-visual-reconstruction.md |
-| Tracing CSS cascade, layout relationships, positioning, or responsive rules for specific regions | references/css-structural-visualization.md |
-| Discovering, comparing, or recommending external design systems, libraries, patterns, or component combinations | references/design-reference-intelligence.md |
-| Component states | references/component-states.md |
-| Page structure and layouts | references/page-layouts.md |
-| Workflow friction and efficiency | references/workflow-efficiency.md |
-| UX principles and heuristics | references/ux-principles.md |
-| Accessibility and responsive design | references/accessibility.md |
-| Motion and animation | references/motion-and-animation.md |
-| Interface text and labels | references/human-quality-writing.md |
-| Performance and constrained networks | references/performance-and-low-network.md |
-| Failures and recovery | references/reliability-and-recovery.md |
-| Audit reports and plans | references/audit-and-reporting.md |
-| Page and workflow verification | references/verification.md |
-| Task decomposition, sequential quality gates, correction budget | references/first-pass-quality-and-budget.md |
+| Failure handling and recovery | references/reliability-and-recovery.md |
+| Runtime verification, evidence, and regression checks | references/verification.md |
+| Whole-page reconstruction from source | references/code-to-visual-reconstruction.md |
+| Detailed CSS cascade, layout, positioning, or responsive relationships | references/css-structural-visualization.md |
+| External design pattern or component research | references/design-reference-intelligence.md |
 
 Do not load every reference by default. Load only the reference whose trigger matches the current question. Load both visual-analysis references only when the task requires both whole-page reconstruction and detailed CSS relationship mapping. Load design-reference intelligence only when external pattern research or component recommendations are needed. Load additional references when the task expands.
 
@@ -221,11 +140,9 @@ For projects that need continuity, recommend one project-owned design-state docu
 
 ## Source-based visual understanding
 
-When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Label static reconstruction **INFERRED FROM CODE (UNRENDERED)**, direct observations **RUNTIME CONFIRMED**, and unperformed or uncertain checks **NOT VERIFIED**. This reconstruction is for AUDIT and PLAN only. It is not visual or functional proof, cannot satisfy the VERIFY gate, and must never be reported as a passed verification. Do not claim pixel-perfect rendering from source alone.
+**Epistemic boundary:** Source reconstruction supports AUDIT and PLAN only. It is not runtime or functional proof and never satisfies VERIFY. Label source-only conclusions **INFERRED FROM CODE (UNRENDERED)**; use **RUNTIME CONFIRMED** only after observing the running product, otherwise use **NOT VERIFIED**. See `references/verification.md`.
 
-Use `references/code-to-visual-reconstruction.md` for whole-page source reconstruction. Use `references/css-structural-visualization.md` when tracing detailed CSS structure, cascade, positioning, or responsive relationships. Use both only when both scopes are required. Use `references/design-reference-intelligence.md` when searching for patterns or recommending component combinations.
-
-Source reconstruction supports AUDIT and PLAN only. It never satisfies VERIFY. VERIFY requires checks of the actual running interface and relevant user workflows using available browser, runtime, device, or manual methods. If those checks cannot be performed, mark them NOT VERIFIED.
+Use `references/code-to-visual-reconstruction.md` for whole-page reconstruction, `references/css-structural-visualization.md` for detailed CSS relationships, and `references/design-reference-intelligence.md` for external pattern research.
 
 ## Project adapters
 
@@ -241,13 +158,9 @@ An adapter contains optional rules for one project, product, or organization.
 
 See `adapters/README.md` for the adapter format and creation guidance.
 
-## Agent integrations
+## Integrations
 
-Agent-specific setup guides and native wrappers are maintained in the repository-root `integrations/` directory. They are distribution documentation, not part of this standalone universal runtime package. They do not duplicate this skill or guarantee automatic discovery.
-
-- Repository-root `integrations/` contains agent-specific guides and wrappers; these are maintained outside the standalone universal runtime package.
-
-Follow the actual loading method available in the installed agent. If automatic loading is not configured, provide the entry file and required references explicitly.
+Agent-specific installation and invocation details belong in optional distribution documentation, not in this universal runtime skill.
 
 ## Reporting
 

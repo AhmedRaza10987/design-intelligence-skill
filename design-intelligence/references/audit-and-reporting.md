@@ -29,6 +29,10 @@ Keep these categories separate:
 
 Never fill gaps with guesses. Mark missing information UNKNOWN. Ask only when it could materially change the audit conclusion or plan; otherwise leave it unspecified. A recommendation is not an approved requirement and must not be implemented without the required approval.
 
+## Solution quality check
+
+Before recommending a substantial design or UX solution, challenge the first idea. Seek a simpler effective approach, reuse existing project capabilities, and avoid unnecessary code, dependencies, files, or steps. Ensure the solution remains clear, accessible, reliable, secure, and maintainable. For meaningful choices, compare realistic alternatives and explain trade-offs. For tiny or obvious changes, do this silently. A recommendation is never implementation approval.
+
 ## Change impact and risk assessment
 
 An audit must assess both the problems found and the risks of changing the affected parts. Do not assume a change is safe because it looks small or is limited to one file.

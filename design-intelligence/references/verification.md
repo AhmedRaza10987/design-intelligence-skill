@@ -83,6 +83,16 @@ After all task gates pass, run final cross-task integration and regression verif
 
 Record correction rounds used for each task. The default correction limit is two targeted rounds per task. If required checks still fail, stop dependent work and report the blocker; never mark the task or overall project complete by exhausting the budget or relabeling a failure.
 
+## Evidence labels and honesty
+
+Use these labels consistently in audits, plans, and verification reports:
+
+- **INFERRED FROM CODE (UNRENDERED):** a conclusion reconstructed from source files, configuration, content, or assets without observing the running interface. It can support AUDIT and PLAN, but it is not proof of actual rendering or behavior and never satisfies VERIFY.
+- **RUNTIME CONFIRMED:** a behavior or visual result directly observed in the running product. Record the environment, device or viewport, method, and scenario so the observation can be understood and repeated.
+- **NOT VERIFIED:** a check was not run, could not be run, lacks sufficient evidence, or remains uncertain. This includes unrendered visual results and untested runtime behavior. Do not replace this label with a guess or a confidence statement.
+
+Keep source-inferred findings separate from runtime observations. A static check, source review, screenshot of a design file, mockup, or prototype does not prove an unobserved running workflow. Report PASS only for the exact check that was performed and passed; mark all other relevant checks NOT VERIFIED.
+
 ## Evidence record
 
 For each checked item, record:
