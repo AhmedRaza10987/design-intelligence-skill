@@ -64,7 +64,7 @@ Run from the same parent workspace folder used above:
 Set-Location $workspace
 
 # Clone beside the test folder, not inside it.
-git clone https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill.git $sourceRoot
+git clone --branch refactor/phase-6-quality-evaluation https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill.git $sourceRoot
 
 # Copy only the Claude Code shortcut commands into the test project.
 New-Item -ItemType Directory -Force (Join-Path $testRoot ".claude/commands") | Out-Null
