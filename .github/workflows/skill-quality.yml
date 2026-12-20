@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate frontmatter, JSON, TOML, and internal links
+      - name: Validate package layout, license, wrapper parity, frontmatter, JSON, TOML, and links
         run: |
           python - <<'PY'
           import json
@@ -44,9 +44,6 @@ jobs:
           root = pathlib.Path(".").resolve()
           errors = []
 
-          def report_file_error(path, label, error):
-              errors.append(f"{path}: {label}: {error}")
-
           skill_path = pathlib.Path("design-intelligence/SKILL.md")
           try:
               skill = skill_path.read_text(encoding="utf-8")
@@ -57,27 +54,54 @@ jobs:
                   match = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
                   if not match:
                       errors.append(f"{skill_path}: description is missing")
-                  else:
-                      description = match.group(1).strip().strip('"').strip("'")
-                      if len(description) > 1024:
-                          errors.append(
-                              f"{skill_path}: description exceeds 1024 characters "
-                              f"({len(description)})"
-                          )
+                  elif len(match.group(1).strip().strip('"').strip("'")) > 1024:
+                      errors.append(f"{skill_path}: description exceeds 1024 characters")
           except OSError as error:
-              report_file_error(skill_path, "could not read", error)
+              errors.append(f"{skill_path}: could not read: {error}")
+
+          nested_skills = sorted(path for path in pathlib.Path("design-intelligence").rglob("SKILL.md"))
+          if nested_skills != [skill_path]:
+              errors.append(
+                  "design-intelligence/ must contain exactly one SKILL.md at its root; "
+                  f"found: {[str(path) for path in nested_skills]}"
+              )
+
+          try:
+              if pathlib.Path("LICENSE").read_bytes() != pathlib.Path("design-intelligence/LICENSE").read_bytes():
+                  errors.append("LICENSE and design-intelligence/LICENSE must be byte-identical")
+          except OSError as error:
+              errors.append(f"LICENSE files: could not compare: {error}")
+
+          command_dir = pathlib.Path("design-intelligence/commands")
+          command_names = {path.stem for path in command_dir.glob("*.md") if path.is_file()}
+          wrapper_dirs = {
+              "Claude": pathlib.Path("integrations/claude/commands"),
+              "Gemini": pathlib.Path("integrations/gemini/commands"),
+              "Codex": pathlib.Path("integrations/codex/skills"),
+          }
+          for agent, directory in wrapper_dirs.items():
+              if agent == "Claude":
+                  names = {path.stem for path in directory.glob("*.md") if path.is_file()}
+              elif agent == "Gemini":
+                  names = {path.stem for path in directory.glob("*.toml") if path.is_file()}
+              else:
+                  names = {path.parent.name for path in directory.glob("*/SKILL.md") if path.is_file()}
+              missing = sorted(command_names - names)
+              extra = sorted(names - command_names)
+              if missing or extra:
+                  errors.append(f"{agent} wrapper parity failed: missing={missing}, extra={extra}")
 
           for path in sorted(root.rglob("*.json")):
               try:
                   json.loads(path.read_text(encoding="utf-8"))
               except (OSError, json.JSONDecodeError) as error:
-                  report_file_error(path.relative_to(root), "invalid JSON", error)
+                  errors.append(f"{path.relative_to(root)}: invalid JSON: {error}")
 
           for path in sorted(root.rglob("*.toml")):
               try:
                   tomllib.loads(path.read_text(encoding="utf-8"))
               except (OSError, tomllib.TOMLDecodeError) as error:
-                  report_file_error(path.relative_to(root), "invalid TOML", error)
+                  errors.append(f"{path.relative_to(root)}: invalid TOML: {error}")
 
           markdown_files = sorted(root.rglob("*.md"))
           for path in markdown_files:
@@ -86,16 +110,12 @@ jobs:
               try:
                   body = path.read_text(encoding="utf-8")
               except OSError as error:
-                  report_file_error(path.relative_to(root), "could not read", error)
+                  errors.append(f"{path.relative_to(root)}: could not read: {error}")
                   continue
 
               for target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", body):
                   target = target.strip().split("#", 1)[0]
-                  if (
-                      not target
-                      or "://" in target
-                      or target.startswith(("mailto:", "tel:", "data:"))
-                  ):
+                  if not target or "://" in target or target.startswith(("mailto:", "tel:", "data:")):
                       continue
                   target = target.split("?", 1)[0]
                   if not (path.parent / target).resolve().exists():
@@ -107,9 +127,8 @@ jobs:
               sys.exit(1)
 
           print(
-              f"Validation passed: frontmatter, "
-              f"{len(list(root.rglob('*.json')))} JSON files, "
-              f"{len(list(root.rglob('*.toml')))} TOML files, and "
-              f"{len(markdown_files)} Markdown files checked."
+              f"Validation passed: package layout, identical licenses, three wrapper parity checks, "
+              f"frontmatter, {len(list(root.rglob('*.json')))} JSON files, "
+              f"{len(list(root.rglob('*.toml')))} TOML files, and {len(markdown_files)} Markdown files checked."
           )
           PY

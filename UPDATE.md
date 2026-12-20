@@ -1,71 +1,47 @@
 # Updating the Skill
 
-This guide explains how to keep the Universal Design Intelligence Skill current.
+## Update the installed universal core
 
-## Recommended: update with the skills CLI
-
-First, check whether an installed skill has an update available:
+Check and update the skill using the skills CLI:
 
 ```bash
 npx skills check
-```
-
-Update this skill:
-
-```bash
 npx skills update design-intelligence
 ```
 
-To update all skills managed by the CLI:
+Use the same installation scope used originally. If your CLI version differs, check `npx skills --help` and the current CLI documentation.
 
-```bash
-npx skills update
-```
+## Expected project-local installation paths
 
-Use the same installation scope you used originally. If you installed the skill globally, use the CLI's global option when checking and updating. Run `npx skills --help` if your installed CLI version uses different options.
+The universal core is installed separately from the native shortcut wrappers. For project-local installs, the expected locations are:
 
-The skills CLI has its own Node.js compatibility requirements, which may change. If an install, check, or update command reports a runtime error, read the current CLI documentation and install a supported Node.js version before retrying. The direct GitHub skill-folder installation command shown in the READMEs follows the CLI's documented URL pattern, but this repository's live installation has not yet been confirmed.
+- Claude Code: `.claude/skills/design-intelligence/`
+- Codex: `.agents/skills/design-intelligence/`
+- Gemini CLI: `.agents/skills/design-intelligence/` (also supported natively at `.gemini/skills/design-intelligence/`)
+
+The exact location may differ for global installs or if the CLI changes its agent-specific layout. Always confirm the actual installed directory. Do not assume a project-root `./design-intelligence/` folder exists.
+
+## Update separately copied wrappers
+
+The native wrapper source files are in repository-root `integrations/`. If you copied them into agent configuration folders, recopy the matching files after updating the package:
+
+- Claude Code: `integrations/claude/commands/` to `.claude/commands/`
+- Gemini CLI: `integrations/gemini/commands/` to `.gemini/commands/`
+- Codex: `integrations/codex/skills/` to `.agents/skills/`
+
+Wrappers refer to the installed universal package at the expected paths documented in each integration guide. If your install path differs, update the paths in the copied wrappers.
 
 ## Manual installation
 
-If you copied the folder yourself:
+Copy the complete `design-intelligence/` folder into the agent's supported skill directory. Keep `SKILL.md`, `commands/`, `references/`, `assets/`, `adapters/`, and `LICENSE` together. Manual copies do not update automatically.
 
-1. Keep a backup of your current `design-intelligence/` folder, especially if you changed any files locally.
-2. Get the latest `design-intelligence/` folder from the repository's `main` branch.
-3. Compare your local changes with the new version.
-4. Replace or merge the files.
-5. Keep project-specific rules in your own adapter. Do not put private project rules into the universal package.
+## Safe update procedure
 
-Manual copies do not update automatically.
+1. Back up locally modified files.
+2. Review [CHANGELOG.md](CHANGELOG.md).
+3. Update the universal package.
+4. Recopy separately installed wrappers.
+5. Run available checks and test the agent integrations you use.
+6. Mark any unrun compatibility check NOT VERIFIED.
 
-## Updating agent shortcut wrappers
-
-The portable shortcut definitions in `design-intelligence/commands/` are the source of truth. The thin agent-specific wrappers live under `design-intelligence/integrations/` and point back to those portable definitions and the universal `SKILL.md`.
-
-If you separately copied wrappers into an agent's own configuration folder, updating the main skill folder does not update those separate copies. After updating the package, copy the latest matching wrappers again:
-
-- Claude Code: copy the six `.md` files into `.claude/commands/`.
-- Gemini CLI: copy the six `.toml` files into `.gemini/commands/`.
-- Codex: copy the six shortcut skill folders into `.agents/skills/`.
-
-Keep the full package folder available because wrappers refer to the portable command definitions and core skill. Check the relevant integration guide for setup details. The native wrappers are experimental and NOT VERIFIED until tested in named agent versions.
-
-## Can updates happen automatically?
-
-The standard CLI provides explicit check and update commands. It does not guarantee a background update on every user's device.
-
-You may schedule the CLI update command on your own computer, or use a trusted automation that checks for a new version and asks before replacing local files. This is optional and is not provided or controlled by this repository.
-
-Do not silently overwrite locally modified skill files. Back up or compare local changes first. For production workflows, review the changelog and test the updated skill before relying on it.
-
-## Version and release checks
-
-Before adopting an update:
-
-1. Review `design-intelligence/CHANGELOG.md`.
-2. Check the repository's latest commits or release notes.
-3. Review changes to `SKILL.md`, commands, and relevant references.
-4. Test the agent integrations you actually use.
-5. Report untested compatibility as NOT VERIFIED.
-
-The skill's version is recorded in the frontmatter of `design-intelligence/SKILL.md`. A version should be increased when the maintainers prepare a release, not simply because a documentation commit was made.
+Do not silently overwrite locally modified skill files. No background update is provided by this repository.

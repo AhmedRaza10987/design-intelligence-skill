@@ -213,7 +213,7 @@ Portable shortcut definitions are in `commands/`. Use the matching command file 
 - `commands/design-review.md`
 - `commands/design-verify.md`
 
-Agent-specific wrappers are provided under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. They are experimental until tested in their target agent versions. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
+Agent-specific wrappers are provided under `../integrations/claude/`, `../integrations/gemini/`, and `../integrations/codex/`. They are experimental until tested in their target agent versions. Their native invocation and installation steps are documented in the integration guides. Do not claim a wrapper works until tested in its target agent version.
 
 ## Persistent project design state
 
@@ -243,12 +243,9 @@ See `adapters/README.md` for the adapter format and creation guidance.
 
 ## Agent integrations
 
-Guides for using this skill with different agents are in `integrations/`. They explain how to provide the files and load the relevant content. They do not duplicate this skill or guarantee automatic discovery.
+Agent-specific setup guides and native wrappers are maintained in the repository-root `integrations/` directory. They are distribution documentation, not part of this standalone universal runtime package. They do not duplicate this skill or guarantee automatic discovery.
 
-- integrations/claude.md
-- integrations/gemini.md
-- integrations/codex.md
-- integrations/manual.md
+- Repository-root `integrations/` contains agent-specific guides and wrappers; these are maintained outside the standalone universal runtime package.
 
 Follow the actual loading method available in the installed agent. If automatic loading is not configured, provide the entry file and required references explicitly.
 
