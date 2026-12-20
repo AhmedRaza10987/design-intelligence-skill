@@ -71,6 +71,18 @@ Use the audit's impact map to build a focused regression checklist. Verify the c
 
 Do not test only the new happy path. Check likely failure paths and neighboring behavior that could regress. Prioritize tests according to the assessed risk. If an affected area cannot be tested, record it as NOT VERIFIED and explain the remaining risk; do not treat a passing test in one area as proof that other dependants are safe.
 
+## Task-level quality gates
+
+For substantial multi-task work, use the approved task plan and the task ledger defined in `first-pass-quality-and-budget.md`.
+
+Before a task starts, confirm its dependencies are COMPLETE. For each task, record its acceptance criteria, the check used for each criterion, the result (PASS, FAIL, or NOT VERIFIED), and evidence. A task is COMPLETE only when all mandatory task-specific checks pass. If a mandatory check fails or cannot be performed, mark the task BLOCKED or NEEDS INPUT; do not begin dependent tasks.
+
+Run focused checks after each task. Include the relevant page, component, responsive layout, interaction, and regression checks for that task. A focused check is sufficient only for the behavior and risk it actually covers. Do not use a passing task check as proof that unrelated pages or workflows work.
+
+After all task gates pass, run final cross-task integration and regression verification. Check that later work did not break earlier completed tasks, that shared components remain consistent, that responsive behavior works across relevant pages, and that complete user workflows succeed. Individual task passes do not replace this final integration gate.
+
+Record correction rounds used for each task. The default correction limit is two targeted rounds per task. If required checks still fail, stop dependent work and report the blocker; never mark the task or overall project complete by exhausting the budget or relabeling a failure.
+
 ## Evidence record
 
 For each checked item, record:

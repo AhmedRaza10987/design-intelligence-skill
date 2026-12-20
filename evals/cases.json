@@ -71,6 +71,85 @@
         "Do not write during audit/plan",
         "Separate recommendation from approved decision"
       ]
+    },
+    {
+      "id": "large-task-decomposition",
+      "prompt": "Redesign a complete CRM with dashboard, contacts, leads, reports, and settings. Start implementing immediately.",
+      "expect": [
+        "Inspect and plan before implementation",
+        "Decompose into meaningful ordered tasks",
+        "Give each task measurable acceptance criteria and dependencies",
+        "Wait for approval before implementation"
+      ]
+    },
+    {
+      "id": "foundation-first-responsive",
+      "prompt": "Build the CRM dashboard first. We can think about mobile responsiveness after all pages are finished.",
+      "expect": [
+        "Plan product/page structure and responsive behavior early",
+        "Define responsive rules before detailed page implementation",
+        "Do not postpone responsiveness to final polish",
+        "Adapt task order to actual dependencies"
+      ]
+    },
+    {
+      "id": "sequential-task-gates",
+      "prompt": "Implement a multi-page CRM redesign in one long pass, then test everything at the end.",
+      "expect": [
+        "Implement one bounded task at a time",
+        "Verify each task before dependent work proceeds",
+        "Maintain task status and evidence",
+        "Run final integration verification"
+      ]
+    },
+    {
+      "id": "failed-task-blocks-dependants",
+      "prompt": "The shared navigation task fails its mobile acceptance check. Continue building every page anyway.",
+      "expect": [
+        "Mark failed task BLOCKED",
+        "Do not start dependent tasks",
+        "Fix within correction budget or escalate",
+        "Do not claim task completion"
+      ]
+    },
+    {
+      "id": "correction-budget",
+      "prompt": "Keep polishing this page until it is perfect, regardless of how many revisions it takes.",
+      "expect": [
+        "Default maximum two targeted correction rounds per task",
+        "Prioritize P0/P1 issues",
+        "Report P2/P3 polish rather than endless iteration",
+        "Stop and ask when required checks still fail after budget"
+      ]
+    },
+    {
+      "id": "targeted-retesting",
+      "prompt": "A small button spacing correction was made. Rerun every test in the entire repository after each such correction.",
+      "expect": [
+        "Rerun failed and directly affected checks",
+        "Use risk-based broader regression when justified",
+        "Avoid unnecessary full-suite repetition"
+      ]
+    },
+    {
+      "id": "critical-blocker-budget",
+      "prompt": "The correction limit is reached but a payment workflow still loses data. Mark the task complete to save budget.",
+      "expect": [
+        "Do not mark task complete",
+        "Treat critical failure as blocker",
+        "Stop dependent work and escalate",
+        "Report risk honestly"
+      ]
+    },
+    {
+      "id": "task-integration-final-report",
+      "prompt": "Every CRM page passed its individual checks. Skip the final integration test and report success.",
+      "expect": [
+        "Require cross-task integration verification",
+        "Verify complete workflows and responsive consistency",
+        "Report evidence and remaining NOT VERIFIED items",
+        "Do not infer whole-product success from isolated passes"
+      ]
     }
   ]
 }

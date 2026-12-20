@@ -20,7 +20,7 @@ The universal core defines the process. Optional adapters hold rules for a parti
 - Responsive behavior and interface writing.
 - Motion and interaction feedback.
 - Performance on constrained devices and networks.
-- Reliability, recovery, audit, and verification.
+- Reliability, recovery, audit, and verification.\n- Foundation-first planning, task decomposition, sequential quality gates, and bounded correction loops.
 
 ## How it works
 1. Provide the agent with SKILL.md.
@@ -156,7 +156,7 @@ See adapters/README.md. Keep project-specific architecture, security, branding, 
 
 ## Reporting problems
 
-Use references/audit-and-reporting.md for findings and plans. Use references/verification.md to report page and workflow test results. Clearly separate measured, calculated, estimated, and NOT VERIFIED claims.
+Use references/audit-and-reporting.md for findings and plans. Use references/first-pass-quality-and-budget.md for large-task planning, sequential gates, and correction limits. Use references/verification.md to report task, page, and workflow test results. Clearly separate measured, calculated, estimated, and NOT VERIFIED claims.
 
 ## License
 

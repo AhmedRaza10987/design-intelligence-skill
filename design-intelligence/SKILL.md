@@ -70,6 +70,14 @@ Choose the simplest effective solution that fully meets the confirmed requiremen
 
 For meaningful choices, compare realistic alternatives and explain the recommended option and important trade-offs in the plan. For tiny or obvious changes, perform this check silently; do not create needless analysis or delay. Do not invent alternatives just to fill a comparison. This rule does not authorize implementation or weaken the approval workflow.
 
+### Large-task preparation, foundation-first order, and quality budget
+
+For substantial or multi-part implementation, load `references/first-pass-quality-and-budget.md` during PLAN and follow it during IMPLEMENT and VERIFY.
+
+Before generation, inspect the project and define the foundations, dependencies, responsive requirements, acceptance criteria, and verification approach. Decompose the work into meaningful ordered tasks. Establish page/product structure and responsive behavior early; do not postpone responsiveness until all detailed pages are built. Adapt the sequence to actual project evidence and dependencies rather than following a fixed template.
+
+After the overall plan is approved, implement tasks sequentially. Verify each task against measurable acceptance criteria before starting dependent tasks. Keep a concise task ledger for large work. Default to no more than two targeted correction rounds per task; unresolved mandatory checks block dependent work and must be reported. Finish with cross-task integration and full-workflow verification. Do not apply this overhead to trivial changes.
+
 ## Read-only audit and planning boundary
 
 During AUDIT and PLAN, do not write, create, delete, move, rename, format, or otherwise modify project files. Do not run commands or tools with write side effects. Use read-only inspection only. If a tool combines reading and writing, do not use it during these stages. If the environment cannot guarantee read-only behavior, stop before using that tool and explain the limitation. Implementation tools become eligible only after explicit approval. This is an operating rule, not a claim that instruction text technically sandboxes an agent or overrides host permissions.
@@ -154,6 +162,7 @@ Load only the references needed for the current task. Use the task table to find
 | New product or empty folder | references/greenfield-project-workflow.md |
 | Business, users, roles, workflows, UX data needs | references/business-discovery.md |
 | Audit, risk, plan, approval report | references/audit-and-reporting.md |
+| Large or multi-part implementation, task decomposition, first-pass quality, correction budget | references/first-pass-quality-and-budget.md |
 | Design system and tokens | references/design-system.md |
 | Shared components and reuse | references/component-architecture.md |
 | Page or screen layout | references/page-layouts.md |
@@ -189,6 +198,7 @@ Load only the references needed for the current task. Use the task table to find
 | Failures and recovery | references/reliability-and-recovery.md |
 | Audit reports and plans | references/audit-and-reporting.md |
 | Page and workflow verification | references/verification.md |
+| Task decomposition, sequential quality gates, correction budget | references/first-pass-quality-and-budget.md |
 
 Do not load every reference by default. Load only the reference whose trigger matches the current question. Load both visual-analysis references only when the task requires both whole-page reconstruction and detailed CSS relationship mapping. Load design-reference intelligence only when external pattern research or component recommendations are needed. Load additional references when the task expands.
 
