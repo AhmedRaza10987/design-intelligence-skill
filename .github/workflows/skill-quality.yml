@@ -3,7 +3,7 @@ name: Skill quality checks
 on:
   pull_request:
   push:
-    branches: [main, "refactor/**"]
+    branches: [main]
 
 permissions:
   contents: read
