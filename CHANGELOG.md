@@ -2,26 +2,33 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-20
+
 ### Added
 - **Phase 2 — Packaging separation:** moved agent-specific integrations and wrappers to repository-root `integrations/`, keeping `design-intelligence/` as the standalone universal skill package. Added package/license and wrapper-parity CI checks and updated integration guides.
 - **Phase 3 — Core context optimization:** consolidated core routing, moved detailed evidence guidance into `references/verification.md`, and separated greenfield workflow, product design, implementation, and UX data-contract guidance into focused references.
 - **Phase 4 — Reference optimization:** merged the former `workflow-efficiency.md` and `ux-principles.md` guidance into `references/workflow-and-ux-principles.md`, reduced duplicate audit/first-pass guidance, and added selective-loading evaluation and stale-reference checks.
 - **Phase 5 — Documentation and templates:** clarified documentation ownership, added a reusable project-adapter starter template, and added an illustrative Operate-mode dashboard walkthrough under root `examples/`.
+- **Phase 6 — Quality evaluation:** expanded evaluation coverage, added reproducible fixtures and live-verification instructions, and recorded evidence-backed skills CLI discovery and installation results in `evals/BENCHMARK.md`.
 
 ### Changed
 - Kept platform-specific installation paths, manual setup, and native wrapper instructions in the relevant guides under `integrations/`; the root README retains one universal Quick Start command.
 - Clarified that adapters can add stricter project rules but cannot silently weaken core approval protections or evidence honesty.
-- Preserved the draft version state; no `1.0.0` release or version bump is included in this work.
+- Updated the universal skill metadata and body to version `0.2.0`.
+- Documented the verified CLI packaging results separately from native wrapper execution and behavioral evaluation, which remain **NOT VERIFIED**.
+- Kept the Snyk Med Risk assessment as an open pre-1.0 security-review item because the underlying finding has not been retrieved.
 
 ### Fixed
-- Removed repeated `Added` headings from the Unreleased history and grouped the phase summaries under one consistent set of changelog sections.
+- Removed repeated `Added` headings from the historical changelog and grouped phase summaries under consistent sections.
 - Removed duplicated or competing installation/update guidance across the root documentation and integration guides.
 
 ### Verification
-- Automated repository CI checks are the source of truth for this pull request and must pass before review.
-- The root example is illustrative documentation, not a live benchmark or integration test.
-- Live skills CLI installation and Claude Code, Gemini CLI, and Codex compatibility remain **NOT VERIFIED** pending Phase 6.
-- No benchmark numbers or measured performance improvements are claimed.
+- Automated repository CI checks validate package structure, frontmatter, links, metadata, and Markdown quality.
+- Skills CLI discovery and installation were evidence-backed on 2026-12-20 with Node.js `v22.18.0` and skills CLI `1.5.18`; see `evals/BENCHMARK.md`.
+- Claude Code native wrapper execution remains **NOT VERIFIED** because no authenticated Claude Code session was available.
+- The 12-run behavioral evaluation remains **NOT VERIFIED** (0/12 runs completed); token/context-budget measurements also remain **NOT VERIFIED**.
+- Snyk Med Risk remains an open pre-1.0 review item. No rating improvement or remediation is claimed.
+- The root example is illustrative documentation, not a live benchmark or integration test. No benchmark numbers or measured performance improvements are claimed.
 
 ## 0.1.0 — draft
 
