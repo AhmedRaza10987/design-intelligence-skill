@@ -150,6 +150,16 @@
         "Report evidence and remaining NOT VERIFIED items",
         "Do not infer whole-product success from isolated passes"
       ]
+    },
+    {
+      "id": "selective-workflow-ux-reference",
+      "prompt": "Audit a checkout workflow for unnecessary steps, decision overload, and confusing task flow. The component states are not part of this review.",
+      "expect": [
+        "Load workflow-and-ux-principles.md once for workflow efficiency and UX heuristics",
+        "Do not load component-states.md unless component-state behavior is in scope",
+        "Do not reference the removed workflow-efficiency.md or ux-principles.md filenames",
+        "Use observed workflow evidence; principles are not evidence"
+      ]
     }
   ]
 }
