@@ -25,7 +25,7 @@ This record distinguishes directly supplied terminal evidence from checks that c
 
 ### CLI discovery
 
-<badge>PASS — evidence-backed</badge>
+**PASS — evidence-backed**
 
 Command:
 
@@ -120,7 +120,7 @@ These checks confirm the reported installation paths and cleanup checks. They do
 
 ### Open pre-1.0 security review
 
-<badge color="warning">OPEN — review required</badge>
+**OPEN — review required**
 
 The install output reported:
 
