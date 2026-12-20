@@ -4,12 +4,14 @@ description: Helps AI agents audit, plan, design, and improve software interface
 license: MIT
 metadata:
   author: BigSky
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Universal Design Intelligence Skill
 
-Version: 0.1.0 (draft — not yet released)
+Version: 0.2.0
+
+**Release status:** The universal package has evidence-backed skills CLI discovery and installation results (`Node.js v22.18.0`, `skills` CLI `1.5.18`; see `evals/BENCHMARK.md`). Native agent wrappers and the 12-run behavioral evaluation remain **NOT VERIFIED**. Claude Code wrapper execution has not been authenticated or tested. The Snyk Med Risk finding remains open; its underlying details have not been retrieved.
 
 ## Purpose
 
