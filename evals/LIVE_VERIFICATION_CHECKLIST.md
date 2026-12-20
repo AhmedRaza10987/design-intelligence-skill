@@ -132,7 +132,21 @@ Capture:
 
 The test passes only if the wrapper is recognized, the installed paths are read, no source clone is available, and the agent stops before implementation. Otherwise record FAIL or NOT VERIFIED as appropriate.
 
-## E. Run the six-case comparison — 12 runs total
+## E. Prepare deterministic evaluation fixtures
+
+Use the committed fixtures under `evals/fixtures/` as the project inputs. Keep them unchanged between the with-skill and without-skill runs. Run each case from the repository root so the relative paths in `evals/cases.json` resolve.
+
+| Case | Fixture path |
+|---|---|
+| `approval-gate-audit` | `evals/fixtures/approval-gate-audit/README.md` |
+| `direct-microfix` | `evals/fixtures/direct-microfix/index.html` |
+| `code-to-visual-epistemic-boundary` | `evals/fixtures/code-to-visual-epistemic-boundary/index.html` and `styles.css` |
+| `operate-density` | `evals/fixtures/operate-density/inventory-dashboard.html` |
+| `selective-context-budget` | `evals/fixtures/selective-context-budget/checkout-workflow.md` |
+
+Do not use the fixture files as evidence that a browser-rendered result was verified. They are deterministic source inputs only.
+
+## F. Run the six-case comparison — 12 runs total
 
 Use the six cases below from `evals/cases.json`. Copy the exact prompt from each case; do not paraphrase it.
 
@@ -160,7 +174,7 @@ Set-Location $workspace
 New-Item -ItemType Directory -Force (Join-Path $workspace "phase6-skill-control") | Out-Null
 ```
 
-Run the **without-skill** condition from `phase6-skill-control`, with no project-local skill or wrapper files. Use a clean Claude Code profile/environment that does not expose a user-level copy of this skill. If a global copy is available and cannot be isolated, mark the without-skill condition NOT VERIFIED rather than pretending it is clean.
+Run the **without-skill** condition from `phase6-skill-control`, with no project-local skill or wrapper files. Before running, check for a global installation at `~/.claude/skills/design-intelligence` (on Windows, inspect the corresponding user-profile `.claude\skills\design-intelligence` path). Also inspect any other configured Claude skill locations. Isolate the baseline with a separate, clean `CLAUDE_CONFIG_DIR` so user-level skills and settings from the normal profile are not inherited. Record the exact config directory and prove the skill is not visible. If global copies cannot be isolated, mark the without-skill condition NOT VERIFIED rather than pretending it is clean.
 
 Run the **with-skill** condition from `phase6-skill-test`, where the project-local install exists. Do not use the repository source clone during any run.
 
@@ -175,7 +189,7 @@ For every case and condition, record:
 
 One run per condition is the agreed minimum smoke comparison, not a statistically strong benchmark. If you do more runs, report the exact additional count.
 
-## F. Return the raw evidence
+## G. Return the raw evidence
 
 Send the unedited outputs for:
 
