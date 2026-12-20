@@ -3,39 +3,25 @@
 ## Unreleased
 
 ### Added
-- Added Surface Modes: Operate, Transact, Persuade, and Read.
-- Added a read-only tool boundary for AUDIT and PLAN, with an explicit note that instructions are not a technical sandbox.
-- Tightened micro-fix eligibility into four objective conditions.
-- Added persistent project design-state guidance with approval and provenance safeguards.
-- Standardized static-versus-runtime evidence labels.
-- Added adversarial evaluation cases and a repeatable evaluation method.
-- Added initial CI checks for Markdown, JSON, TOML, and internal links.
-
-### Fixed
-- Removed duplicate plan and rollback entries in audit-and-reporting.md.
-
-### Added
-- Added mandatory change-impact and risk assessment to relevant audits: map affected areas and dependencies, identify possible breakages, rate risk, and specify safeguards and regression checks.
-- Added a think-before-building rule: challenge the first idea, reuse existing capabilities, and choose the simplest effective solution without sacrificing quality or safety.
-- Added explicit rules against guessing or filling missing user/business information, plus a short understanding-and-recommendation practice across core workflows and shortcuts.
-- Added code-to-visual reconstruction so agents can understand likely page appearance from HTML, CSS, JavaScript, and assets without requiring screenshots.
-- Added CSS structural visualization guidance for page hierarchy, layout relationships, responsive rules, and dynamic states.
-- Added hybrid design-reference discovery with trusted live sources, an optional local library template, provenance metadata, and licence safeguards.
-- Added optional guidance for browser automation, accessibility checks, performance audits, and manual verification when tools are available.
-- Added a risk-based micro-fix path while preserving explicit approval requirements and the full workflow for higher-risk changes.
-- Added a root-level MIT license file so GitHub can detect the repository license.
+- **Phase 2 — Packaging separation:** moved agent-specific integrations and wrappers to repository-root `integrations/`, keeping `design-intelligence/` as the standalone universal skill package. Added package/license and wrapper-parity CI checks and updated integration guides.
+- **Phase 3 — Core context optimization:** consolidated core routing, moved detailed evidence guidance into `references/verification.md`, and separated greenfield workflow, product design, implementation, and UX data-contract guidance into focused references.
+- **Phase 4 — Reference optimization:** merged overlapping workflow-efficiency and UX-principles guidance into `references/workflow-and-ux-principles.md`, reduced duplicate audit/first-pass guidance, and added selective-loading evaluation and stale-reference checks.
+- **Phase 5 — Documentation and templates:** clarified documentation ownership, added a reusable project-adapter starter template, and added an illustrative Operate-mode dashboard walkthrough under root `examples/`.
 
 ### Changed
-- Connected source-based visual reconstruction and design-reference discovery to the core skill, page/layout guidance, component guidance, audit shortcuts, and verification guidance.
-- Marked Claude Code, Gemini CLI, and Codex native shortcut wrappers as EXPERIMENTAL and NOT VERIFIED until tested with named agent versions.
-- Clarified the direct skill-folder install URL's status and added troubleshooting guidance for CLI and Node.js compatibility.
-- Clarified that separately copied shortcut wrappers must be recopied when updating the package.
+- Kept platform-specific installation paths, manual setup, and native wrapper instructions in the relevant guides under `integrations/`; the root README retains one universal Quick Start command.
+- Clarified that adapters can add stricter project rules but cannot silently weaken core approval protections or evidence honesty.
+- Preserved the draft version state; no `1.0.0` release or version bump is included in this work.
+
+### Fixed
+- Removed repeated `Added` headings from the Unreleased history and grouped the phase summaries under one consistent set of changelog sections.
+- Removed duplicated or competing installation/update guidance across the root documentation and integration guides.
 
 ### Verification
-- Repository file contents and links updated on the feature branch.
-- Live installation, Claude Code, Gemini CLI, and Codex execution remain NOT VERIFIED.
-- Automated Markdown lint, full link checking, YAML/TOML parsing, and browser verification remain NOT VERIFIED.
-- No release tag has been created.
+- Automated repository CI checks are the source of truth for this pull request and must pass before review.
+- The root example is illustrative documentation, not a live benchmark or integration test.
+- Live skills CLI installation and Claude Code, Gemini CLI, and Codex compatibility remain **NOT VERIFIED** pending Phase 6.
+- No benchmark numbers or measured performance improvements are claimed.
 
 ## 0.1.0 — draft
 
@@ -51,7 +37,6 @@
 - Added practical image, caching, lazy-loading, request-reduction, and network-throttling guidance.
 - Expanded verification to cover complete user workflows as well as individual pages.
 - Improved agent integration setup, file-loading, and verification instructions.
-- Clarified that adapters are loaded selectively and cannot override core rules.
 
 ### Fixed
 - Removed conflicting approval wording that limited the approval requirement to external projects.
@@ -62,4 +47,4 @@
 
 ### Verification
 - Agent integrations remain NOT VERIFIED; no live compatibility tests were performed.
-- Automated Markdown, link, and cross-reference checks have not yet been run.
+- Automated Markdown, link, and cross-reference checks had not yet been run at the time of this draft.

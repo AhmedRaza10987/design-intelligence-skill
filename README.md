@@ -19,17 +19,17 @@ A reusable, project-neutral design and UX workflow for AI agents and product tea
 
 The agent inspects first, presents a plan, and waits for explicit approval before changing project files by default. See [the universal skill](design-intelligence/SKILL.md).
 
-## Install the universal core
+## Quick Start
 
-Use the skills CLI:
+Install the universal core with the skills CLI:
 
 ```bash
 npx skills add AhmedRaza10987/ui-ux-design-intelligence-skill --skill design-intelligence
 ```
 
-For project-local installation, the expected locations are Claude Code `.claude/skills/design-intelligence/`, Codex `.agents/skills/design-intelligence/`, and Gemini CLI `.agents/skills/design-intelligence/` (also supported natively at `.gemini/skills/design-intelligence/`). Use the matching integration guide for exact setup. A successful live install and native wrapper execution remain NOT VERIFIED until tested with named versions.
+For platform-specific setup, manual installation, installation paths, and native shortcut wrappers, use the matching guide in [integrations/](integrations/). Those guides describe expected paths; live compatibility remains NOT VERIFIED until tested with named agent versions.
 
-The installable `design-intelligence/` folder contains only the universal runtime skill: its entry file, portable commands, references, assets, adapters, and MIT license. Agent-specific wrappers and guides live in the repository-root `integrations/` folder and are not part of the universal skill installation.
+The installable `design-intelligence/` folder contains only the universal runtime skill: its entry file, portable commands, references, assets, adapters, and MIT license. Agent-specific wrappers and setup guides live in the repository-root `integrations/` folder and are not part of the universal skill installation.
 
 ## Portable shortcuts
 
@@ -42,7 +42,7 @@ The six portable command definitions live in `design-intelligence/commands/`:
 - `design-review`
 - `design-verify`
 
-Native wrappers are maintained separately under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. Each guide documents the expected core installation path and how to copy the wrappers.
+Native wrappers are maintained separately under `integrations/claude/`, `integrations/gemini/`, and `integrations/codex/`. See the relevant integration guide for setup and invocation details.
 
 ## Repository structure
 
@@ -54,6 +54,7 @@ Native wrappers are maintained separately under `integrations/claude/`, `integra
 | `design-intelligence/assets/` | Runtime templates and assets |
 | `design-intelligence/adapters/` | Optional project-specific rules |
 | `integrations/` | Agent-specific wrappers and setup guides |
+| `examples/` | Illustrative walkthroughs; not runtime package content |
 | `evals/` | Evaluation cases and evaluator instructions |
 | `CHANGELOG.md` | Canonical change history |
 | `UPDATE.md` | Update and maintenance guide |
@@ -64,6 +65,8 @@ Native wrappers are maintained separately under `integrations/claude/`, `integra
 - [Portable commands](design-intelligence/commands/)
 - [References](design-intelligence/references/)
 - [Project adapters](design-intelligence/adapters/README.md)
+- [Project adapter starter template](design-intelligence/assets/project-adapter-template.md)
+- [Illustrative Operate-mode dashboard walkthrough](examples/operate-dashboard-walkthrough.md)
 - [Claude Code guide](integrations/claude/guide.md)
 - [Gemini CLI guide](integrations/gemini/guide.md)
 - [Codex guide](integrations/codex/guide.md)
