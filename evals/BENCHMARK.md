@@ -1,6 +1,6 @@
 # Phase 6 Benchmark Record
 
-**Status: PENDING — no live CLI or agent runs have been performed in this repository workflow.**
+**Status: PARTIAL — CLI results reported by the user; raw terminal output was not included in the message received. Agent and behavioral evaluations remain NOT VERIFIED.**
 
 This file is a result template. Empty values are intentional. Do not replace PENDING or NOT VERIFIED without preserving the raw evidence that supports the change.
 
@@ -10,8 +10,8 @@ This file is a result template. Empty values are intentional. Do not replace PEN
 |---|---|
 | Test date | PENDING |
 | Operating system / version | PENDING |
-| Node.js version | PENDING |
-| Skills CLI version | PENDING |
+| Node.js version | `v22.18.0` (user-reported; raw output not attached) |
+| Skills CLI version | `npx skills@1.5.18` (user-reported; raw output not attached) |
 | Agent | Claude Code (planned live target) |
 | Agent version | PENDING |
 | Model name / version | PENDING |
@@ -23,15 +23,21 @@ This file is a result template. Empty values are intentional. Do not replace PEN
 
 | Check | Result | Evidence |
 |---|---|---|
-| `npx skills add ... --list` completed | PENDING | PENDING |
-| Exact discovered entries | PENDING | PENDING |
-| Observed discovered-entry count | PENDING | PENDING |
-| Whether the six Codex wrapper `SKILL.md` files were discovered | PENDING | PENDING |
-| Live install completed | PENDING | PENDING |
-| Installed universal `SKILL.md` path confirmed | PENDING | PENDING |
-| `npx skills list` output | PENDING | PENDING |
+| `npx skills add ... --list` completed | User-reported PASS; raw output not attached | NOT VERIFIED from attached evidence |
+| Exact discovered entries | `design-intelligence` (user-reported) | Raw output not attached |
+| Observed discovered-entry count | `1` (user-reported) | Raw output not attached |
+| Whether the six Codex wrapper `SKILL.md` files were discovered | User reports they did not pollute discovery | Raw output not attached |
+| Live install completed | User-reported PASS: clean `--agent claude-code` install, 39 runtime files | Raw output / file listing not attached |
+| Installed universal `SKILL.md` path confirmed | User-reported PASS | Raw `Test-Path` output not attached |
+| `npx skills list` output | User-reported PASS | Raw output not attached |
 
 **Packaging discovery note:** The six native Codex wrapper files under `integrations/codex/skills/*/SKILL.md` may be discovered by the Skills CLI's repository scan. The `--list` count is an observation, not a guaranteed value of one. If those six wrapper entries appear, record the exact names and count as a packaging finding for review. Do not hide the result, silently exclude it, or claim that it is intended behavior before investigation.
+
+### Evidence status and security-review note
+
+The CLI figures above are **user-reported observations**, not independently verified in this repository record, because the message contained a placeholder instead of the raw terminal packet. Attach the original command output and directory listing before changing these rows to evidence-backed PASS. The six Codex wrapper discovery observation is recorded as user-reported and is not a claim about the CLI's general discovery rules.
+
+**Open pre-1.0 security review:** The user reports that `npx skills add` displayed a `Snyk Med Risk` observation. The exact advisory, package, version, and finding details were not included. Keep this open; do not claim it is resolved. Capture the complete warning and re-test the relevant package/dependency before closure.
 
 ## Manual evaluation scope
 
@@ -76,6 +82,8 @@ This minimum is a directional smoke comparison, not a statistically strong bench
 Do not calculate a pass rate until the run count and case outcomes are recorded. Do not claim token savings unless both conditions have comparable, reliable token measurements.
 
 ## Native wrapper compatibility — Claude Code
+
+**Overall status: NOT VERIFIED.** The user reports that the Claude Code CLI is not installed/authenticated on the test machine. Therefore `/design-audit` recognition, wrapper file access, agent behavior, all 12 behavioral runs, and token counts remain NOT VERIFIED.
 
 | Check | Result | Evidence |
 |---|---|---|
