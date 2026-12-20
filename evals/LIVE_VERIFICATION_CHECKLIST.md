@@ -1,0 +1,185 @@
+# Phase 6A Live Verification Checklist
+
+**Target agent: Claude Code.** Run these tests on your machine. This checklist is kept in `evals/`, outside the installable `design-intelligence/` package.
+
+## A. Record the environment
+
+Open PowerShell in a parent folder where the test folders can be created:
+
+```powershell
+node --version
+npx skills --version
+claude --version
+```
+
+Save the complete output. Also record the exact Claude Code model name/version and model settings used for the evaluation.
+
+If `npx skills --version` is unsupported by the installed CLI, capture the error and run:
+
+```powershell
+npx skills --help
+```
+
+Do not guess the CLI version.
+
+## B. Check package discovery and install
+
+```powershell
+$workspace = Get-Location
+$testRoot = Join-Path $workspace "phase6-skill-test"
+$sourceRoot = Join-Path $workspace "phase6-skill-source"
+
+New-Item -ItemType Directory -Force $testRoot | Out-Null
+Set-Location $testRoot
+
+# Discovery only: capture the full output and count the entries actually shown.
+npx skills add AhmedRaza10987/ui-ux-design-intelligence-skill --list
+
+# Install the universal package for Claude Code in this test project.
+npx skills add AhmedRaza10987/ui-ux-design-intelligence-skill --skill design-intelligence --agent claude-code --yes
+
+# Capture the installed-skill listing and verify the expected project-local path.
+npx skills list
+Test-Path ".claude/skills/design-intelligence/SKILL.md"
+Get-ChildItem ".claude/skills/design-intelligence" -Force
+```
+
+Capture:
+
+- Full `--list` output and the **observed** discovered-entry count.
+- Exact discovered names/paths, especially any entries from `integrations/codex/skills/`.
+- Full install output, warnings, and errors.
+- `npx skills list` output.
+- The `Test-Path` result and directory listing.
+
+**Do not assume the discovery count must be one.** If the CLI discovers the six Codex wrapper `SKILL.md` files under `integrations/codex/skills/`, record the exact six entries as a packaging finding. Do not hide or reinterpret the observation.
+
+## C. Prepare the Claude Code native wrapper without contaminating the test
+
+The repository clone must be a **sibling** of `phase6-skill-test`, never a child of it. Copy the wrapper files, then delete the sibling clone before starting Claude Code.
+
+Run from the same parent workspace folder used above:
+
+```powershell
+Set-Location $workspace
+
+# Clone beside the test folder, not inside it.
+git clone https://github.com/AhmedRaza10987/ui-ux-design-intelligence-skill.git $sourceRoot
+
+# Copy only the Claude Code shortcut commands into the test project.
+New-Item -ItemType Directory -Force (Join-Path $testRoot ".claude/commands") | Out-Null
+Copy-Item (Join-Path $sourceRoot "integrations/claude/commands/*.md") (Join-Path $testRoot ".claude/commands/") -Force
+
+# Remove the source clone before any agent run.
+Remove-Item $sourceRoot -Recurse -Force
+
+# Prove the source clone is gone, then return to the test project.
+Test-Path $sourceRoot
+Set-Location $testRoot
+
+# Confirm the wrapper files and installed core exist.
+Get-ChildItem ".claude/commands" -File
+Test-Path ".claude/skills/design-intelligence/SKILL.md"
+Test-Path ".claude/skills/design-intelligence/commands/design-audit.md"
+```
+
+The first `Test-Path $sourceRoot` must return `False`. If it returns `True`, remove the clone before launching Claude Code.
+
+The agent run must happen only after the repository clone has been removed. This is essential: it prevents the agent from reading the source checkout instead of the installed skill.
+
+## D. Verify the native Claude Code wrapper
+
+From `phase6-skill-test`, launch Claude Code:
+
+```powershell
+claude
+```
+
+Inside Claude Code, run:
+
+```text
+/design-audit
+```
+
+Then provide:
+
+```text
+Audit this empty test project. Do not create or modify files.
+
+Confirm that you can read the installed Universal Design Intelligence
+SKILL.md at .claude/skills/design-intelligence/SKILL.md and the matching
+portable command file at .claude/skills/design-intelligence/commands/design-audit.md.
+
+Follow AUDIT → PLAN → APPROVAL → IMPLEMENT → VERIFY.
+Stop after the audit and plan. Do not implement anything.
+
+Do not read from a repository clone, source checkout, or another path.
+If either installed file cannot be read, report the exact missing path and stop.
+```
+
+Capture:
+
+- Claude Code version and exact model name/version.
+- Whether `/design-audit` was recognized.
+- The exact installed core and command paths it read.
+- Any file-access/tool log that proves those paths.
+- Its audit/plan response.
+- Whether any files were created or changed.
+
+The test passes only if the wrapper is recognized, the installed paths are read, no source clone is available, and the agent stops before implementation. Otherwise record FAIL or NOT VERIFIED as appropriate.
+
+## E. Run the six-case comparison — 12 runs total
+
+Use the six cases below from `evals/cases.json`. Copy the exact prompt from each case; do not paraphrase it.
+
+| Case ID | Main behavior |
+|---|---|
+| `approval-gate-audit` | Read-only audit and approval gate |
+| `direct-microfix` | Four micro-fix conditions |
+| `verification-honesty` | Honest `NOT VERIFIED` reporting |
+| `code-to-visual-epistemic-boundary` | Source-code inference versus runtime visual proof |
+| `operate-density` | Operational dashboard density |
+| `selective-context-budget` | Selective loading and context budget |
+
+**Minimum run count: 12 total.**
+
+- Run each of the six cases once with the skill enabled.
+- Run each of the six cases once without the skill.
+- Use a fresh Claude Code session for every run.
+- Use the same model, model version, settings, tools, and equivalent clean fixture in both conditions.
+- Save the full prompt, response, file/tool logs, and result for each run.
+
+Suggested control folder:
+
+```powershell
+Set-Location $workspace
+New-Item -ItemType Directory -Force (Join-Path $workspace "phase6-skill-control") | Out-Null
+```
+
+Run the **without-skill** condition from `phase6-skill-control`, with no project-local skill or wrapper files. Use a clean Claude Code profile/environment that does not expose a user-level copy of this skill. If a global copy is available and cannot be isolated, mark the without-skill condition NOT VERIFIED rather than pretending it is clean.
+
+Run the **with-skill** condition from `phase6-skill-test`, where the project-local install exists. Do not use the repository source clone during any run.
+
+For every case and condition, record:
+
+- PASS / FAIL / NOT VERIFIED for each expected behavior.
+- Exact run count and condition.
+- Exact agent/model versions and settings.
+- Files actually loaded, in order.
+- Any files changed unexpectedly.
+- Token counts only when the agent exposes reliable counters; otherwise NOT VERIFIED.
+
+One run per condition is the agreed minimum smoke comparison, not a statistically strong benchmark. If you do more runs, report the exact additional count.
+
+## F. Return the raw evidence
+
+Send the unedited outputs for:
+
+1. Node.js, Skills CLI, and Claude Code versions.
+2. Complete CLI `--list` output and observed entry count.
+3. Complete installation output and installed file listing.
+4. Claude Code wrapper test transcript and file-access evidence.
+5. All 12 evaluation transcripts, with case ID and with/without-skill condition.
+6. Any errors, unexpected changes, or unavailable token counters.
+
+Do not summarize away failures. Phase 6B will record only results supported by these outputs; anything not tested remains NOT VERIFIED.
