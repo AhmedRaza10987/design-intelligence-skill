@@ -142,7 +142,8 @@ jobs:
                       errors.append(f"{path}: could not inspect for stale references: {error}")
                       continue
                   for stale_name in stale_reference_names:
-                      if stale_name in content:
+                      exact_name = r"(?<![A-Za-z0-9-])" + re.escape(stale_name) + r"(?![A-Za-z0-9-])"
+                      if re.search(exact_name, content):
                           errors.append(f"{path}: stale reference filename remains: {stale_name}")
 
           if errors:
