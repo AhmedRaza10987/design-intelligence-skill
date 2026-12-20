@@ -211,3 +211,16 @@ The raw terminal packet was supplied in the Phase 6B conversation on 2026-12-20.
 - Fixture before/after run evidence: NOT AVAILABLE.
 - Behavioral evaluation outputs: NOT AVAILABLE.
 - Token counters: NOT AVAILABLE.
+
+## Phase 7 — Stable release gate for v1.0.0
+
+The current release target is `v0.2.0`. A stable `v1.0.0` release is blocked until all six gates below have evidence recorded. Do not infer completion from package installation or static CI alone.
+
+1. **Security review:** Retrieve the full Snyk Med Risk finding, identify the affected component and remediation guidance, address or explicitly accept the risk, and run a fresh assessment. Until then, Snyk Med Risk remains OPEN; no rating improvement is claimed.
+2. **Authenticated Claude Code execution:** Run an authenticated, named Claude Code version; verify that the native `/design-audit` wrapper is recognized and executes, reads the installed core and matching portable command, does not fall back to a source clone, respects the approval gate, and leaves the test project unchanged during the read-only audit.
+3. **Behavioral evaluation:** Complete the planned 12-run baseline (six cases, with-skill and without-skill), retain prompts/transcripts and environment details, record each outcome, and disclose failures. Current result: **0/12 — NOT VERIFIED**.
+4. **Context-budget evidence:** Record reliable, comparable context/token measurements for both evaluation conditions, or define and verify an explicit non-token-based context-budget criterion. Current status: **NOT VERIFIED**.
+5. **Advertised integration compatibility:** Live-test every agent integration advertised as supported against named agent versions and record exact results. Untested integrations must remain labelled **NOT VERIFIED** and must not be advertised as verified.
+6. **Final release integrity:** Run both required CI checks on the final release commit; verify package contents, frontmatter/version metadata, changelog, README/update guidance, and byte-identical root/package MIT licenses. Review all remaining critical failures before tagging.
+
+A gate is complete only when its evidence is recorded. Do not create a `v1.0.0` tag while any required gate is unresolved or marked NOT VERIFIED.
