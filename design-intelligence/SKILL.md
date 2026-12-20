@@ -47,6 +47,8 @@ For a change to qualify for the shortened micro-fix path, all four conditions mu
 
 Approval to audit or plan is not approval to implement. A request to inspect is not permission to change files. Never claim a result you did not verify.
 
+**Evidence honesty:** Never report a check as passed unless it was actually performed. Unrun, unavailable, or unrendered checks are **NOT VERIFIED**. Use `references/verification.md` for the full evidence labels and verification procedure.
+
 ### Understanding and recommendation
 
 Before making a material design or UX recommendation, briefly share:
@@ -121,17 +123,13 @@ For tiny text-only fixes or purely factual tasks, do not create unnecessary visu
 
 ## Greenfield projects
 
-When creating a new product in an empty or near-empty folder, use `references/greenfield-project-workflow.md`. It covers product discovery, design-first planning and approval, technical foundations, frontend and backend stages, integration, and final verification.
+For an empty or near-empty project, first inspect what actually exists and establish the user's delivery scope: design only, design + frontend, design + frontend + backend, or design for an existing backend. Backend implementation is never assumed; only the selected and approved stages may run.
 
-Treat an empty folder differently from an existing application. Inspect first, do not invent missing requirements, and do not begin implementation before the relevant approval gates. Consider backend, data, security, and integration constraints during discovery so the approved design remains technically feasible.
+Use `references/greenfield-project-workflow.md` for the entry workflow and scope decision. Load `references/greenfield-product-design.md` for product definition, journeys, experience design, and design approval. Load `references/greenfield-implementation.md` only for implementation stages included in the selected scope.
 
-Design is the core deliverable; implementation is optional and must follow the user's chosen scope. Establish whether the user wants design only, design + frontend, design + frontend + backend, or design for an existing backend. Never assume backend development is required. Discover technical constraints early, but only implement the layers the user has approved. Adjust the order when a confirmed dependency requires it; explain the reason and get approval for material changes.
+### UX data contract boundary
 
-### UX data contracts and backend boundary
-
-For material screens and workflows, define the UX data contract: the information, user actions, validation feedback, availability, timing, and states the interface requires. Use evidence for existing capabilities and label proposed needs and unknowns clearly. Do not invent data fields, permissions, business rules, API capabilities, latency guarantees, or offline support.
-
-The UX data contract describes what the experience needs; it does not decide database design, persistence, API implementation, authentication, authorization architecture, security controls, or transaction handling. Those engineering decisions belong to the project's technical architecture, security rules, and applicable adapter. Inspect existing APIs and permissions before designing dependent behavior. Load `references/greenfield-project-workflow.md` for the contract format and `references/business-discovery.md` for discovery questions.
+Before frontend implementation, define what information, actions, validation feedback, availability, timing, permissions, and states the interface needs. This UX data contract describes experience requirements; it does not prescribe database design, server architecture, API implementation, authentication, security controls, or transaction handling. Keep the contract separate from backend engineering decisions. See `references/ux-data-contracts.md`.
 
 ## Core rules
 
@@ -157,48 +155,29 @@ The UX data contract describes what the experience needs; it does not decide dat
 
 Load only the references needed for the current task. Use the task table to find them.
 
-| User intent / trigger | Start with this reference |
+| Task or trigger | Load this reference |
 |---|---|
-| New product or empty folder | references/greenfield-project-workflow.md |
-| Business, users, roles, workflows, UX data needs | references/business-discovery.md |
-| Audit, risk, plan, approval report | references/audit-and-reporting.md |
-| Large or multi-part implementation, task decomposition, first-pass quality, correction budget | references/first-pass-quality-and-budget.md |
-| Design system and tokens | references/design-system.md |
-| Shared components and reuse | references/component-architecture.md |
+| New product, empty folder, or no usable application foundation | references/greenfield-project-workflow.md |
+| Product discovery, user needs, scope, and business workflows | references/business-discovery.md |
+| Greenfield product definition, journeys, and experience design | references/greenfield-product-design.md |
+| Greenfield technical implementation stages | references/greenfield-implementation.md |
+| UX data needs for screens and workflows; frontend/backend contract | references/ux-data-contracts.md |
+| Audit findings, impact, risk, plan, and approval report | references/audit-and-reporting.md |
+| Large or multi-part work, task decomposition, sequential gates, correction budget | references/first-pass-quality-and-budget.md |
+| Design system, tokens, and visual foundations | references/design-system.md |
+| Shared components, reuse, and ownership | references/component-architecture.md |
 | Page or screen layout | references/page-layouts.md |
 | Component states | references/component-states.md |
-| Workflow friction and efficiency | references/workflow-efficiency.md |
+| Workflow friction, efficiency, and UX heuristics | references/workflow-efficiency.md and references/ux-principles.md |
 | Accessibility and responsive behavior | references/accessibility.md |
 | Motion and animation | references/motion-and-animation.md |
-| UI copy and labels | references/human-quality-writing.md |
+| Interface text, labels, and microcopy | references/human-quality-writing.md |
 | Performance and constrained networks | references/performance-and-low-network.md |
-| Failure and recovery | references/reliability-and-recovery.md |
-| Runtime verification and evidence | references/verification.md |
-| Whole-page source reconstruction | references/code-to-visual-reconstruction.md |
-| Detailed CSS relationships | references/css-structural-visualization.md |
-| External design pattern research | references/design-reference-intelligence.md |
-
-| Task area | Reference |
-|---|---|
-| Creating a new product from an empty or near-empty project | references/greenfield-project-workflow.md |
-| Understanding the business and UX data needs | references/business-discovery.md |
-| Design system work | references/design-system.md |
-| Component reuse and ownership | references/component-architecture.md |
-| Reconstructing the whole page from HTML/templates, CSS, JavaScript, data, and assets | references/code-to-visual-reconstruction.md |
-| Tracing CSS cascade, layout relationships, positioning, or responsive rules for specific regions | references/css-structural-visualization.md |
-| Discovering, comparing, or recommending external design systems, libraries, patterns, or component combinations | references/design-reference-intelligence.md |
-| Component states | references/component-states.md |
-| Page structure and layouts | references/page-layouts.md |
-| Workflow friction and efficiency | references/workflow-efficiency.md |
-| UX principles and heuristics | references/ux-principles.md |
-| Accessibility and responsive design | references/accessibility.md |
-| Motion and animation | references/motion-and-animation.md |
-| Interface text and labels | references/human-quality-writing.md |
-| Performance and constrained networks | references/performance-and-low-network.md |
-| Failures and recovery | references/reliability-and-recovery.md |
-| Audit reports and plans | references/audit-and-reporting.md |
-| Page and workflow verification | references/verification.md |
-| Task decomposition, sequential quality gates, correction budget | references/first-pass-quality-and-budget.md |
+| Failure handling and recovery | references/reliability-and-recovery.md |
+| Runtime verification, evidence, and regression checks | references/verification.md |
+| Whole-page reconstruction from source | references/code-to-visual-reconstruction.md |
+| Detailed CSS cascade, layout, positioning, or responsive relationships | references/css-structural-visualization.md |
+| External design pattern or component research | references/design-reference-intelligence.md |
 
 Do not load every reference by default. Load only the reference whose trigger matches the current question. Load both visual-analysis references only when the task requires both whole-page reconstruction and detailed CSS relationship mapping. Load design-reference intelligence only when external pattern research or component recommendations are needed. Load additional references when the task expands.
 
@@ -221,7 +200,7 @@ For projects that need continuity, recommend one project-owned design-state docu
 
 ## Source-based visual understanding
 
-When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Label static reconstruction **INFERRED FROM CODE (UNRENDERED)**, direct observations **RUNTIME CONFIRMED**, and unperformed or uncertain checks **NOT VERIFIED**. This reconstruction is for AUDIT and PLAN only. It is not visual or functional proof, cannot satisfy the VERIFY gate, and must never be reported as a passed verification. Do not claim pixel-perfect rendering from source alone.
+When inspecting an existing interface, reconstruct its likely appearance from HTML/templates, CSS, JavaScript, configuration, content, and assets. A screenshot is not required. Produce a Visual Structure Map and explain important layout, style, responsive, and dynamic-state relationships. Use the evidence labels and recording rules defined in `references/verification.md`. This reconstruction is for AUDIT and PLAN only. It is not visual or functional proof, cannot satisfy the VERIFY gate, and must never be reported as a passed verification. Do not claim pixel-perfect rendering from source alone.
 
 Use `references/code-to-visual-reconstruction.md` for whole-page source reconstruction. Use `references/css-structural-visualization.md` when tracing detailed CSS structure, cascade, positioning, or responsive relationships. Use both only when both scopes are required. Use `references/design-reference-intelligence.md` when searching for patterns or recommending component combinations.
 
