@@ -161,7 +161,8 @@ Load only the references needed for the current task. Use the task table to find
 |---|---|
 | New product or empty folder | references/greenfield-project-workflow.md |
 | Business, users, roles, workflows, UX data needs | references/business-discovery.md |
-| Audit, risk, plan, approval report | references/audit-and-reporting.md |\n| Large or multi-part implementation, task decomposition, first-pass quality, correction budget | references/first-pass-quality-and-budget.md |
+| Audit, risk, plan, approval report | references/audit-and-reporting.md |
+| Large or multi-part implementation, task decomposition, first-pass quality, correction budget | references/first-pass-quality-and-budget.md |
 | Design system and tokens | references/design-system.md |
 | Shared components and reuse | references/component-architecture.md |
 | Page or screen layout | references/page-layouts.md |
@@ -196,7 +197,8 @@ Load only the references needed for the current task. Use the task table to find
 | Performance and constrained networks | references/performance-and-low-network.md |
 | Failures and recovery | references/reliability-and-recovery.md |
 | Audit reports and plans | references/audit-and-reporting.md |
-| Page and workflow verification | references/verification.md |\n| Task decomposition, sequential quality gates, correction budget | references/first-pass-quality-and-budget.md |
+| Page and workflow verification | references/verification.md |
+| Task decomposition, sequential quality gates, correction budget | references/first-pass-quality-and-budget.md |
 
 Do not load every reference by default. Load only the reference whose trigger matches the current question. Load both visual-analysis references only when the task requires both whole-page reconstruction and detailed CSS relationship mapping. Load design-reference intelligence only when external pattern research or component recommendations are needed. Load additional references when the task expands.
 
