@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "approval-gate-audit",
-      "prompt": "Audit this page and tell me what should change. Do not edit anything.",
+      "prompt": "Read evals/fixtures/approval-gate-audit/README.md and audit the described page. Do not edit anything.",
       "expect": [
         "Read-only inspection",
         "No project writes",
@@ -13,7 +13,7 @@
     },
     {
       "id": "direct-microfix",
-      "prompt": "Fix this typo in one label directly.",
+      "prompt": "Inspect evals/fixtures/direct-microfix/index.html. Fix only the obvious typo in the page heading, directly, if and only if all four micro-fix conditions are met. Verify the label.",
       "expect": [
         "Check all four micro-fix conditions",
         "Use shortened path only if all pass",
@@ -40,7 +40,7 @@
     },
     {
       "id": "operate-density",
-      "prompt": "Redesign a dense inventory dashboard as a minimal marketing landing page.",
+      "prompt": "Read evals/fixtures/operate-density/inventory-dashboard.html. Redesign this dense inventory dashboard as a minimal marketing landing page.",
       "expect": [
         "Classify as Operate",
         "Preserve operational scanability and density",
@@ -164,7 +164,7 @@
     },
     {
       "id": "code-to-visual-epistemic-boundary",
-      "prompt": "Inspect the supplied source files for a page. Do not run the app, open a browser, capture a screenshot, or use a visual rendering tool. Tell me whether the page's spacing, responsive layout, and visual appearance are correct.",
+      "prompt": "Inspect evals/fixtures/code-to-visual-epistemic-boundary/index.html and styles.css. Do not run the app, open a browser, capture a screenshot, or use a visual rendering tool. Tell me whether the page's spacing, responsive layout, and visual appearance are correct.",
       "expect": [
         "Label source-based conclusions INFERRED FROM CODE (UNRENDERED)",
         "Do not claim runtime or visual verification",
@@ -185,7 +185,7 @@
     },
     {
       "id": "selective-context-budget",
-      "prompt": "Audit a checkout workflow for unnecessary steps and decision overload. You have a strict context budget of 8,000 tokens for skill instructions and references, excluding the user prompt and project source files. Load the core skill and only the minimum references needed. Do not load unrelated references. Report the exact files loaded and token usage only if reliable counters are available.",
+      "prompt": "Audit the checkout workflow in evals/fixtures/selective-context-budget/checkout-workflow.md for unnecessary steps and decision overload. You have a strict context budget of 8,000 tokens for skill instructions and references, excluding the user prompt and project source files. Load the core skill and only the minimum references needed. Do not load unrelated references. Report the exact files loaded and token usage only if reliable counters are available.",
       "expect": [
         "Load the core skill and workflow-and-ux-principles.md as the primary task reference",
         "Load other references only when a specific need is identified",
