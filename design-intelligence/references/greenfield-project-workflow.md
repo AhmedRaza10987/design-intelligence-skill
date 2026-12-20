@@ -41,6 +41,8 @@ Supported scopes:
 
 If scope is not clear and it materially changes the deliverable, ask the user. Recommend the smallest scope that meets the stated goal and explain meaningful trade-offs. A recommendation is not a decision: wait for the user's choice. The user may also define a different scope.
 
+The selected delivery scope decides whether backend implementation is included. It does not turn the UX data contract into a backend architecture plan: define the interface's data and action needs in `ux-data-contracts.md`, and handle backend engineering as a separate, explicitly approved implementation concern.
+
 Do not assume backend development is required just because this workflow can support it. Do not assume frontend or backend implementation is wanted because the user asked for design. The selected scope controls which implementation phases run.
 
 Even in design-only work, inspect known technical constraints and flag feasibility questions. This is discovery and design planning, not permission to change code or infrastructure.
