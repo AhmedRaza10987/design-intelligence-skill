@@ -5,7 +5,7 @@
 ### Added
 - **Phase 2 — Packaging separation:** moved agent-specific integrations and wrappers to repository-root `integrations/`, keeping `design-intelligence/` as the standalone universal skill package. Added package/license and wrapper-parity CI checks and updated integration guides.
 - **Phase 3 — Core context optimization:** consolidated core routing, moved detailed evidence guidance into `references/verification.md`, and separated greenfield workflow, product design, implementation, and UX data-contract guidance into focused references.
-- **Phase 4 — Reference optimization:** merged overlapping workflow-efficiency and UX-principles guidance into `references/workflow-and-ux-principles.md`, reduced duplicate audit/first-pass guidance, and added selective-loading evaluation and stale-reference checks.
+- **Phase 4 — Reference optimization:** merged the former `workflow-efficiency.md` and `ux-principles.md` guidance into `references/workflow-and-ux-principles.md`, reduced duplicate audit/first-pass guidance, and added selective-loading evaluation and stale-reference checks.
 - **Phase 5 — Documentation and templates:** clarified documentation ownership, added a reusable project-adapter starter template, and added an illustrative Operate-mode dashboard walkthrough under root `examples/`.
 
 ### Changed
