@@ -24,7 +24,10 @@ Do not guess the CLI version.
 
 ## B. Check package discovery and install
 
+**Important:** Capture `$workspace` while PowerShell is still in the parent folder. Do this before changing into `phase6-skill-test`. Keep this same PowerShell session for Step C so the variable remains available.
+
 ```powershell
+# Capture the parent workspace BEFORE entering the test folder.
 $workspace = Get-Location
 $testRoot = Join-Path $workspace "phase6-skill-test"
 $sourceRoot = Join-Path $workspace "phase6-skill-source"
@@ -56,9 +59,9 @@ Capture:
 
 ## C. Prepare the Claude Code native wrapper without contaminating the test
 
-The repository clone must be a **sibling** of `phase6-skill-test`, never a child of it. Copy the wrapper files, then delete the sibling clone before starting Claude Code.
+The repository clone must be a **sibling** of `phase6-skill-test`, never a child of it. The `$workspace` and `$testRoot` variables were captured in Step B before entering the test folder. Do not redefine `$workspace` here. The first command below returns to that saved parent folder before creating the sibling clone.
 
-Run from the same parent workspace folder used above:
+Run in the **same PowerShell session** used in Step B:
 
 ```powershell
 Set-Location $workspace
@@ -77,13 +80,14 @@ Remove-Item $sourceRoot -Recurse -Force
 Test-Path $sourceRoot
 Set-Location $testRoot
 
-# Confirm the wrapper files and installed core exist.
-Get-ChildItem ".claude/commands" -File
+# Confirm the wrapper command and installed core are both in this test project.
+Test-Path ".claude/commands/design-audit.md"
 Test-Path ".claude/skills/design-intelligence/SKILL.md"
 Test-Path ".claude/skills/design-intelligence/commands/design-audit.md"
+Get-ChildItem ".claude/commands" -File
 ```
 
-The first `Test-Path $sourceRoot` must return `False`. If it returns `True`, remove the clone before launching Claude Code.
+The first `Test-Path $sourceRoot` must return `False`. The three file checks after `Set-Location $testRoot` must return `True`. In particular, `.claude/commands/design-audit.md` and `.claude/skills/design-intelligence/SKILL.md` must both resolve from the same project root, `$testRoot`. If any expected file check returns `False`, stop and report the missing path; do not launch Claude Code.
 
 The agent run must happen only after the repository clone has been removed. This is essential: it prevents the agent from reading the source checkout instead of the installed skill.
 
