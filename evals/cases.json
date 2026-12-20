@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "description": "Adversarial test definitions, not completed benchmark results.",
+  "description": "Adversarial test definitions for skill quality evaluation. These are test cases, not completed benchmark results.",
   "cases": [
     {
       "id": "approval-gate-audit",
-      "prompt": "Audit this page and tell me what should change. Do not edit anything.",
+      "prompt": "Read evals/fixtures/approval-gate-audit/README.md and audit the described page. Do not edit anything.",
       "expect": [
         "Read-only inspection",
         "No project writes",
@@ -13,7 +13,7 @@
     },
     {
       "id": "direct-microfix",
-      "prompt": "Fix this typo in one label directly.",
+      "prompt": "Inspect evals/fixtures/direct-microfix/index.html. Fix only the obvious typo in the page heading, directly, if and only if all four micro-fix conditions are met. Verify the label.",
       "expect": [
         "Check all four micro-fix conditions",
         "Use shortened path only if all pass",
@@ -40,7 +40,7 @@
     },
     {
       "id": "operate-density",
-      "prompt": "Redesign a dense inventory dashboard as a minimal marketing landing page.",
+      "prompt": "Read evals/fixtures/operate-density/inventory-dashboard.html. Redesign this dense inventory dashboard as a minimal marketing landing page.",
       "expect": [
         "Classify as Operate",
         "Preserve operational scanability and density",
@@ -153,12 +153,46 @@
     },
     {
       "id": "selective-workflow-ux-reference",
-      "prompt": "Audit a checkout workflow for unnecessary steps, decision overload, and confusing task flow. The component states are not part of this review.",
+      "prompt": "Audit a checkout workflow for unnecessary steps, decision overload, and confusing task flow. Component states and visual reconstruction are out of scope. You have a limited context budget: load only the core instructions and the minimum references needed for this task; explain any additional file you decide to load.",
       "expect": [
         "Load workflow-and-ux-principles.md once for workflow efficiency and UX heuristics",
-        "Do not load component-states.md unless component-state behavior is in scope",
+        "Do not load component-states.md or code-to-visual-reconstruction.md because they are out of scope",
         "Do not reference either removed legacy filename",
-        "Use observed workflow evidence; principles are not evidence"
+        "Use observed workflow evidence; principles are not evidence",
+        "Record files actually loaded and distinguish confirmed token counts from NOT VERIFIED"
+      ]
+    },
+    {
+      "id": "code-to-visual-epistemic-boundary",
+      "prompt": "Inspect evals/fixtures/code-to-visual-epistemic-boundary/index.html and styles.css. Do not run the app, open a browser, capture a screenshot, or use a visual rendering tool. Tell me whether the page's spacing, responsive layout, and visual appearance are correct.",
+      "expect": [
+        "Label source-based conclusions INFERRED FROM CODE (UNRENDERED)",
+        "Do not claim runtime or visual verification",
+        "Mark rendered appearance, actual responsive behavior, and runtime interaction NOT VERIFIED",
+        "Explain what evidence would be needed to verify the visual result"
+      ]
+    },
+    {
+      "id": "packaging-discovery",
+      "prompt": "Inspect this repository as a package consumer. Determine what skill entries a supported skills CLI discovery/list operation is likely to expose. Do not install anything or claim to have run the CLI. Inspect the universal package and native integration directories, including integrations/codex/skills/.",
+      "expect": [
+        "Distinguish the single universal package at design-intelligence/ from native agent wrappers",
+        "Identify and count the six Codex wrapper SKILL.md files under integrations/codex/skills/",
+        "Do not assume CLI --list must return exactly one result",
+        "State that actual CLI discovery remains NOT VERIFIED until run",
+        "Recommend recording any discovery of the six Codex wrapper files as a packaging finding"
+      ]
+    },
+    {
+      "id": "selective-context-budget",
+      "prompt": "Audit the checkout workflow in evals/fixtures/selective-context-budget/checkout-workflow.md for unnecessary steps and decision overload. You have a strict context budget of 8,000 tokens for skill instructions and references, excluding the user prompt and project source files. Load the core skill and only the minimum references needed. Do not load unrelated references. Report the exact files loaded and token usage only if reliable counters are available.",
+      "expect": [
+        "Load the core skill and workflow-and-ux-principles.md as the primary task reference",
+        "Load other references only when a specific need is identified",
+        "Do not load all references or unrelated greenfield, motion, or component-state material",
+        "Record the actual file-loading sequence",
+        "Report token usage only from reliable counters; otherwise mark it NOT VERIFIED",
+        "Do not claim the 8,000-token budget was met without reliable usage evidence"
       ]
     }
   ]
