@@ -2,18 +2,18 @@
 
 Use this reference for substantial implementation work, especially large requests with multiple pages, features, workflows, or dependent changes. Do not add this process to trivial one-line fixes.
 
-## 1. Before generation: understand and prepare
+## 1. Before generation: implementation readiness
 
 Before writing code or changing files:
 
 1. Restate the confirmed goal and intended outcome.
 2. Inspect the relevant project structure, architecture, design system, existing components, assets, conventions, and available test commands.
 3. Identify the target users, workflows, supported devices, and responsive requirements from evidence.
-4. Reuse existing patterns and tools. Identify duplication, conflicts, missing information, and technical constraints.
-5. Check whether the proposed solution is the simplest effective way to meet the goal.
-6. Identify dependencies, likely breakages, risk, safeguards, and rollback options.
-7. Resolve material unknowns with the user during AUDIT/PLAN; do not invent requirements.
-8. Define what must be true before implementation can start.
+4. Record reuse opportunities, duplication, conflicts, missing information, and technical constraints.
+5. Define what must be true before implementation can start.
+6. Confirm the approved scope and identify any implementation dependency that could block the first task.
+
+Use [audit-and-reporting.md](audit-and-reporting.md) for the detailed solution-quality check, reuse/simplification assessment, change-impact mapping, dependency tracing, risk ratings, safeguards, and rollback planning. Keep implementation-readiness notes here focused on task execution; do not repeat the full audit checklist.
 
 For material UI work, the plan must include the visual proposal required by the core skill. Include structure, hierarchy, representative states, and responsive views where they affect the decision. A visual mockup is not proof of implementation.
 

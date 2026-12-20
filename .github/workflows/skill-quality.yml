@@ -121,6 +121,31 @@ jobs:
                   if not (path.parent / target).resolve().exists():
                       errors.append(f"{path.relative_to(root)} -> missing link target: {target}")
 
+          # Keep renamed references free of stale filename links and mentions.
+          stale_reference_names = ["workflow" + "-efficiency.md", "ux-" + "principles.md"]
+          stale_scan_targets = [
+              pathlib.Path("design-intelligence/SKILL.md"),
+              pathlib.Path("design-intelligence/commands"),
+              pathlib.Path("design-intelligence/references"),
+              pathlib.Path("evals"),
+              pathlib.Path("integrations"),
+              pathlib.Path("README.md"),
+          ]
+          for target in stale_scan_targets:
+              files = [target] if target.is_file() else sorted(target.rglob("*"))
+              for path in files:
+                  if not path.is_file():
+                      continue
+                  try:
+                      content = path.read_text(encoding="utf-8")
+                  except (OSError, UnicodeDecodeError) as error:
+                      errors.append(f"{path}: could not inspect for stale references: {error}")
+                      continue
+                  for stale_name in stale_reference_names:
+                      exact_name = r"(?<![A-Za-z0-9-])" + re.escape(stale_name) + r"(?![A-Za-z0-9-])"
+                      if re.search(exact_name, content):
+                          errors.append(f"{path}: stale reference filename remains: {stale_name}")
+
           if errors:
               print("Validation failed:")
               print("\n".join(f"- {error}" for error in errors))

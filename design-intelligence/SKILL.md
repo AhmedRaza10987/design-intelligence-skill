@@ -108,7 +108,7 @@ Load only the references needed for the current task. Use the task table to find
 | Shared components, reuse, and ownership | references/component-architecture.md |
 | Page or screen layout | references/page-layouts.md |
 | Component states | references/component-states.md |
-| Workflow friction, efficiency, and UX heuristics | references/workflow-efficiency.md and references/ux-principles.md |
+| Workflow friction, task efficiency, decision-making, and UX heuristics | references/workflow-and-ux-principles.md |
 | Accessibility and responsive behavior | references/accessibility.md |
 | Motion and animation | references/motion-and-animation.md |
 | Interface text, labels, and microcopy | references/human-quality-writing.md |
